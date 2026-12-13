@@ -88,7 +88,7 @@
             -webkit-font-smoothing: antialiased;
         }
 
-        body.gate-locked {
+        body.gate-closed {
             overflow: hidden;
             height: 100vh;
         }
@@ -189,21 +189,38 @@
             pointer-events: none;
         }
 
-        /* Celestial Astrolabe Medallion Rotations */
-        @keyframes spinClockwise {
-            from { transform: rotate(0deg); }
-            to { transform: rotate(360deg); }
-        }
-        @keyframes spinCounterClockwise {
-            from { transform: rotate(360deg); }
-            to { transform: rotate(0deg); }
-        }
-        .astrolabe-outer {
-            animation: spinClockwise 38s linear infinite;
-        }
-        .astrolabe-inner {
-            animation: spinCounterClockwise 26s linear infinite;
-        }
+        /* Royal crescent moon medallion gate centrepiece */
+        @keyframes medallionFloat { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-7px)} }
+        @keyframes haloPulse { 0%,100%{opacity:.5} 50%{opacity:1} }
+        @keyframes pearlPulse { 0%,100%{transform:scale(1);opacity:.85} 50%{transform:scale(1.14);opacity:1} }
+        @keyframes ringSpin { from{transform:rotate(0deg)} to{transform:rotate(360deg)} }
+        .gate-medallion { animation:medallionFloat 5.5s ease-in-out infinite; filter:drop-shadow(0 22px 38px rgba(0,0,0,.8)) drop-shadow(0 0 26px rgba(212,175,55,.35)); transition:filter .65s ease; }
+        #unveil-btn:hover .gate-medallion, #unveil-btn:focus-visible .gate-medallion { animation-play-state:paused; }
+        .medallion-halo { animation:haloPulse 3.2s ease-in-out infinite; }
+        .medallion-beads { transform-origin:130px 152px; animation:ringSpin 90s linear infinite; }
+        .medallion-pearl { transform-origin:176px 112px; animation:pearlPulse 2.8s ease-in-out infinite; }
+        .ring-half { transition:transform .7s cubic-bezier(.65,0,.25,1), opacity .7s ease; }
+        .ring-left { transform-origin:20px 152px; }
+        .ring-right { transform-origin:240px 152px; }
+        .medallion-crescent { transform-origin:130px 148px; transition:transform .7s ease; }
+        .light-burst { opacity:0; transform-origin:130px 148px; transform:scale(.55) rotate(-8deg); transition:opacity .55s ease, transform .7s ease; }
+        .lantern-glow { animation:haloPulse 2.6s ease-in-out infinite; }
+        #velvet-gate.opening .ring-left { transform:translateX(-26px) rotate(-7deg); opacity:.25; }
+        #velvet-gate.opening .ring-right { transform:translateX(26px) rotate(7deg); opacity:.25; }
+        #velvet-gate.opening .medallion-crescent { transform:scale(1.13); }
+        #velvet-gate.opening .gate-medallion { filter:drop-shadow(0 22px 38px rgba(0,0,0,.8)) drop-shadow(0 0 52px rgba(255,233,168,.85)); }
+        #velvet-gate.opening .light-burst { opacity:1; transform:scale(1.18) rotate(0deg); }
+        @keyframes crescentFloat { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-6px)} }
+        .hero-crescent { animation:crescentFloat 5s ease-in-out infinite; filter:drop-shadow(0 0 18px rgba(212,175,55,.45)); }
+        @keyframes globeSpin { from{transform:rotate(0deg)} to{transform:rotate(360deg)} }
+        .globe-meridians { transform-origin:200px 200px; animation:globeSpin 46s linear infinite; }
+        @media (prefers-reduced-motion: reduce){ .gate-medallion,.hero-crescent,.globe-meridians,.medallion-beads,.medallion-pearl,.medallion-halo,.lantern-glow{animation:none} }
+        /* Countdown: single line even on mobile */
+        .countdown-row{display:grid;grid-template-columns:repeat(4,1fr);gap:.5rem;max-width:56rem;margin:0 auto}
+        .countdown-row .octagonal-badge{padding:1rem .15rem}
+        .countdown-row .countdown-numeral{font-size:1.65rem;padding:.1em .05em}
+        .countdown-row .cd-label{margin-top:.35rem;font-size:8px;letter-spacing:.16em;text-transform:uppercase;color:#B9B0C4}
+        @media (min-width:640px){.countdown-row{gap:1.5rem}.countdown-row .octagonal-badge{padding:1.75rem 1rem}.countdown-row .countdown-numeral{font-size:3.75rem}.countdown-row .cd-label{font-size:10px;letter-spacing:.32em}}
 
         /* Scroll Pulse Line */
         @keyframes scrollLinePulse {
@@ -347,7 +364,7 @@
         }
     </style>
 </head>
-<body class="gate-locked selection:bg-gold selection:text-obsidian">
+<body class="gate-closed selection:bg-gold selection:text-obsidian">
 
     <!-- 1. LIVE ANIMATED COSMOS & LIQUID AURORA CANVAS (60FPS) -->
     <canvas id="live-bg-canvas" class="fixed inset-0 w-full h-full pointer-events-none z-0"></canvas>
@@ -366,7 +383,7 @@
 
 
     <!-- =====================================================================
-         3. VELVET CURTAIN & ROTATING 8-POINTED RUB EL HIZB ASTROLABE GATE
+         3. VELVET CURTAIN & CRESCENT MOON MEDALLION GATE
          ===================================================================== -->
     <div id="velvet-gate" class="fixed inset-0 z-50 flex items-center justify-center overflow-hidden">
         <img class="gate-art" src="assets/gate-hero.webp" alt="" aria-hidden="true">
@@ -399,14 +416,14 @@
             </svg>
         </div>
 
-        <!-- Central Sacred Calligraphy, Guest Greeting & Rotating 8-Pointed Rub el Hizb Astrolabe -->
+        <!-- Central Sacred Calligraphy, Guest Greeting & Crescent Moon Medallion -->
         <div class="gate-centerpiece relative z-10 flex flex-col items-center text-center px-6 max-w-lg transition-all duration-700">
             <p class="font-ruqaa text-3xl sm:text-4xl text-gold-bright drop-shadow-[0_4px_18px_rgba(212,175,55,0.4)] mb-4" dir="rtl">
                 بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ
             </p>
 
-            <span class="text-[10px] uppercase tracking-[0.38em] text-ivory-faint mb-2">
-                An Exclusive Invitation For
+            <span class="text-[9px] sm:text-[10px] uppercase tracking-[0.2em] sm:tracking-[0.38em] text-ivory mb-2 px-2">
+                With the blessings of Allah, you are invited
             </span>
 
             <!-- Personalized Guest Name (?to=Guest+Name, defaults to Honored Guest) -->
@@ -415,36 +432,84 @@
             </h2>
 
             <p class="font-cormorant italic text-xl sm:text-2xl text-ivory mb-6 -mt-3"><span data-cfg="groomFull">Zayd Al-Mansoor</span> &amp; <span data-cfg="brideFull">Mariam Siddiqui</span></p>
-            <!-- Interactive Rotating 8-Pointed Rub el Hizb Celestial Astrolabe Medallion -->
-            <button id="unveil-btn" aria-label="Unveil Wedding Invitation"
-                class="group relative w-44 h-44 sm:w-52 sm:h-52 rounded-full flex items-center justify-center cursor-pointer focus:outline-none">
-                <span class="absolute inset-0 rounded-full bg-gold/18 blur-2xl group-hover:bg-gold/35 transition-all duration-700"></span>
-
-                <!-- Outer Rotating 8-Pointed Rub el Hizb Ring -->
-                <svg class="astrolabe-outer absolute inset-0 w-full h-full text-gold/80 group-hover:text-gold-bright transition-colors" viewBox="0 0 200 200" fill="none">
-                    <circle cx="100" cy="100" r="95" stroke="currentColor" stroke-width="0.8" stroke-dasharray="4 4"/>
-                    <circle cx="100" cy="100" r="88" stroke="currentColor" stroke-width="1.1"/>
-                    <!-- Interlaced Rub el Hizb Octagram -->
-                    <rect x="42" y="42" width="116" height="116" stroke="currentColor" stroke-width="1.25" fill="rgba(212,175,55,0.03)"/>
-                    <rect x="42" y="42" width="116" height="116" stroke="currentColor" stroke-width="1.25" transform="rotate(45 100 100)" fill="rgba(212,175,55,0.03)"/>
+            <!-- Interactive Royal Crescent Moon Medallion -->
+            <button id="unveil-btn" aria-label="Tap to open the invitation"
+                class="group relative w-64 h-72 sm:w-72 sm:h-80 flex items-start justify-center cursor-pointer focus:outline-none">
+<span class="medallion-halo absolute top-10 inset-x-0 bottom-4 rounded-full bg-gold/20 blur-3xl group-hover:bg-gold/35 transition-all duration-700"></span>
+                <svg class="gate-medallion relative z-10 w-full h-full" viewBox="0 0 260 300" fill="none" role="img" aria-label="Royal gold crescent moon medallion">
+                  <defs>
+                    <linearGradient id="medallionGold" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0" stop-color="#FFF3C4"/><stop offset=".32" stop-color="#D4AF37"/>
+                      <stop offset=".58" stop-color="#9E7B2F"/><stop offset=".8" stop-color="#F1D98A"/><stop offset="1" stop-color="#7C5C1E"/>
+                    </linearGradient>
+                    <radialGradient id="pearlGlow" cx=".5" cy=".5" r=".5">
+                      <stop offset="0" stop-color="#FFF7DC" stop-opacity=".98"/><stop offset=".45" stop-color="#FFE9A8" stop-opacity=".55"/><stop offset="1" stop-color="#D4AF37" stop-opacity="0"/>
+                    </radialGradient>
+                    <radialGradient id="pearlBody" cx=".35" cy=".3" r=".85">
+                      <stop offset="0" stop-color="#FFFFFF"/><stop offset=".45" stop-color="#F7E7B4"/><stop offset="1" stop-color="#C9A44A"/>
+                    </radialGradient>
+                    <mask id="crescentMask">
+                      <circle cx="122" cy="148" r="79" fill="#fff"/>
+                      <circle cx="157" cy="129" r="67" fill="#000"/>
+                    </mask>
+                    <clipPath id="ringClipLeft"><rect x="0" y="30" width="130" height="245"/></clipPath>
+                    <clipPath id="ringClipRight"><rect x="130" y="30" width="130" height="245"/></clipPath>
+                  </defs>
+                  <!-- hanging pearl finial -->
+                  <path d="M130 14 v20" stroke="url(#medallionGold)" stroke-width="2"/>
+                  <circle cx="130" cy="10" r="5" fill="url(#pearlBody)" stroke="url(#medallionGold)" stroke-width="1.6"/>
+                  <circle cx="130" cy="38" r="3.4" fill="url(#medallionGold)"/>
+                  <!-- light burst on tap -->
+                  <g class="light-burst"><path d="M188.0 148.0 L248.0 148.0" stroke="#FFE9A8" stroke-width="2.4" stroke-linecap="round" stroke-opacity=".85"/><path d="M180.2 177.0 L232.2 207.0" stroke="#FFE9A8" stroke-width="2.4" stroke-linecap="round" stroke-opacity=".85"/><path d="M159.0 198.2 L189.0 250.2" stroke="#FFE9A8" stroke-width="2.4" stroke-linecap="round" stroke-opacity=".85"/><path d="M130.0 206.0 L130.0 266.0" stroke="#FFE9A8" stroke-width="2.4" stroke-linecap="round" stroke-opacity=".85"/><path d="M101.0 198.2 L71.0 250.2" stroke="#FFE9A8" stroke-width="2.4" stroke-linecap="round" stroke-opacity=".85"/><path d="M79.8 177.0 L27.8 207.0" stroke="#FFE9A8" stroke-width="2.4" stroke-linecap="round" stroke-opacity=".85"/><path d="M72.0 148.0 L12.0 148.0" stroke="#FFE9A8" stroke-width="2.4" stroke-linecap="round" stroke-opacity=".85"/><path d="M79.8 119.0 L27.8 89.0" stroke="#FFE9A8" stroke-width="2.4" stroke-linecap="round" stroke-opacity=".85"/><path d="M101.0 97.8 L71.0 45.8" stroke="#FFE9A8" stroke-width="2.4" stroke-linecap="round" stroke-opacity=".85"/><path d="M130.0 90.0 L130.0 30.0" stroke="#FFE9A8" stroke-width="2.4" stroke-linecap="round" stroke-opacity=".85"/><path d="M159.0 97.8 L189.0 45.8" stroke="#FFE9A8" stroke-width="2.4" stroke-linecap="round" stroke-opacity=".85"/><path d="M180.2 119.0 L232.2 89.0" stroke="#FFE9A8" stroke-width="2.4" stroke-linecap="round" stroke-opacity=".85"/></g>
+                  <!-- delicate arabesque ring, opens like doors -->
+                  <g class="ring-half ring-left" clip-path="url(#ringClipLeft)"><circle cx="130" cy="152" r="110" fill="rgba(20,10,28,.28)" stroke="url(#medallionGold)" stroke-width="3.4"/>
+                    <circle cx="130" cy="152" r="103" stroke="#D4AF37" stroke-opacity=".5" stroke-width="1.2"/>
+                    <circle cx="130" cy="152" r="89" stroke="#D4AF37" stroke-opacity=".45" stroke-width="1.4"/>
+                    <path d="M215.7 183.8 Q222.7 165.8 229.7 183.8" stroke="#D4AF37" stroke-opacity=".7" stroke-width="1.5" fill="none" transform="rotate(105 222.7 176.8)"/><path d="M190.9 226.9 Q197.9 208.9 204.9 226.9" stroke="#D4AF37" stroke-opacity=".7" stroke-width="1.5" fill="none" transform="rotate(135 197.9 219.9)"/><path d="M147.8 251.7 Q154.8 233.7 161.8 251.7" stroke="#D4AF37" stroke-opacity=".7" stroke-width="1.5" fill="none" transform="rotate(165 154.8 244.7)"/><path d="M98.2 251.7 Q105.2 233.7 112.2 251.7" stroke="#D4AF37" stroke-opacity=".7" stroke-width="1.5" fill="none" transform="rotate(195 105.2 244.7)"/><path d="M55.1 226.9 Q62.1 208.9 69.1 226.9" stroke="#D4AF37" stroke-opacity=".7" stroke-width="1.5" fill="none" transform="rotate(225 62.1 219.9)"/><path d="M30.3 183.8 Q37.3 165.8 44.3 183.8" stroke="#D4AF37" stroke-opacity=".7" stroke-width="1.5" fill="none" transform="rotate(255 37.3 176.8)"/><path d="M30.3 134.2 Q37.3 116.2 44.3 134.2" stroke="#D4AF37" stroke-opacity=".7" stroke-width="1.5" fill="none" transform="rotate(285 37.3 127.2)"/><path d="M55.1 91.1 Q62.1 73.1 69.1 91.1" stroke="#D4AF37" stroke-opacity=".7" stroke-width="1.5" fill="none" transform="rotate(315 62.1 84.1)"/><path d="M98.2 66.3 Q105.2 48.3 112.2 66.3" stroke="#D4AF37" stroke-opacity=".7" stroke-width="1.5" fill="none" transform="rotate(345 105.2 59.3)"/><path d="M147.8 66.3 Q154.8 48.3 161.8 66.3" stroke="#D4AF37" stroke-opacity=".7" stroke-width="1.5" fill="none" transform="rotate(375 154.8 59.3)"/><path d="M190.9 91.1 Q197.9 73.1 204.9 91.1" stroke="#D4AF37" stroke-opacity=".7" stroke-width="1.5" fill="none" transform="rotate(405 197.9 84.1)"/><path d="M215.7 134.2 Q222.7 116.2 229.7 134.2" stroke="#D4AF37" stroke-opacity=".7" stroke-width="1.5" fill="none" transform="rotate(435 222.7 127.2)"/></g>
+                  <g class="ring-half ring-right" clip-path="url(#ringClipRight)"><circle cx="130" cy="152" r="110" fill="rgba(20,10,28,.28)" stroke="url(#medallionGold)" stroke-width="3.4"/>
+                    <circle cx="130" cy="152" r="103" stroke="#D4AF37" stroke-opacity=".5" stroke-width="1.2"/>
+                    <circle cx="130" cy="152" r="89" stroke="#D4AF37" stroke-opacity=".45" stroke-width="1.4"/>
+                    <path d="M215.7 183.8 Q222.7 165.8 229.7 183.8" stroke="#D4AF37" stroke-opacity=".7" stroke-width="1.5" fill="none" transform="rotate(105 222.7 176.8)"/><path d="M190.9 226.9 Q197.9 208.9 204.9 226.9" stroke="#D4AF37" stroke-opacity=".7" stroke-width="1.5" fill="none" transform="rotate(135 197.9 219.9)"/><path d="M147.8 251.7 Q154.8 233.7 161.8 251.7" stroke="#D4AF37" stroke-opacity=".7" stroke-width="1.5" fill="none" transform="rotate(165 154.8 244.7)"/><path d="M98.2 251.7 Q105.2 233.7 112.2 251.7" stroke="#D4AF37" stroke-opacity=".7" stroke-width="1.5" fill="none" transform="rotate(195 105.2 244.7)"/><path d="M55.1 226.9 Q62.1 208.9 69.1 226.9" stroke="#D4AF37" stroke-opacity=".7" stroke-width="1.5" fill="none" transform="rotate(225 62.1 219.9)"/><path d="M30.3 183.8 Q37.3 165.8 44.3 183.8" stroke="#D4AF37" stroke-opacity=".7" stroke-width="1.5" fill="none" transform="rotate(255 37.3 176.8)"/><path d="M30.3 134.2 Q37.3 116.2 44.3 134.2" stroke="#D4AF37" stroke-opacity=".7" stroke-width="1.5" fill="none" transform="rotate(285 37.3 127.2)"/><path d="M55.1 91.1 Q62.1 73.1 69.1 91.1" stroke="#D4AF37" stroke-opacity=".7" stroke-width="1.5" fill="none" transform="rotate(315 62.1 84.1)"/><path d="M98.2 66.3 Q105.2 48.3 112.2 66.3" stroke="#D4AF37" stroke-opacity=".7" stroke-width="1.5" fill="none" transform="rotate(345 105.2 59.3)"/><path d="M147.8 66.3 Q154.8 48.3 161.8 66.3" stroke="#D4AF37" stroke-opacity=".7" stroke-width="1.5" fill="none" transform="rotate(375 154.8 59.3)"/><path d="M190.9 91.1 Q197.9 73.1 204.9 91.1" stroke="#D4AF37" stroke-opacity=".7" stroke-width="1.5" fill="none" transform="rotate(405 197.9 84.1)"/><path d="M215.7 134.2 Q222.7 116.2 229.7 134.2" stroke="#D4AF37" stroke-opacity=".7" stroke-width="1.5" fill="none" transform="rotate(435 222.7 127.2)"/></g>
+                  <g class="medallion-beads"><circle cx="234.0" cy="152.0" r="2.4" fill="url(#medallionGold)"/><circle cx="230.5" cy="178.9" r="2.4" fill="url(#medallionGold)"/><circle cx="220.1" cy="204.0" r="2.4" fill="url(#medallionGold)"/><circle cx="203.5" cy="225.5" r="2.4" fill="url(#medallionGold)"/><circle cx="182.0" cy="242.1" r="2.4" fill="url(#medallionGold)"/><circle cx="156.9" cy="252.5" r="2.4" fill="url(#medallionGold)"/><circle cx="130.0" cy="256.0" r="2.4" fill="url(#medallionGold)"/><circle cx="103.1" cy="252.5" r="2.4" fill="url(#medallionGold)"/><circle cx="78.0" cy="242.1" r="2.4" fill="url(#medallionGold)"/><circle cx="56.5" cy="225.5" r="2.4" fill="url(#medallionGold)"/><circle cx="39.9" cy="204.0" r="2.4" fill="url(#medallionGold)"/><circle cx="29.5" cy="178.9" r="2.4" fill="url(#medallionGold)"/><circle cx="26.0" cy="152.0" r="2.4" fill="url(#medallionGold)"/><circle cx="29.5" cy="125.1" r="2.4" fill="url(#medallionGold)"/><circle cx="39.9" cy="100.0" r="2.4" fill="url(#medallionGold)"/><circle cx="56.5" cy="78.5" r="2.4" fill="url(#medallionGold)"/><circle cx="78.0" cy="61.9" r="2.4" fill="url(#medallionGold)"/><circle cx="103.1" cy="51.5" r="2.4" fill="url(#medallionGold)"/><circle cx="130.0" cy="48.0" r="2.4" fill="url(#medallionGold)"/><circle cx="156.9" cy="51.5" r="2.4" fill="url(#medallionGold)"/><circle cx="182.0" cy="61.9" r="2.4" fill="url(#medallionGold)"/><circle cx="203.5" cy="78.5" r="2.4" fill="url(#medallionGold)"/><circle cx="220.1" cy="100.0" r="2.4" fill="url(#medallionGold)"/><circle cx="230.5" cy="125.1" r="2.4" fill="url(#medallionGold)"/></g>
+                  <!-- crescent moon cradling a glowing pearl star -->
+                  <g class="medallion-crescent">
+                    <circle cx="128" cy="148" r="88" fill="url(#pearlGlow)" opacity=".55"/>
+                    <circle cx="122" cy="148" r="79" fill="url(#medallionGold)" mask="url(#crescentMask)"/>
+                    <circle cx="122" cy="148" r="68" fill="none" stroke="#FFF3C4" stroke-opacity=".65" stroke-width="1.6" mask="url(#crescentMask)"/>
+                    <g class="medallion-pearl">
+                      <circle cx="176" cy="112" r="30" fill="url(#pearlGlow)"/>
+                      <path d="M176 84 l5 20 20 8 -20 8 -5 20 -5 -20 -20 -8 20 -8 Z" fill="#FFE9A8" fill-opacity=".9"/>
+                      <circle cx="176" cy="112" r="11" fill="url(#pearlBody)" stroke="url(#medallionGold)" stroke-width="2"/>
+                      <circle cx="172" cy="108" r="3" fill="#FFFFFF"/>
+                    </g>
+                    <path d="M150 178 l3 10 10 3 -10 3 -3 10 -3 -10 -10 -3 10 -3 Z" fill="#F1D98A" fill-opacity=".85"/>
+                    <!-- monogram -->
+                    <text class="js-monogram" x="138" y="240" text-anchor="middle" font-family="Cinzel Decorative, Cinzel, serif" font-size="19" font-weight="700" letter-spacing="3" fill="#F7E7B4">Z &amp; M</text>
+                    <path d="M102 250 h72" stroke="#D4AF37" stroke-opacity=".65" stroke-width="1.2"/>
+                    <path d="M138 244 l5 6 -5 6 -5 -6z" fill="url(#medallionGold)"/>
+                  </g>
+                  <!-- hanging lantern finials -->
+                  <g>
+                      <path d="M42 218 v14" stroke="url(#medallionGold)" stroke-width="2"/>
+                      <circle cx="42" cy="236" r="3" fill="url(#medallionGold)"/>
+                      <path d="M31 246 L42 238 L53 246 L50 250 H34 Z" fill="url(#medallionGold)"/>
+                      <path d="M33 250 h18 l3 20 q0 7 -7 7 h-10 q-7 0 -7 -7 Z" fill="rgba(36,18,40,.88)" stroke="url(#medallionGold)" stroke-width="2.2"/>
+                      <circle class="lantern-glow" cx="42" cy="263" r="9" fill="url(#pearlGlow)"/>
+                      <circle cx="42" cy="263" r="3.4" fill="#FFE9A8"/>
+                      <path d="M35 277 h14 M42 277 v9" stroke="url(#medallionGold)" stroke-width="2" stroke-linecap="round"/>
+                      <circle cx="42" cy="289" r="2.6" fill="url(#medallionGold)"/>
+                    </g>
+                  <g>
+                      <path d="M218 218 v14" stroke="url(#medallionGold)" stroke-width="2"/>
+                      <circle cx="218" cy="236" r="3" fill="url(#medallionGold)"/>
+                      <path d="M207 246 L218 238 L229 246 L226 250 H210 Z" fill="url(#medallionGold)"/>
+                      <path d="M209 250 h18 l3 20 q0 7 -7 7 h-10 q-7 0 -7 -7 Z" fill="rgba(36,18,40,.88)" stroke="url(#medallionGold)" stroke-width="2.2"/>
+                      <circle class="lantern-glow" cx="218" cy="263" r="9" fill="url(#pearlGlow)"/>
+                      <circle cx="218" cy="263" r="3.4" fill="#FFE9A8"/>
+                      <path d="M211 277 h14 M218 277 v9" stroke="url(#medallionGold)" stroke-width="2" stroke-linecap="round"/>
+                      <circle cx="218" cy="289" r="2.6" fill="url(#medallionGold)"/>
+                    </g>
                 </svg>
-
-                <!-- Inner Counter-Rotating Astrolabe Ring -->
-                <svg class="astrolabe-inner absolute inset-5 w-[calc(100%-2.5rem)] h-[calc(100%-2.5rem)] text-gold-bright/75" viewBox="0 0 160 160" fill="none">
-                    <circle cx="80" cy="80" r="68" stroke="currentColor" stroke-width="0.7" stroke-dasharray="2 5"/>
-                    <rect x="34" y="34" width="92" height="92" stroke="currentColor" stroke-width="0.8"/>
-                    <rect x="34" y="34" width="92" height="92" stroke="currentColor" stroke-width="0.8" transform="rotate(45 80 80)"/>
-                </svg>
-
-                <!-- Solid Smoked-Obsidian & Gold Monogram Core -->
-                <div class="relative z-10 w-24 h-24 sm:w-28 sm:h-28 rounded-full bg-gradient-to-b from-[#1C1528] to-[#08070D] border border-gold/65 shadow-[inset_0_2px_12px_rgba(247,231,180,0.25),0_10px_30px_rgba(0,0,0,0.88)] flex flex-col items-center justify-center group-hover:scale-105 transition-transform duration-500">
-                    <span class="font-decorative text-2xl sm:text-3xl font-bold liquid-gold-text tracking-wider">
-                        Z &amp; M
-                    </span>
-                    <span class="text-[8px] uppercase tracking-[0.28em] text-gold-bright/85 mt-1">
-                        Open Seal
-                    </span>
-                </div>
             </button>
 
             <p class="mt-7 text-[11px] uppercase tracking-[0.42em] text-gold-bright/90 animate-pulse">
@@ -466,12 +531,16 @@
             <img class="hero-art" src="assets/hero-backdrop.webp" alt="" aria-hidden="true">
             <div class="hero-shade"></div>
             <div class="relative z-10 flex flex-col items-center">
-            <!-- Octagonal Star Emblem -->
-            <div class="mb-6 opacity-85">
-                <svg class="w-11 h-11 text-gold mx-auto" viewBox="0 0 48 48" fill="none">
-                    <rect x="11" y="11" width="26" height="26" stroke="currentColor" stroke-width="1"/>
-                    <rect x="11" y="11" width="26" height="26" stroke="currentColor" stroke-width="1" transform="rotate(45 24 24)"/>
-                    <circle cx="24" cy="24" r="3.5" fill="currentColor"/>
+            <!-- Golden crescent moon (chaand) -->
+            <div class="mb-6">
+                <svg class="hero-crescent w-16 h-16 sm:w-20 sm:h-20 mx-auto" viewBox="0 0 100 100" fill="none" role="img" aria-label="Crescent moon">
+                  <defs><linearGradient id="cresGold" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0" stop-color="#FFF5D4"/><stop offset=".5" stop-color="#D4AF37"/><stop offset="1" stop-color="#9E7B2F"/>
+                  </linearGradient></defs>
+                  <path d="M68 8 a42 42 0 1 0 24 62 a34 34 0 1 1 -24 -62z" fill="url(#cresGold)"/>
+                  <path d="M68 8 a42 42 0 1 0 24 62 a34 34 0 1 1 -24 -62z" fill="none" stroke="#F7E7B4" stroke-opacity=".6" stroke-width="1.4"/>
+                  <line x1="50" y1="86" x2="50" y2="94" stroke="#D4AF37" stroke-width="1.6"/>
+                  <circle cx="50" cy="96.5" r="2.4" fill="#F7E7B4"/>
                 </svg>
             </div>
 
@@ -517,6 +586,15 @@
         </section>
 
 
+
+        <!-- Quranic verse on marriage (Ar-Rum 30:21) -->
+        <section class="reveal-section text-center max-w-3xl mx-auto px-2">
+            <p class="font-amiri text-3xl sm:text-4xl text-gold-bright leading-[1.9]" dir="rtl" lang="ar">وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً</p>
+            <p class="mt-5 font-cormorant italic text-xl sm:text-2xl text-ivory leading-relaxed">“And among His signs is that He created for you spouses from among yourselves, that you may find tranquillity in them; and He placed between you affection and mercy.”</p>
+            <p class="mt-3 text-[10px] uppercase tracking-[0.34em] text-gold">— Surah Ar-Rum, 30:21</p>
+            <p class="mt-6 font-cormorant italic text-lg text-ivory-muted">With the duas of our elders and the blessings of Allah, our families joyfully invite you to share in this Nikah, Insha’Allah.</p>
+        </section>
+
         <!-- =================================================================
              5. LIVE COUNTDOWN TIMER (UPRIGHT CINZEL NUMERALS)
              ================================================================= -->
@@ -529,22 +607,22 @@
                 </p>
             </div>
 
-            <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-6 max-w-4xl mx-auto">
-                <div class="octagonal-badge py-7 px-4 flex flex-col items-center justify-center">
-                    <span id="cd-days" class="countdown-numeral text-4xl sm:text-6xl">00</span>
-                    <span class="mt-2 text-[10px] uppercase tracking-[0.32em] text-ivory-muted">Days</span>
+            <div class="countdown-row">
+                <div class="octagonal-badge flex flex-col items-center justify-center">
+                    <span id="cd-days" class="countdown-numeral">00</span>
+                    <span class="cd-label">Days</span>
                 </div>
-                <div class="octagonal-badge py-7 px-4 flex flex-col items-center justify-center">
-                    <span id="cd-hours" class="countdown-numeral text-4xl sm:text-6xl">00</span>
-                    <span class="mt-2 text-[10px] uppercase tracking-[0.32em] text-ivory-muted">Hours</span>
+                <div class="octagonal-badge flex flex-col items-center justify-center">
+                    <span id="cd-hours" class="countdown-numeral">00</span>
+                    <span class="cd-label">Hours</span>
                 </div>
-                <div class="octagonal-badge py-7 px-4 flex flex-col items-center justify-center">
-                    <span id="cd-minutes" class="countdown-numeral text-4xl sm:text-6xl">00</span>
-                    <span class="mt-2 text-[10px] uppercase tracking-[0.32em] text-ivory-muted">Minutes</span>
+                <div class="octagonal-badge flex flex-col items-center justify-center">
+                    <span id="cd-minutes" class="countdown-numeral">00</span>
+                    <span class="cd-label">Minutes</span>
                 </div>
-                <div class="octagonal-badge py-7 px-4 flex flex-col items-center justify-center">
-                    <span id="cd-seconds" class="countdown-numeral text-4xl sm:text-6xl">00</span>
-                    <span class="mt-2 text-[10px] uppercase tracking-[0.32em] text-ivory-muted">Seconds</span>
+                <div class="octagonal-badge flex flex-col items-center justify-center">
+                    <span id="cd-seconds" class="countdown-numeral">00</span>
+                    <span class="cd-label">Seconds</span>
                 </div>
             </div>
         </section>
@@ -627,11 +705,11 @@
                                         <span id="ev0-name">The Royal Walima Banquet</span>
                                     </h3>
                                     <p class="font-cormorant italic text-lg sm:text-xl text-[#3E3747]">
-                                        <span id="ev0-note">An evening of royal hospitality, candlelit banquet dining, and heartfelt blessings beneath the chandeliers.</span>
+                                        <span id="ev0-note">Walima dinner with family, friends and heartfelt duas.</span>
                                     </p>
                                     <div class="pt-2 space-y-1.5 text-xs sm:text-sm text-[#2A2433]">
                                         <p><strong class="font-semibold text-[#120F17]">Venue:</strong> <span id="ev0-venue">Taj Krishna Imperial Pavilion, Hyderabad</span></p>
-                                        <p><strong class="font-semibold text-[#120F17]">Attire:</strong> Midnight Velvet, Pearl &amp; Couture</p>
+                                        <p><strong class="font-semibold text-[#120F17]">Attire:</strong> Modest festive dress</p>
                                     </div>
                                 </div>
 
@@ -677,11 +755,11 @@
                                         <span id="ev1-name">The Sacred Nikah Ceremony</span>
                                     </h3>
                                     <p class="font-cormorant italic text-lg sm:text-xl text-[#3E3747]">
-                                        <span id="ev1-note">The solemn covenant of marriage witnessed by elders, followed by traditional Rukhsati blessings.</span>
+                                        <span id="ev1-note">The Nikah ceremony in the presence of family and elders, followed by Rukhsati duas.</span>
                                     </p>
                                     <div class="pt-2 space-y-1.5 text-xs sm:text-sm text-[#2A2433]">
                                         <p><strong class="font-semibold text-[#120F17]">Venue:</strong> <span id="ev1-venue">Chowmahalla Durbar Hall, Hyderabad</span></p>
-                                        <p><strong class="font-semibold text-[#120F17]">Attire:</strong> Ivory, Champagne &amp; Heritage Silk</p>
+                                        <p><strong class="font-semibold text-[#120F17]">Attire:</strong> Modest festive dress</p>
                                     </div>
                                 </div>
 
@@ -727,11 +805,11 @@
                                         <span id="ev2-name">Mehndi &amp; Sangeet Evening</span>
                                     </h3>
                                     <p class="font-cormorant italic text-lg sm:text-xl text-[#3E3747]">
-                                        <span id="ev2-note">Sufi melodies under the stars, artisanal henna artistry, rosewater sherbets, and joyful family gatherings.</span>
+                                        <span id="ev2-note">Mehndi, duas and joyful family gatherings.</span>
                                     </p>
                                     <div class="pt-2 space-y-1.5 text-xs sm:text-sm text-[#2A2433]">
                                         <p><strong class="font-semibold text-[#120F17]">Venue:</strong> <span id="ev2-venue">Falaknuma Courtyard, Hyderabad</span></p>
-                                        <p><strong class="font-semibold text-[#120F17]">Attire:</strong> Emerald, Marigold &amp; Antique Gold</p>
+                                        <p><strong class="font-semibold text-[#120F17]">Attire:</strong> Colourful festive dress</p>
                                     </div>
                                 </div>
 
@@ -806,7 +884,7 @@
                                 <div class="spine-shadow-verso absolute inset-0 pointer-events-none"></div>
                                 <div class="text-center space-y-3 opacity-75">
                                     <p class="font-ruqaa text-3xl text-gold-bright" dir="rtl">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ</p>
-                                    <p class="font-cinzel text-[10px] uppercase tracking-[0.35em] text-gold">Ex Libris • Z &amp; M</p>
+                                    <p class="font-cinzel text-[10px] uppercase tracking-[0.35em] text-gold">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ</p>
                                 </div>
                             </div>
                         </div>
@@ -972,14 +1050,29 @@
             <div class="obsidian-glass rounded-3xl overflow-hidden grid grid-cols-1 lg:grid-cols-12">
                 <!-- Left Architectural Coordinate Map Vector -->
                 <div class="lg:col-span-6 relative min-h-[290px] sm:min-h-[360px] bg-gradient-to-br from-[#0E0C15] via-[#1A0D1E] to-[#08070C] p-8 flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-gold/25 overflow-hidden">
-                    <svg class="absolute inset-0 w-full h-full opacity-28 pointer-events-none" viewBox="0 0 400 400" fill="none">
-                        <circle cx="200" cy="200" r="165" stroke="#D4AF37" stroke-width="0.7" stroke-dasharray="4 4"/>
-                        <circle cx="200" cy="200" r="115" stroke="#D4AF37" stroke-width="0.7"/>
-                        <circle cx="200" cy="200" r="65" stroke="#F7E7B4" stroke-width="0.6" stroke-dasharray="2 4"/>
-                        <line x1="0" y1="200" x2="400" y2="200" stroke="#D4AF37" stroke-width="0.6"/>
-                        <line x1="200" y1="0" x2="200" y2="400" stroke="#D4AF37" stroke-width="0.6"/>
-                        <rect x="118" y="118" width="164" height="164" stroke="#D4AF37" stroke-width="0.6" transform="rotate(45 200 200)"/>
-                    </svg>
+                    <svg class="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 400 400" preserveAspectRatio="xMidYMid meet" fill="none" aria-hidden="true">
+                        <defs>
+                          <radialGradient id="globeFill" cx=".38" cy=".32" r=".85">
+                            <stop offset="0" stop-color="#3B2350"/><stop offset=".55" stop-color="#1A0D24"/><stop offset="1" stop-color="#08060E"/>
+                          </radialGradient>
+                        </defs>
+                        <circle cx="200" cy="205" r="138" fill="url(#globeFill)" stroke="#D4AF37" stroke-width="2"/>
+                        <g stroke="#D4AF37" stroke-opacity=".55" stroke-width="1.1">
+                          <ellipse cx="200" cy="205" rx="46" ry="138"/>
+                          <ellipse cx="200" cy="205" rx="92" ry="138"/>
+                          <ellipse cx="200" cy="205" rx="126" ry="138"/>
+                          <line x1="200" y1="67" x2="200" y2="343"/>
+                        </g>
+                        <g stroke="#F7E7B4" stroke-opacity=".5" stroke-width="1.1">
+                          <line x1="62" y1="205" x2="338" y2="205"/>
+                          <path d="M78 150 Q200 182 322 150"/><path d="M78 260 Q200 228 322 260"/>
+                          <path d="M108 108 Q200 132 292 108"/><path d="M108 302 Q200 278 292 302"/>
+                        </g>
+                        <circle cx="200" cy="205" r="138" fill="none" stroke="#F7E7B4" stroke-opacity=".35" stroke-width="6"/>
+                        <!-- stand -->
+                        <path d="M200 343 v22 M158 378 h84 M172 365 h56" stroke="#D4AF37" stroke-width="4" stroke-linecap="round"/>
+                        <path d="M86 150 a138 138 0 0 0 228 110" stroke="#D4AF37" stroke-opacity=".8" stroke-width="3" fill="none" stroke-linecap="round"/>
+                      </svg>
 
                     <div class="relative z-10 flex items-center justify-between text-[10px] uppercase tracking-[0.28em] text-gold-bright">
                         <span class="px-3 py-1 rounded-full bg-obsidian/80 border border-gold/30">17.3578° N, 78.4717° E</span>
@@ -999,7 +1092,7 @@
                     </div>
 
                     <p class="relative z-10 text-center text-[11px] uppercase tracking-[0.26em] text-ivory-faint">
-                        Royal Valet &amp; Chauffeur Concierge at Main Entrance
+                        Please arrive a little early, Insha’Allah
                     </p>
                 </div>
 
@@ -1016,7 +1109,7 @@
 
                     <div class="p-4 rounded-2xl bg-obsidian-light/75 border border-gold/20 text-xs text-ivory-muted space-y-1">
                         <p class="text-gold-bright uppercase tracking-[0.22em] font-medium">Arrival Note</p>
-                        <p>Doors open 45 minutes prior to the Nikah. Dedicated family and ladies’ lounge access is escorted from the East Courtyard.</p>
+                        <p>Doors open 45 minutes before the Nikah. A separate family and ladies’ seating area will be arranged, Insha’Allah.</p>
                     </div>
 
                     <div class="flex flex-col sm:flex-row gap-3.5 pt-2">
@@ -1151,10 +1244,8 @@
                 <div class="relative z-10 space-y-7">
                     <!-- Animated Octagonal Rub el Hizb Star Emblem -->
                     <div class="serene-float mx-auto w-24 h-24 rounded-full border border-gold/45 bg-obsidian/85 flex items-center justify-center shadow-[0_0_40px_rgba(212,175,55,0.24)]">
-                        <svg class="w-12 h-12 text-gold-bright" viewBox="0 0 64 64" fill="none">
-                            <rect x="14" y="14" width="36" height="36" stroke="currentColor" stroke-width="1.3" fill="rgba(212,175,55,0.08)"/>
-                            <rect x="14" y="14" width="36" height="36" stroke="currentColor" stroke-width="1.3" transform="rotate(45 32 32)" fill="rgba(212,175,55,0.08)"/>
-                            <circle cx="32" cy="32" r="4" fill="currentColor"/>
+                        <svg class="w-12 h-12" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+                            <path d="M68 8 a42 42 0 1 0 24 62 a34 34 0 1 1 -24 -62z" fill="#D4AF37"/>
                         </svg>
                     </div>
 
@@ -1336,6 +1427,7 @@ window.__applyConfig = () => {
   document.querySelectorAll("[data-cfg]").forEach(el => {
     const v = CONFIG[el.dataset.cfg]; if (v) el.textContent = v;
   });
+  document.querySelectorAll(".js-monogram").forEach(el=>{ el.textContent = (CONFIG.groom||"Z")[0] + " & " + (CONFIG.bride||"M")[0]; });
   const pl = document.querySelector("#parents-line");
   if (pl) { pl.textContent = CONFIG.parentsLine; pl.style.display = CONFIG.parentsLine ? "" : "none"; }
   CONFIG.events.forEach((ev, i) => {
@@ -1512,24 +1604,30 @@ window.__applyConfig = () => {
         });
 
         /* -------------------------------------------------------------------
-           3. VELVET CURTAIN & ASTROLABE UNVEIL INTERACTION
+           3. VELVET CURTAIN & CRESCENT MEDALLION UNVEIL INTERACTION
            ------------------------------------------------------------------- */
         document.getElementById('unveil-btn').addEventListener('click', () => {
             const gate = document.getElementById('velvet-gate');
-            gate.classList.add('opened');
-            document.body.classList.remove('gate-locked');
+            if (gate.classList.contains('opening')) return;
+            gate.classList.add('opening'); /* crescent glows, ring opens like doors */
             enableAmbientAudio();
-            triggerStardustBurst(window.innerWidth / 2, window.innerHeight / 2, 70);
             setTimeout(() => {
-                gate.style.display = 'none';
-            }, 1450);
+                gate.classList.add('opened');
+                document.body.classList.remove('gate-closed');
+                triggerStardustBurst(window.innerWidth / 2, window.innerHeight / 2, 70);
+                setTimeout(() => { gate.style.display = 'none'; }, 1450);
+            }, 680);
         });
 
         /* -------------------------------------------------------------------
            4. LIVE COUNTDOWN TIMER — NOVEMBER 14, 2027 (UPRIGHT CINZEL NUMERALS)
            ------------------------------------------------------------------- */
-        let countdownTarget = new Date(CONFIG.weddingISO).getTime();
-        if (!(countdownTarget > Date.now())) countdownTarget = Date.now() + 42 * 24 * 60 * 60 * 1000;
+        /* Demo countdown: random 3-20 days each load (never 00); customer mode uses real date. */
+        const demoCountdownTarget = Date.now()
+            + (3 + Math.floor(Math.random() * 18)) * 864e5   /* random whole days: 3..20 */
+            + (1 + Math.floor(Math.random() * 23)) * 36e5    /* natural ticking hours */
+            + Math.floor(Math.random() * 3600) * 1e3;        /* natural minutes/seconds */
+        let countdownTarget = window.__invitation ? new Date(CONFIG.weddingISO).getTime() : demoCountdownTarget;
 
         function tickCountdown() {
             const remaining = Math.max(0, countdownTarget - Date.now());
@@ -1796,8 +1894,8 @@ window.__applyConfig = () => {
             const dt = now - cfLastTick;
             cfLastTick = now;
 
-            const isGateLocked = document.body.classList.contains('gate-locked');
-            if (!isGateLocked && !cfPausedByHover && !cfPausedByDrag && !cfPausedByLightbox) {
+            const isGateClosed = document.body.classList.contains('gate-closed');
+            if (!isGateClosed && !cfPausedByHover && !cfPausedByDrag && !cfPausedByLightbox) {
                 cfElapsedMs += dt;
                 const pct = Math.min(100, (cfElapsedMs / CF_AUTO_INTERVAL_MS) * 100);
                 if (cfAutoProgressEl) {
@@ -2061,16 +2159,7 @@ window.__applyConfig = () => {
             { xPct: 0.84, yPct: 0.85, radius: 120, points: 12, speed: -0.00020, drift: 14, alpha: 0.08, parallax: 0.085 }
         ];
 
-        const stardustField = Array.from({ length: 52 }, (_, i) => ({
-            x: Math.random() * 1920,
-            y: Math.random() * 1080,
-            vx: (Math.random() - 0.5) * 0.26,
-            vy: -(Math.random() * 0.48 + 0.14),
-            size: Math.random() * 2.1 + 0.65,
-            phase: Math.random() * Math.PI * 2,
-            twinkle: Math.random() * 0.025 + 0.01,
-            champagne: i % 3 === 0
-        }));
+        const stardustField = []; /* dots removed per user feedback */
 
         function drawTwelvePointStarRosette(ctx, cx, cy, outerR, points, angle, alpha) {
             ctx.save();
@@ -2114,7 +2203,7 @@ window.__applyConfig = () => {
             ctx.restore();
         }
 
-        function triggerStardustBurst(originX, originY, count = 48) {
+        function triggerStardustBurst(originX, originY, count = 0) { return; /* dots removed per user feedback */
             for (let i = 0; i < count; i++) {
                 const angle = Math.random() * Math.PI * 2;
                 const velocity = Math.random() * 5.2 + 1.4;
@@ -2170,7 +2259,7 @@ window.__applyConfig = () => {
             bgCtx.fillRect(0, 0, vw, vh);
 
             const responsiveScale = Math.min(1.15, Math.max(0.62, vw / 1280));
-            sacredStarRosettes.forEach((star, idx) => {
+            [].forEach((star, idx) => {
                 const pShift = (scrollOffset * star.parallax) % (vh + 320);
                 const drawX = star.xPct * vw + Math.cos(t * 0.00038 + idx) * star.drift;
                 const drawY = ((star.yPct * vh - pShift * 0.36) % vh + vh) % vh;
@@ -2227,8 +2316,7 @@ window.__applyConfig = () => {
         window.onload = async function () {
             await window.__customerReady;
             window.__applyConfig();
-            countdownTarget = new Date(CONFIG.weddingISO).getTime();
-            if (!(countdownTarget > Date.now())) countdownTarget = Date.now() + 42 * 24 * 60 * 60 * 1000;
+            countdownTarget = window.__invitation ? new Date(CONFIG.weddingISO).getTime() : demoCountdownTarget;
             tickCountdown();
             renderCoverflow();
             updateChronicleOnScroll();
