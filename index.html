@@ -316,6 +316,16 @@ a{color:var(--silver)}
 .farewell__credit a{color:var(--frost)}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition-duration:.01s!important}
 .closing__bg img{animation:none!important;transform:none!important}}
+  @media (max-width:640px){
+  .farewell__meta{
+    background:rgba(10,18,40,.78);
+    padding:10px 18px;
+    font-size:.92rem;
+    line-height:1.5;
+    border-radius:18px;
+    max-width:88%;
+  }
+}
 </style>
 <script>
 document.documentElement.classList.add('is-sealed');
