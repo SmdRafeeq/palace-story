@@ -26,7 +26,7 @@
   --script:'Great Vibes',cursive; --amiri:'Amiri',serif;
 }
 *{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;overflow-x:clip}
 html.is-sealed{overflow:hidden}
 body{background:linear-gradient(180deg,var(--indigo) 0%,var(--indigo-2) 60%,var(--indigo) 100%);
   color:var(--ivory);font-family:var(--sans);font-size:17px;line-height:1.6;
@@ -53,7 +53,7 @@ a{color:var(--silver)}
 .cover__backdrop{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(28px) brightness(.75);transform:scale(1.15)}
 .cover__img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 38%}
 @media(min-width:760px){.cover__img{object-fit:contain}}
-.cover__scrim{position:absolute;inset:0;background:linear-gradient(to top,rgba(14,23,48,.88),transparent 46%),linear-gradient(to bottom,rgba(14,23,48,.45),transparent 30%)}
+.cover__scrim{position:absolute;inset:0;background:linear-gradient(to top,rgba(14,23,48,.92),rgba(14,23,48,.55) 34%,transparent 58%),linear-gradient(to bottom,rgba(14,23,48,.45),transparent 30%)}
 .cover__text{position:absolute;left:0;right:0;bottom:max(9vh,64px);z-index:2;text-align:center;padding:0 24px}
 .cover__bismillah{font-family:var(--amiri);font-size:1.5rem;color:var(--frost);text-shadow:0 2px 14px rgba(0,0,0,.6)}
 .cover__names{font-family:var(--script);font-size:clamp(2.6rem,12vw,4rem);line-height:1.15;margin-top:6px;text-shadow:0 2px 18px rgba(0,0,0,.65)}
@@ -125,80 +125,120 @@ a{color:var(--silver)}
 .petal{position:absolute;top:-4vh;border-radius:60% 40% 60% 40%;background:radial-gradient(circle at 35% 35%,#FFFFFF,#DCE6F2);opacity:.8;animation:fall linear infinite}
 @keyframes fall{to{transform:translate3d(var(--sway,30px),108vh,0) rotate(320deg)}}
 
-/* ---------- invitation card ---------- */
-.invite{position:relative;padding:70px 18px 10px}
-.invite__lantern{position:absolute;top:6px;width:74px;z-index:2;transform-origin:50% 0;animation:sway 5.5s ease-in-out infinite}
-.invite__lantern--l{left:8px}
-.invite__lantern--r{right:8px;animation-delay:-2.7s}
+/* ---------- invitation card (V2: arch band + clean ivory panel) ---------- */
+.invite{position:relative;padding:74px 18px 14px}
+.invite__lantern{position:absolute;top:2px;width:82px;z-index:3;transform-origin:50% 0;animation:sway 5.5s ease-in-out infinite;filter:drop-shadow(0 10px 22px rgba(0,0,0,.45))}
+.invite__lantern--l{left:2px}
+.invite__lantern--r{right:2px;animation-delay:-2.7s}
 @keyframes sway{0%,100%{transform:rotate(2.4deg)}50%{transform:rotate(-2.4deg)}}
-.invite__card{position:relative;max-width:500px;margin:0 auto;border-radius:18px;overflow:hidden;
-  box-shadow:0 30px 70px rgba(0,0,0,.5);color:var(--ink)}
-.invite__card-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.invite__inner{position:relative;padding:52px 30px 46px;text-align:center}
-.bismillah{font-family:var(--amiri);font-size:clamp(1.7rem,7.5vw,2.2rem);line-height:1.5;color:var(--ink)}
-.bismillah-tr{font-size:.92rem;color:#5A6B8C;font-style:italic;font-family:var(--serif);margin-top:4px}
-.dua{margin:22px auto 0;max-width:400px;padding:16px 18px;border:1px solid rgba(167,184,217,.65);border-radius:14px;background:rgba(255,255,255,.45)}
-.dua__ar{font-family:var(--amiri);font-size:1.28rem;line-height:1.9;color:var(--ink)}
-.dua__en{font-size:.94rem;color:#46587A;margin-top:8px;font-family:var(--serif);font-style:italic}
-.invite__lead{margin-top:26px;font-family:var(--serif);font-size:1.06rem;color:#3D4E70}
-.invite__name{font-family:var(--serif);font-weight:700;font-size:clamp(1.9rem,8.5vw,2.5rem);line-height:1.15;margin-top:14px;color:var(--ink)}
-.invite__family{font-size:.98rem;color:#5A6B8C;margin-top:3px}
-.invite__amp{font-family:var(--script);font-size:2rem;color:var(--sand);line-height:1;margin-top:10px}
-.invite__meta{margin-top:28px;padding-top:22px;border-top:1px solid rgba(142,107,78,.35)}
-.invite__date{font-family:var(--serif);font-weight:700;font-size:1.22rem}
-.invite__venue{margin-top:6px;color:#3D4E70}
-.map-link{display:inline-flex;align-items:center;gap:7px;margin-top:14px;min-height:44px;padding:10px 22px;border-radius:999px;
-  border:1px solid var(--sand);color:#6E4F35;text-decoration:none;font-weight:700;font-size:.9rem;background:rgba(255,255,255,.5)}
+.invite__card{position:relative;max-width:640px;margin:0 auto;border-radius:26px;overflow:hidden;color:var(--ink);
+  background:#F7F3EA;box-shadow:0 34px 80px rgba(0,0,0,.55),0 0 0 1px rgba(167,184,217,.35),0 0 60px rgba(167,184,217,.12)}
+.invite__band{display:block;width:100%;height:auto}
+.invite__band--top{-webkit-mask-image:linear-gradient(180deg,#000 86%,transparent);mask-image:linear-gradient(180deg,#000 86%,transparent)}
+.invite__band--bot{-webkit-mask-image:linear-gradient(180deg,transparent,#000 34%);mask-image:linear-gradient(180deg,transparent,#000 34%)}
+.invite__inner{position:relative;padding:8px 34px 6px;text-align:center}
+.invite__jasmine{position:absolute;width:86px;opacity:.9;pointer-events:none}
+.invite__jasmine--l{left:-16px;top:120px;transform:rotate(-14deg)}
+.invite__jasmine--r{right:-16px;top:120px;transform:scaleX(-1) rotate(-14deg)}
+.bismillah{font-family:var(--amiri);font-size:clamp(2rem,8.5vw,2.6rem);line-height:1.55;color:var(--ink)}
+.bismillah-tr{font-size:1rem;color:#42557A;font-style:italic;font-family:var(--serif);margin-top:2px}
+.invite__rule{width:150px;height:1px;margin:22px auto 0;position:relative;
+  background:linear-gradient(90deg,transparent,#B08D5F,transparent)}
+.invite__rule::after{content:"☾";position:absolute;left:50%;top:50%;transform:translate(-50%,-52%);
+  color:#8E6B4E;font-size:.95rem;background:#F7F3EA;padding:0 10px}
+.dua{margin:24px auto 0;max-width:470px;padding:20px 22px;border:1px solid rgba(142,107,78,.45);border-radius:16px;
+  background:linear-gradient(180deg,rgba(167,184,217,.16),rgba(167,184,217,.06));box-shadow:inset 0 0 0 4px rgba(247,243,234,.7)}
+.dua__ar{font-family:var(--amiri);font-size:1.42rem;line-height:2;color:var(--ink)}
+.dua__en{font-size:1rem;color:#3D4E70;margin-top:8px;font-family:var(--serif);font-style:italic}
+.invite__lead{margin-top:28px;font-family:var(--serif);font-size:1.13rem;line-height:1.65;color:#33456B}
+.invite__name{font-family:var(--script);font-weight:400;font-size:clamp(3rem,13vw,4.1rem);line-height:1.18;margin-top:16px;color:var(--ink)}
+.invite__family{font-size:1rem;color:#5A6B8C;margin-top:2px}
+.invite__amp{font-family:var(--serif);font-style:italic;font-size:1.5rem;color:var(--sand);line-height:1;margin-top:12px}
+.invite__meta{margin:30px auto 4px;max-width:470px;padding:22px 18px 20px;border-top:1px solid rgba(142,107,78,.4);border-bottom:1px solid rgba(142,107,78,.4)}
+.invite__date{font-family:var(--serif);font-weight:700;font-size:1.38rem;letter-spacing:.02em}
+.invite__time{margin-top:4px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;font-size:.85rem;color:#8E6B4E}
+.invite__venue{margin-top:10px;color:#33456B;font-size:1.05rem;display:flex;gap:8px;justify-content:center;align-items:flex-start}
+.invite__venue svg{width:19px;height:19px;flex:0 0 auto;margin-top:3px;fill:none;stroke:#8E6B4E;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.map-link{display:inline-flex;align-items:center;gap:7px;margin-top:16px;min-height:46px;padding:11px 26px;border-radius:999px;
+  border:1px solid var(--sand);color:#6E4F35;text-decoration:none;font-weight:700;font-size:.92rem;background:rgba(255,255,255,.65)}
 .map-link svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.map-link--dark{border-color:var(--silver);color:var(--frost);background:rgba(22,33,62,.45)}
-.jasmine{width:110px;margin:26px auto 0;opacity:.95}
+.map-link--dark{border-color:var(--silver);color:var(--frost);background:rgba(22,33,62,.45);margin-top:0}
+@media(max-width:480px){.invite__inner{padding:4px 22px 2px}.invite__lantern{width:62px}.invite__jasmine{width:64px}}
 
-/* ---------- events (door-swing) ---------- */
-.events{padding:6px 20px 10px;display:grid;gap:30px;max-width:500px;margin:0 auto}
-.event{position:relative;border-radius:16px;background:linear-gradient(180deg,rgba(244,241,234,.07),rgba(244,241,234,.03));
-  border:1px solid rgba(167,184,217,.4);padding:20px 20px 24px;text-align:center;overflow:visible;
-  perspective:900px}
-.event__door{transform-origin:left center;transition:transform 1.5s cubic-bezier(.22,.8,.3,1),opacity 1.2s ease;
-  opacity:.25;transform:rotateY(-64deg)}
-.event:nth-child(even) .event__door{transform-origin:right center;transform:rotateY(64deg)}
-.event.is-in .event__door{transform:rotateY(0);opacity:1}
-.event__rod{position:absolute;top:-12px;bottom:-12px;width:5px;border-radius:3px;z-index:3;
-  background:linear-gradient(180deg,#D8E2F2,var(--silver) 40%,#7E94BE)}
-.event:nth-child(odd) .event__rod{left:-3px}
-.event:nth-child(even) .event__rod{right:-3px}
-.event__finial{position:absolute;width:13px;height:13px;border-radius:50%;z-index:3;
-  background:radial-gradient(circle at 35% 30%,#FFFFFF,var(--silver) 65%,#7E94BE);box-shadow:0 2px 8px rgba(0,0,0,.45)}
-.event:nth-child(odd) .event__finial{left:-7px}
-.event:nth-child(even) .event__finial{right:-7px}
-.event__finial--top{top:-18px}.event__finial--bot{bottom:-18px}
-.event__art{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:50% 32%;border-radius:12px}
-.event__name{font-family:var(--serif);font-weight:700;font-size:1.75rem;margin-top:18px}
-.event__when{margin-top:6px;font-weight:700;color:var(--frost)}
-.event__venue{margin-top:3px;color:var(--silver)}
-.event__note{margin-top:8px;font-family:var(--serif);font-style:italic;color:var(--silver);font-size:1rem}
-.event__btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:6px}
-.cal-btn{display:inline-flex;align-items:center;min-height:44px;margin-top:14px;padding:10px 20px;border-radius:999px;
+/* ---------- events (V2: moonlight timeline, no doors) ---------- */
+.events{position:relative;padding:14px 20px 16px;max-width:640px;margin:0 auto}
+.events::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:1px;transform:translateX(-50%);
+  background:linear-gradient(180deg,transparent,rgba(167,184,217,.55) 8%,rgba(167,184,217,.55) 92%,transparent)}
+.event{position:relative;z-index:1;margin:0 auto 44px;max-width:560px}
+.event:last-child{margin-bottom:8px}
+.event__node{position:absolute;left:50%;top:-17px;transform:translateX(-50%);z-index:4;width:36px;height:36px;border-radius:50%;
+  background:radial-gradient(circle at 38% 34%,#2A3C66,#141F3D 75%);border:1px solid var(--silver);
+  display:flex;align-items:center;justify-content:center;color:var(--frost);font-size:1rem;
+  box-shadow:0 0 0 6px rgba(14,23,48,.85),0 0 22px rgba(167,184,217,.0);transition:box-shadow 1.2s ease .35s}
+.event.is-in .event__node{box-shadow:0 0 0 6px rgba(14,23,48,.85),0 0 26px rgba(232,238,245,.65)}
+.event__panel{position:relative;border-radius:190px 190px 22px 22px;overflow:hidden;text-align:center;
+  background:linear-gradient(180deg,#1C2A4E,#141F3D);
+  border:1px solid rgba(167,184,217,.45);box-shadow:0 26px 56px rgba(0,0,0,.42)}
+.event__art-wrap{position:relative;overflow:hidden;border-radius:190px 190px 0 0}
+.event__art{width:100%;aspect-ratio:4/3.1;object-fit:cover;object-position:50% 30%;
+  transform:scale(1.14);filter:brightness(.55) saturate(.75);transition:transform 2.2s cubic-bezier(.22,.8,.3,1),filter 1.6s ease}
+.event.is-in .event__art{transform:scale(1);filter:brightness(1) saturate(1)}
+.event__sweep{position:absolute;inset:0;pointer-events:none;opacity:0;
+  background:linear-gradient(105deg,transparent 30%,rgba(232,238,245,.5) 50%,transparent 70%);
+  transform:translateX(-130%)}
+.event.is-in .event__sweep{opacity:1;transform:translateX(130%);transition:transform 1.9s ease .25s,opacity .4s ease}
+.event__art-shade{position:absolute;inset:auto 0 0;height:46%;background:linear-gradient(to top,rgba(14,23,48,.78),transparent)}
+.event__kicker{position:absolute;left:0;right:0;bottom:16px;letter-spacing:.32em;text-transform:uppercase;
+  font-size:.7rem;font-weight:700;color:var(--silver);text-shadow:0 1px 10px rgba(0,0,0,.85)}
+.event__body{padding:22px 24px 28px}
+.event__body>*{opacity:0;transform:translateY(18px);transition:opacity .9s ease,transform .9s cubic-bezier(.22,.8,.3,1)}
+.event.is-in .event__body>*{opacity:1;transform:none}
+.event.is-in .event__body>*:nth-child(1){transition-delay:.45s}
+.event.is-in .event__body>*:nth-child(2){transition-delay:.6s}
+.event.is-in .event__body>*:nth-child(3){transition-delay:.72s}
+.event.is-in .event__body>*:nth-child(4){transition-delay:.84s}
+.event.is-in .event__body>*:nth-child(5){transition-delay:.96s}
+.event__name{font-family:var(--serif);font-weight:700;font-size:2.05rem;line-height:1.15}
+.event__when{margin-top:8px;font-weight:700;color:var(--frost);font-size:1.05rem}
+.event__venue{margin-top:4px;color:var(--silver)}
+.event__note{margin-top:10px;font-family:var(--serif);font-style:italic;color:var(--silver);font-size:1.02rem}
+.event__btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+.cal-btn{display:inline-flex;align-items:center;min-height:46px;padding:11px 22px;border-radius:999px;
   border:1px solid var(--silver);background:rgba(167,184,217,.16);color:var(--ivory);text-decoration:none;font-weight:700;font-size:.9rem}
+@media(min-width:900px){
+  .event{max-width:600px}
+  .event:nth-child(odd){margin-right:36px}
+  .event:nth-child(even){margin-left:36px}
+}
 
-/* ---------- gallery ---------- */
-.album{max-width:440px;margin:26px auto 0;padding:0 20px}
-.album__stage{position:relative;aspect-ratio:3/4;cursor:pointer}
-.album__photo{position:absolute;z-index:2;left:15.5%;top:16.5%;width:69%;height:74%;object-fit:cover;
-  border-radius:48% 48% 6px 6px / 24% 24% 6px 6px}
-.album__frame{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:14px;pointer-events:none;
-  box-shadow:0 26px 60px rgba(0,0,0,.5)}
-.album__arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:3;width:46px;height:46px;border-radius:50%;
-  background:rgba(22,33,62,.82);border:1px solid var(--silver);display:flex;align-items:center;justify-content:center}
-.album__arrow svg{width:20px;height:20px;fill:none;stroke:var(--ivory);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-.album__arrow--prev{left:-8px}.album__arrow--next{right:-8px}
-.album__caption{text-align:center;font-family:var(--serif);font-style:italic;color:var(--silver);margin-top:16px;min-height:1.5em}
-.album__dots{display:flex;gap:9px;justify-content:center;margin-top:10px}
-.album__dot{width:11px;height:11px;border-radius:50%;border:1px solid var(--silver);background:transparent;padding:0}
-.album__dot.is-on{background:var(--ivory)}
-.album__thumbs{display:flex;gap:10px;justify-content:center;margin-top:16px;flex-wrap:wrap}
-.thumb{width:58px;height:72px;border-radius:8px;overflow:hidden;border:2px solid transparent;padding:0;opacity:.65}
-.thumb img{width:100%;height:100%;object-fit:cover}
-.thumb.is-on{border-color:var(--silver);opacity:1}
+/* ---------- moments (V2: arch-window carousel) ---------- */
+.moments{max-width:640px;margin:20px auto 0;padding:0 0 4px}
+.moments__viewport{position:relative;overflow:hidden;padding:26px 0 30px;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);
+  mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
+.moments__track{display:flex;gap:18px;padding:0 calc(50% - 128px);transition:transform .85s cubic-bezier(.22,.8,.3,1);will-change:transform;cursor:grab;touch-action:pan-y}
+.moments__track.is-dragging{transition:none;cursor:grabbing}
+.moment{flex:0 0 256px;position:relative;border-radius:150px 150px 18px 18px;overflow:hidden;
+  transform:scale(.84) rotate(var(--tilt,0deg));opacity:.45;filter:brightness(.62) saturate(.8);
+  transition:transform .85s cubic-bezier(.22,.8,.3,1),opacity .85s ease,filter .85s ease,box-shadow .85s ease;
+  box-shadow:0 18px 40px rgba(0,0,0,.4)}
+.moment.is-on{transform:scale(1) rotate(0deg);opacity:1;filter:none;
+  box-shadow:0 30px 64px rgba(0,0,0,.55),0 0 0 1.5px rgba(232,238,245,.75),0 0 44px rgba(167,184,217,.4)}
+.moment img{width:100%;aspect-ratio:3/4.1;object-fit:cover;pointer-events:none}
+.moment__shade{position:absolute;inset:auto 0 0;height:38%;background:linear-gradient(to top,rgba(14,23,48,.82),transparent)}
+.moment__cap{position:absolute;left:0;right:0;bottom:16px;text-align:center;font-family:var(--serif);
+  font-style:italic;font-size:1.08rem;color:var(--frost);text-shadow:0 1px 10px rgba(0,0,0,.85);padding:0 16px}
+.moment__moon{position:absolute;top:14px;left:50%;transform:translateX(-50%);color:var(--frost);
+  font-size:1.05rem;text-shadow:0 0 14px rgba(232,238,245,.9);opacity:0;transition:opacity .8s ease .2s}
+.moment.is-on .moment__moon{opacity:1}
+.moments__controls{display:flex;align-items:center;justify-content:center;gap:22px;margin-top:2px}
+.moments__arrow{width:48px;height:48px;border-radius:50%;background:rgba(22,33,62,.82);border:1px solid var(--silver);
+  display:flex;align-items:center;justify-content:center}
+.moments__arrow svg{width:20px;height:20px;fill:none;stroke:var(--ivory);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.moments__dots{display:flex;gap:9px}
+.moments__dot{width:11px;height:11px;border-radius:50%;border:1px solid var(--silver);background:transparent;padding:0}
+.moments__dot.is-on{background:var(--ivory)}
+.moments__count{text-align:center;color:var(--silver);font-family:var(--serif);font-style:italic;margin-top:12px}
 .lightbox{position:fixed;inset:0;z-index:70;background:rgba(8,13,28,.94);display:none;align-items:center;justify-content:center;flex-direction:column;padding:24px}
 .lightbox.is-on{display:flex}
 .lightbox img{max-width:100%;max-height:80vh;border-radius:12px}
@@ -206,18 +246,23 @@ a{color:var(--silver)}
 .lightbox__close{position:absolute;top:max(16px,env(safe-area-inset-top));right:16px;width:46px;height:46px;border-radius:50%;
   border:1px solid var(--silver);color:var(--ivory);font-size:1.05rem;background:rgba(22,33,62,.8)}
 
-/* ---------- countdown ---------- */
-.countdown{text-align:center;padding:10px 20px 0}
-.countdown__moon{width:min(230px,58vw);margin:8px auto 0;filter:drop-shadow(0 0 26px rgba(167,184,217,.4))}
-.cd-row{display:flex;justify-content:center;gap:12px;margin-top:-6px;flex-wrap:nowrap}
-.cd{width:74px;height:74px;border-radius:50%;flex:0 0 auto;
-  background:radial-gradient(circle at 50% 34%,rgba(232,238,245,.2),rgba(22,33,62,.55) 72%);
-  border:1.5px solid var(--silver);box-shadow:inset 0 0 0 4px rgba(167,184,217,.18),0 10px 26px rgba(0,0,0,.4);
-  display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative}
-.cd::before{content:"";position:absolute;top:-15px;left:50%;width:1px;height:14px;background:linear-gradient(180deg,transparent,var(--silver))}
-.cd__num{font-family:var(--serif);font-weight:700;font-size:1.5rem;line-height:1;color:var(--ivory)}
-.cd__lab{font-size:.56rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--silver);margin-top:4px}
-@media(max-width:380px){.cd{width:66px;height:66px}.cd-row{gap:9px}.cd__num{font-size:1.32rem}}
+/* ---------- countdown (V2: numbers inside medallion circles) ---------- */
+.countdown{text-align:center;padding:10px 14px 0}
+.cd-stage{position:relative;width:min(560px,97vw);margin:2px auto 0;aspect-ratio:938/1391}
+.cd-stage__art{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;
+  filter:drop-shadow(0 0 30px rgba(167,184,217,.35))}
+.cd-medal{position:absolute;transform:translate(-50%,-50%);width:16.4%;aspect-ratio:1;border-radius:50%;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  background:radial-gradient(circle at 50% 36%,rgba(38,54,94,.88),rgba(16,25,50,.94) 74%);
+  box-shadow:inset 0 0 0 1.5px rgba(232,238,245,.65),inset 0 0 18px rgba(167,184,217,.35)}
+.cd-medal__num{font-family:var(--serif);font-weight:700;line-height:1;color:var(--ivory);
+  font-size:clamp(1rem,5.4vw,1.85rem);text-shadow:0 1px 8px rgba(0,0,0,.6)}
+.cd-medal__lab{font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--silver);
+  font-size:clamp(.36rem,1.75vw,.58rem);margin-top:5%}
+.cd-medal--days{left:10.6%;top:79.2%}
+.cd-medal--hours{left:34.8%;top:89.3%}
+.cd-medal--minutes{left:63.3%;top:89.3%}
+.cd-medal--seconds{left:89.6%;top:79.6%}
 
 /* ---------- RSVP ---------- */
 .reply{max-width:500px;margin:26px auto 0;padding:30px 24px;border-radius:18px;
@@ -364,10 +409,13 @@ const CONFIG = {
   <img class="invite__lantern invite__lantern--l" src="assets/decor-lantern-alpha.webp" alt="" aria-hidden="true" loading="lazy">
   <img class="invite__lantern invite__lantern--r" src="assets/decor-lantern-alpha.webp" alt="" aria-hidden="true" loading="lazy">
   <div class="invite__card" data-reveal>
-    <img class="invite__card-bg" src="assets/invite-card-bg.webp" alt="" loading="lazy">
+    <img class="invite__band invite__band--top" src="assets/invite-card-top.webp" alt="" aria-hidden="true">
     <div class="invite__inner">
+      <img class="invite__jasmine invite__jasmine--l" src="assets/decor-jasmine-alpha.webp" alt="" aria-hidden="true" loading="lazy">
+      <img class="invite__jasmine invite__jasmine--r" src="assets/decor-jasmine-alpha.webp" alt="" aria-hidden="true" loading="lazy">
       <p class="bismillah" lang="ar" dir="rtl" data-reveal>بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
       <p class="bismillah-tr" data-reveal>In the name of Allah, the Most Gracious, the Most Merciful</p>
+      <div class="invite__rule" data-reveal></div>
       <div class="dua" data-reveal>
         <p class="dua__ar" lang="ar" dir="rtl">بَارَكَ اللَّهُ لَكُمَا وَبَارَكَ عَلَيْكُمَا وَجَمَعَ بَيْنَكُمَا فِي خَيْرٍ</p>
         <p class="dua__en">“May Allah bless you both, shower His blessings upon you, and unite you in goodness.”</p>
@@ -382,11 +430,12 @@ const CONFIG = {
       </div>
       <div class="invite__meta" data-reveal>
         <p class="invite__date" data-cfg="weddingDateText"></p>
-        <p class="invite__venue" data-cfg="venue"></p>
+        <p class="invite__time" id="invite-time">11:00 AM onwards</p>
+        <p class="invite__venue"><svg viewBox="0 0 24 24"><path d="M20 10c0 4.99-5.54 10.19-7.4 11.8a1 1 0 0 1-1.2 0C9.54 20.19 4 14.99 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg><span data-cfg="venue"></span></p>
         <a class="map-link" data-cfg-href="mapUrl" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M20 10c0 4.99-5.54 10.19-7.4 11.8a1 1 0 0 1-1.2 0C9.54 20.19 4 14.99 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>View on Map</a>
       </div>
-      <img class="jasmine" src="assets/decor-jasmine-alpha.webp" alt="" aria-hidden="true" loading="lazy">
     </div>
+    <img class="invite__band invite__band--bot" src="assets/invite-card-bottom.webp" alt="" aria-hidden="true" loading="lazy">
   </div>
 </section>
 
@@ -401,24 +450,24 @@ const CONFIG = {
   <div class="events" id="events-list"></div>
 </section>
 
-<!-- 6. Gallery -->
+<!-- 6. Moments -->
 <section id="gallery">
   <div class="head">
     <p class="eyebrow" data-reveal>Painted moments</p>
     <h2 class="head__title silver-text" data-reveal>Our Moments</h2>
-    <p class="head__note" data-reveal>A few pages from the album</p>
+    <p class="head__note" data-reveal>Swipe through the album</p>
     <div class="divider" data-reveal></div>
   </div>
-  <div class="album" data-reveal>
-    <div class="album__stage" id="album-stage">
-      <img class="album__photo" id="album-photo" alt="Couple photo">
-      <img class="album__frame" src="assets/gallery-frame.webp" alt="" aria-hidden="true">
-      <button class="album__arrow album__arrow--prev" id="album-prev" type="button" aria-label="Previous photo"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
-      <button class="album__arrow album__arrow--next" id="album-next" type="button" aria-label="Next photo"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+  <div class="moments" data-reveal>
+    <div class="moments__viewport" id="moments-viewport">
+      <div class="moments__track" id="moments-track"></div>
     </div>
-    <p class="album__caption" id="album-caption"></p>
-    <div class="album__dots" id="album-dots"></div>
-    <div class="album__thumbs" id="album-thumbs"></div>
+    <div class="moments__controls">
+      <button class="moments__arrow" id="moments-prev" type="button" aria-label="Previous photo"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <div class="moments__dots" id="moments-dots"></div>
+      <button class="moments__arrow" id="moments-next" type="button" aria-label="Next photo"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+    </div>
+    <p class="moments__count" id="moments-count"></p>
   </div>
 </section>
 <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer">
@@ -434,14 +483,12 @@ const CONFIG = {
     <h2 class="head__title silver-text" data-reveal>Until the Nikah</h2>
     <div class="divider" data-reveal></div>
   </div>
-  <div data-reveal>
-    <img class="countdown__moon" src="assets/countdown-moon-alpha.webp" alt="" aria-hidden="true" loading="lazy">
-    <div class="cd-row">
-      <div class="cd"><span class="cd__num" data-cd="days">00</span><span class="cd__lab">Days</span></div>
-      <div class="cd"><span class="cd__num" data-cd="hours">00</span><span class="cd__lab">Hours</span></div>
-      <div class="cd"><span class="cd__num" data-cd="minutes">00</span><span class="cd__lab">Minutes</span></div>
-      <div class="cd"><span class="cd__num" data-cd="seconds">00</span><span class="cd__lab">Seconds</span></div>
-    </div>
+  <div class="cd-stage" data-reveal>
+    <img class="cd-stage__art" src="assets/countdown-moon-alpha.webp" alt="" aria-hidden="true" loading="lazy">
+    <div class="cd-medal cd-medal--days"><span class="cd-medal__num" data-cd="days">00</span><span class="cd-medal__lab">Days</span></div>
+    <div class="cd-medal cd-medal--hours"><span class="cd-medal__num" data-cd="hours">00</span><span class="cd-medal__lab">Hours</span></div>
+    <div class="cd-medal cd-medal--minutes"><span class="cd-medal__num" data-cd="minutes">00</span><span class="cd-medal__lab">Minutes</span></div>
+    <div class="cd-medal cd-medal--seconds"><span class="cd-medal__num" data-cd="seconds">00</span><span class="cd-medal__lab">Seconds</span></div>
   </div>
 </section>
 
@@ -598,6 +645,10 @@ const $$ = (s, c) => Array.from((c||document).querySelectorAll(s));
 /* config text */
 $$("[data-cfg]").forEach(el => { const v = CONFIG[el.dataset.cfg]; if (v) el.textContent = v; });
 $$("[data-cfg-href]").forEach(el => { const v = CONFIG[el.dataset.cfgHref]; if (v) el.href = v; });
+(function(){ const t = $("#invite-time"); if (!t) return;
+  const d = new Date(CONFIG.weddingISO);
+  if (!isNaN(d)) t.textContent = d.toLocaleTimeString("en-IN",{hour:"numeric",minute:"2-digit",hour12:true,timeZone:"Asia/Kolkata"}).toUpperCase() + " onwards";
+})();
 
 /* ---------- music (button appears only if a track loads) ---------- */
 const music = $("#bg-music"), musicBtn = $("#music-toggle");
@@ -695,62 +746,82 @@ $("#save-date").addEventListener("click", e => {
     CONFIG.venue), "_blank", "noopener");
 });
 
-/* ---------- events (door-swing cards) ---------- */
+/* ---------- events (V2 moonlight timeline) ---------- */
 const list = $("#events-list");
-CONFIG.events.forEach(ev => {
-  const a = document.createElement("article"); a.className = "event"; a.setAttribute("data-reveal","");
+CONFIG.events.forEach((ev, idx) => {
+  const a = document.createElement("article"); a.className = "event";
   const cal = calendarUrl(CONFIG.bride + " & " + CONFIG.groom + " — " + ev.name, ev.iso || CONFIG.weddingISO,
     ev.name + " · " + ev.date + " · " + ev.time + " · " + ev.venue, ev.venue);
-  a.innerHTML = `<span class="event__rod" aria-hidden="true"></span>
-    <span class="event__finial event__finial--top" aria-hidden="true"></span>
-    <span class="event__finial event__finial--bot" aria-hidden="true"></span>
-    <div class="event__door">
-      <img class="event__art" src="${ev.art}" alt="${ev.name}" loading="lazy">
-      <h3 class="event__name">${ev.name}</h3>
-      <p class="event__when">${ev.date} · ${ev.time}</p>
-      <p class="event__venue">${ev.venue}</p>
-      ${ev.note ? `<p class="event__note">${ev.note}</p>` : ""}
-      <div class="event__btns">
-        <a class="cal-btn" href="${cal}" target="_blank" rel="noopener">Add to Calendar</a>
-        <a class="map-link map-link--dark" href="${CONFIG.mapUrl}" target="_blank" rel="noopener">View on Map</a>
+  a.innerHTML = `<span class="event__node" aria-hidden="true">☾</span>
+    <div class="event__panel">
+      <div class="event__art-wrap">
+        <img class="event__art" src="${ev.art}" alt="${ev.name}" loading="lazy">
+        <span class="event__sweep" aria-hidden="true"></span>
+        <span class="event__art-shade" aria-hidden="true"></span>
+        <p class="event__kicker">Ceremony ${["One","Two","Three","Four","Five"][idx] || (idx+1)}</p>
+      </div>
+      <div class="event__body">
+        <h3 class="event__name">${ev.name}</h3>
+        <p class="event__when">${ev.date}${ev.time ? " · " + ev.time : ""}</p>
+        <p class="event__venue">${ev.venue}</p>
+        ${ev.note ? `<p class="event__note">${ev.note}</p>` : ""}
+        <div class="event__btns">
+          <a class="cal-btn" href="${cal}" target="_blank" rel="noopener">Add to Calendar</a>
+          <a class="map-link map-link--dark" href="${CONFIG.mapUrl}" target="_blank" rel="noopener">View on Map</a>
+        </div>
       </div>
     </div>`;
   list.appendChild(a); io.observe(a);
 });
 
-/* ---------- gallery ---------- */
-let gi = 0, gTimer = null, touchX = null;
-const photo = $("#album-photo"), cap = $("#album-caption"), dots = $("#album-dots"), thumbs = $("#album-thumbs");
-CONFIG.photos.forEach((p, i) => {
-  const d = document.createElement("button"); d.className = "album__dot"; d.type = "button"; d.setAttribute("aria-label", "Photo " + (i+1));
+/* ---------- moments (V2 arch-window carousel) ---------- */
+let gi = 0, gTimer = null;
+const track = $("#moments-track"), dots = $("#moments-dots"), count = $("#moments-count");
+CONFIG.photos.forEach((ph, i) => {
+  const fig = document.createElement("figure"); fig.className = "moment";
+  fig.style.setProperty("--tilt", (i % 2 ? 2.2 : -2.2) + "deg");
+  fig.innerHTML = `<img src="${ph.src}" alt="${ph.caption || "Couple photo"}" loading="lazy">
+    <span class="moment__shade" aria-hidden="true"></span><span class="moment__moon" aria-hidden="true">☾</span>
+    ${ph.caption ? `<figcaption class="moment__cap">${ph.caption}</figcaption>` : ""}`;
+  fig.addEventListener("click", () => { if (Math.abs(dragDX) > 8) return; if (i !== gi) showPhoto(i, true); else openLightbox(); });
+  track.appendChild(fig);
+  const d = document.createElement("button"); d.className = "moments__dot"; d.type = "button"; d.setAttribute("aria-label", "Photo " + (i+1));
   d.addEventListener("click", () => showPhoto(i, true)); dots.appendChild(d);
-  const t = document.createElement("button"); t.className = "thumb"; t.type = "button"; t.setAttribute("aria-label", "Show photo " + (i+1));
-  t.innerHTML = `<img src="${p.src}" alt="" loading="lazy">`; t.addEventListener("click", () => showPhoto(i, true)); thumbs.appendChild(t);
 });
 function showPhoto(i, manual){
   gi = (i + CONFIG.photos.length) % CONFIG.photos.length;
-  photo.src = CONFIG.photos[gi].src; cap.textContent = CONFIG.photos[gi].caption;
-  $$(".album__dot", dots).forEach((d, j) => d.classList.toggle("is-on", j === gi));
-  $$(".thumb", thumbs).forEach((t, j) => t.classList.toggle("is-on", j === gi));
+  track.style.transform = `translateX(${-gi * 274}px)`;
+  $$(".moment", track).forEach((m, j) => m.classList.toggle("is-on", j === gi));
+  $$(".moments__dot", dots).forEach((d, j) => d.classList.toggle("is-on", j === gi));
+  count.textContent = (gi + 1) + " of " + CONFIG.photos.length;
   if (manual) restartAuto();
 }
-function restartAuto(){ clearInterval(gTimer); gTimer = setInterval(() => showPhoto(gi+1), 5000); }
-$("#album-prev").addEventListener("click", () => showPhoto(gi-1, true));
-$("#album-next").addEventListener("click", () => showPhoto(gi+1, true));
-const stage = $("#album-stage");
-stage.addEventListener("touchstart", e => { touchX = e.touches[0].clientX; }, {passive:true});
-stage.addEventListener("touchend", e => {
-  if (touchX === null) return;
-  const dx = e.changedTouches[0].clientX - touchX; touchX = null;
-  if (Math.abs(dx) > 42) showPhoto(gi + (dx < 0 ? 1 : -1), true);
-}, {passive:true});
+function restartAuto(){ clearInterval(gTimer); gTimer = setInterval(() => showPhoto(gi+1), 5200); }
+$("#moments-prev").addEventListener("click", () => showPhoto(gi-1, true));
+$("#moments-next").addEventListener("click", () => showPhoto(gi+1, true));
+let dragX = null, dragDX = 0;
+const viewport = $("#moments-viewport");
+viewport.addEventListener("pointerdown", e => { dragX = e.clientX; dragDX = 0; track.classList.add("is-dragging"); });
+viewport.addEventListener("pointermove", e => {
+  if (dragX === null) return;
+  dragDX = e.clientX - dragX;
+  track.style.transform = `translateX(${-gi * 274 + dragDX}px)`;
+});
+function endDrag(){
+  if (dragX === null) return;
+  track.classList.remove("is-dragging");
+  const dx = dragDX; dragX = null;
+  if (Math.abs(dx) > 46) showPhoto(gi + (dx < 0 ? 1 : -1), true); else showPhoto(gi);
+  setTimeout(() => { dragDX = 0; }, 60);
+}
+viewport.addEventListener("pointerup", endDrag);
+viewport.addEventListener("pointercancel", endDrag);
 showPhoto(0); restartAuto();
 const lb = $("#lightbox");
-stage.addEventListener("click", e => {
-  if (e.target.closest(".album__arrow")) return;
+function openLightbox(){
   $("#lb-img").src = CONFIG.photos[gi].src; $("#lb-cap").textContent = CONFIG.photos[gi].caption;
   lb.classList.add("is-on");
-});
+}
 $("#lb-close").addEventListener("click", () => lb.classList.remove("is-on"));
 lb.addEventListener("click", e => { if (e.target === lb) lb.classList.remove("is-on"); });
 
@@ -788,7 +859,7 @@ function updateWhatsAppButton(){
       "Assalamu alaikum " + CONFIG.bride + " & " + CONFIG.groom + ",",
       "RSVP from " + (guest || "a guest") + ": " + attendingLabel[attending] + (attending !== "dua" ? " (" + guests + (guests > 1 ? " guests" : " guest") + ")" : "") + ".",
       msg ? "Message: " + msg : "",
-      "Invitation: " + location.origin + "/i/" + inv.slug.replace(/-([a-z0-9]{4,8})$/, "/$1")
+      "Invitation: " + location.origin + "/i/" + String(inv.slug || new URLSearchParams(location.search).get("invite") || "").replace(/-([a-z0-9]{4,8})$/, "/$1")
     ].filter(Boolean);
     const url = "https://wa.me/" + (num.length === 10 ? "91" + num : num) + "?text=" + encodeURIComponent(lines.join("\n"));
     btns.forEach(b => { b.href = url; b.textContent = "Send RSVP on WhatsApp"; });
