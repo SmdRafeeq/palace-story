@@ -12,6 +12,8 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/poster.webp">
 <link rel="preload" as="image" href="assets/hero.webp">
+<link rel="preload" as="image" href="assets/door-left.webp">
+<link rel="preload" as="image" href="assets/door-right.webp">
 <style>
 @font-face{font-family:"Noto Serif Telugu";src:url("assets/fonts/noto-serif-telugu.woff2") format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:"Noto Serif Telugu";src:url("assets/fonts/noto-serif-telugu-bold.woff2") format("woff2");font-weight:700;font-display:swap}
@@ -234,6 +236,84 @@ body.opened .hero__text>*:nth-child(6){animation-delay:.62s}
 .venue-card p{margin:10px 0 22px}
 .venue-actions .btn{flex:1 1 200px}
 
+
+/* ---------- v3: real temple doors ---------- */
+#cover{perspective:1500px;background:transparent}
+#cover::before{display:none}
+#cover::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;opacity:0;
+ background:radial-gradient(46% 62% at 50% 46%,rgba(255,214,130,.55),rgba(232,168,18,.24) 46%,transparent 72%);
+ transition:opacity .9s ease .25s}
+#cover.open::after{opacity:1}
+.door{background-size:cover;background-position:center center;background-repeat:no-repeat;
+ transition:transform 2.2s cubic-bezier(.55,.06,.25,1),filter 2.2s ease;will-change:transform;backface-visibility:hidden}
+.door--l{background-image:url("assets/door-left.webp");transform-origin:left center;border:none;
+ box-shadow:inset -28px 0 42px rgba(0,0,0,.55)}
+.door--r{background-image:url("assets/door-right.webp");transform-origin:right center;border:none;
+ box-shadow:inset 28px 0 42px rgba(0,0,0,.55)}
+@media(min-width:760px){
+ .door--l{background-image:url("assets/door-left-wide.webp")}
+ .door--r{background-image:url("assets/door-right-wide.webp")}
+}
+.door::before{content:"";position:absolute;inset:0;border:none;border-radius:0;background:none;pointer-events:none}
+.door--l::before{background:linear-gradient(90deg,rgba(0,0,0,.38),transparent 16%,transparent 84%,rgba(0,0,0,.30))}
+.door--r::before{background:linear-gradient(90deg,rgba(0,0,0,.30),transparent 16%,transparent 84%,rgba(0,0,0,.38))}
+.door::after{content:"";position:absolute;inset:0;border:none;border-radius:0;box-shadow:none;opacity:0;
+ transition:opacity 1.4s ease;pointer-events:none}
+.door--l::after{background:linear-gradient(90deg,rgba(0,0,0,.72),rgba(0,0,0,.18) 62%,rgba(255,205,110,.34))}
+.door--r::after{background:linear-gradient(270deg,rgba(0,0,0,.72),rgba(0,0,0,.18) 62%,rgba(255,205,110,.34))}
+.door-knob{display:none}
+#cover.open .door--l{transform:rotateY(-104deg);filter:brightness(.72)}
+#cover.open .door--r{transform:rotateY(104deg);filter:brightness(.72)}
+#cover.open .door::after{opacity:1}
+.cover-center{background:radial-gradient(closest-side,rgba(24,3,9,.58),rgba(24,3,9,.22) 62%,transparent 82%)}
+/* ---------- v3: hero = first version; desktop wide shows full temple top ---------- */
+.hero__pic{position:absolute;inset:0;display:block}
+.hero__img{object-fit:cover;object-position:center top}
+@media(min-width:760px){
+ .hero::before{display:none}
+ .hero__img{object-fit:cover;object-position:center top}
+ .hero__shade{background:linear-gradient(180deg,rgba(61,10,21,.08),transparent 34%,transparent 56%,rgba(61,10,21,.38))}
+}
+/* ---------- v3: moments 2.5D parallax + Ken Burns + depth tilt + cinemagraph ---------- */
+.carousel{perspective:1100px}
+.frame{aspect-ratio:4/5.1;--px:0;--py:0;--rx:0deg;--ry:0deg}
+.moment-stage{position:absolute;inset:0;transform-style:preserve-3d;
+ transform:rotateX(var(--rx)) rotateY(var(--ry));will-change:transform}
+.moment-wrap{position:absolute;inset:-4.5%;will-change:transform}
+.moment-wrap--bg{transform:translate3d(calc(var(--px)*-11px),calc(var(--py)*-8px),-46px)}
+.moment-wrap--main{transform:translate3d(calc(var(--px)*8px),calc(var(--py)*6px),26px)}
+.moment-wrap img{width:100%;height:100%;object-fit:cover;aspect-ratio:auto}
+.moment-bg{filter:blur(7px) brightness(.62) saturate(1.15);transform:scale(1.16)}
+.moment-main.kb{animation:kenBurns 10s ease-in-out infinite alternate;will-change:transform}
+@keyframes kenBurns{from{transform:scale(1.03) translate(-1.4%,.6%)}to{transform:scale(1.14) translate(1.4%,-1.6%)}}
+.frame.swap .moment-main{animation:momentIn .75s cubic-bezier(.22,1,.36,1),kenBurns 10s ease-in-out .75s infinite alternate}
+.moment-shimmer{position:absolute;inset:0;z-index:2;pointer-events:none;mix-blend-mode:screen;opacity:.55;
+ background:linear-gradient(115deg,transparent 32%,rgba(255,226,160,.34) 47%,rgba(255,255,255,.16) 53%,transparent 68%);
+ background-size:260% 100%;animation:shimmerSweep 6.5s ease-in-out infinite}
+@keyframes shimmerSweep{0%{background-position:118% 0}55%,100%{background-position:-42% 0}}
+.moment-petals{position:absolute;inset:0;z-index:2;overflow:hidden;pointer-events:none}
+.moment-petals span{position:absolute;top:-4%;width:11px;height:14px;border-radius:80% 4px 80% 4px;opacity:0;
+ background:radial-gradient(circle at 35% 30%,#FFE9A8,#E8A812 62%,#B45309);
+ animation:petalFall 8s linear infinite}
+.moment-petals span:nth-child(1){left:12%;animation-delay:0s}
+.moment-petals span:nth-child(2){left:26%;animation-delay:2.6s;transform:scale(.75)}
+.moment-petals span:nth-child(3){left:41%;animation-delay:1.2s}
+.moment-petals span:nth-child(4){left:55%;animation-delay:4.1s;transform:scale(.65)}
+.moment-petals span:nth-child(5){left:67%;animation-delay:.7s}
+.moment-petals span:nth-child(6){left:78%;animation-delay:3.3s;transform:scale(.85)}
+.moment-petals span:nth-child(7){left:88%;animation-delay:5.2s}
+.moment-petals span:nth-child(8){left:34%;animation-delay:6.1s;transform:scale(.6)}
+@keyframes petalFall{0%{opacity:0;transform:translate3d(0,-6%,0) rotate(0deg)}
+ 12%{opacity:.85}50%{transform:translate3d(16px,300px,0) rotate(190deg)}
+ 88%{opacity:.7}100%{opacity:0;transform:translate3d(-10px,640px,0) rotate(360deg)}}
+.frame::after{z-index:3}
+.car-btn{z-index:4}
+@media(prefers-reduced-motion:reduce){
+ .moment-main.kb,.moment-shimmer,.moment-petals span{animation:none!important}
+ .moment-stage,.moment-wrap{transform:none!important}
+ .door{transition-duration:.01s}
+}
+
 /* animations off (screenshot mode) */
 body.no-anim *,body.no-anim *::before,body.no-anim *::after{animation:none!important;transition:none!important}
 body.no-anim [data-reveal]{opacity:1!important;transform:none!important}
@@ -261,7 +341,7 @@ body.no-anim .fab{display:none!important}
 <main>
 <!-- hero -->
 <header class="hero">
-  <img class="hero__img" src="assets/hero.webp" alt="Golden Tirupati temple gopuram with marigold garlands and brass lamps">
+  <picture class="hero__pic"><source media="(min-width:760px)" srcset="assets/hero-desktop.webp"><img class="hero__img" src="assets/hero.webp" alt="Golden Tirupati temple gopuram with marigold garlands and brass lamps"></picture>
   <div class="hero__shade"></div>
   <div class="hero__text">
     <p class="hero__shubham telugu" data-reveal>శుభమస్తు</p>
@@ -312,7 +392,12 @@ body.no-anim .fab{display:none!important}
     <h2 class="title" data-reveal>Our Moments</h2>
     <div class="rule" data-reveal></div>
     <div class="carousel" data-reveal>
-      <div class="frame"><img id="moment-img" src="assets/gallery-1.webp" alt="Couple before the golden temple gopuram"></div>
+      <div class="frame" id="moment-frame"><div class="moment-stage" id="moment-stage">
+        <div class="moment-wrap moment-wrap--bg"><img class="moment-bg" id="moment-bg" src="assets/gallery-1.webp" alt="" aria-hidden="true"></div>
+        <div class="moment-wrap moment-wrap--main"><img class="moment-main" id="moment-img" src="assets/gallery-1.webp" alt="Couple before the golden temple gopuram"></div>
+        <div class="moment-shimmer" aria-hidden="true"></div>
+        <div class="moment-petals" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+      </div></div>
       <button class="car-btn car-btn--l" id="car-prev" type="button" aria-label="Previous photo">‹</button>
       <button class="car-btn car-btn--r" id="car-next" type="button" aria-label="Next photo">›</button>
       <div class="filmstrip" id="car-thumbs"></div>
@@ -600,7 +685,7 @@ $("#open-invite").addEventListener("click", () => {
   ringBell(); setMusic(true);
   const cover = $("#cover"); cover.classList.add("open");
   document.body.classList.remove("locked"); document.body.classList.add("opened");
-  setTimeout(() => cover.classList.add("gone"), 1750);
+  setTimeout(() => cover.classList.add("gone"), 2400);
 });
 $("#fs-toggle").addEventListener("click", () => {
   if (document.fullscreenElement) document.exitFullscreen().catch(()=>{});
@@ -616,7 +701,9 @@ thumbs.innerHTML = CONFIG.photos.map((ph,i) => `<button type="button" aria-label
 Array.from(thumbs.children).forEach((b,i) => b.addEventListener("click", () => { show(i); auto(); }));
 function show(i){
   idx = (i + CONFIG.photos.length) % CONFIG.photos.length;
-  img.src = CONFIG.photos[idx].src; cap.textContent = CONFIG.photos[idx].caption || "";
+  img.src = CONFIG.photos[idx].src; const bg = $("#moment-bg"); if (bg) bg.src = CONFIG.photos[idx].src;
+  img.classList.remove("kb"); void img.offsetWidth; img.classList.add("kb");
+  cap.textContent = CONFIG.photos[idx].caption || "";
   const fr = img.closest(".frame"); fr.classList.remove("swap"); void fr.offsetWidth; fr.classList.add("swap");
   Array.from(dots.children).forEach((d,j) => d.classList.toggle("on", j === idx));
   Array.from(thumbs.children).forEach((d,j) => d.classList.toggle("on", j === idx));
@@ -643,6 +730,37 @@ if (!noAnim) {
     raf = (cur !== target) ? requestAnimationFrame(step) : null;
   };
   addEventListener("scroll", () => { if (!raf) raf = requestAnimationFrame(step); }, {passive:true});
+}
+
+
+/* moments: 2.5D parallax + depth tilt (pointer + scroll), 60fps lerp */
+if (!noAnim && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  const frameEl = $("#moment-frame"), carEl = $(".carousel");
+  let tx = 0, ty = 0, cx = 0, cy = 0, visible = false, raf2 = null;
+  const loop = () => {
+    cx += (tx - cx) * 0.07; cy += (ty - cy) * 0.07;
+    frameEl.style.setProperty("--px", cx.toFixed(3));
+    frameEl.style.setProperty("--py", cy.toFixed(3));
+    frameEl.style.setProperty("--ry", (cx * 5).toFixed(2) + "deg");
+    frameEl.style.setProperty("--rx", (-cy * 4).toFixed(2) + "deg");
+    raf2 = (visible && (Math.abs(tx-cx) > .001 || Math.abs(ty-cy) > .001)) ? requestAnimationFrame(loop) : null;
+    if (visible && !raf2 && (Math.abs(tx-cx) > .001 || Math.abs(ty-cy) > .001)) raf2 = requestAnimationFrame(loop);
+  };
+  const kick = () => { if (!raf2) raf2 = requestAnimationFrame(loop); };
+  new IntersectionObserver(es => es.forEach(e => { visible = e.isIntersecting; if (visible) kick(); }), {threshold:.12}).observe(carEl);
+  carEl.addEventListener("pointermove", e => {
+    const r = carEl.getBoundingClientRect();
+    tx = Math.max(-1, Math.min(1, ((e.clientX - r.left) / r.width - .5) * 2));
+    ty = Math.max(-1, Math.min(1, ((e.clientY - r.top) / r.height - .5) * 2));
+    kick();
+  }, {passive:true});
+  carEl.addEventListener("pointerleave", () => { tx = 0; ty = 0; kick(); }, {passive:true});
+  addEventListener("scroll", () => {
+    if (!visible) return;
+    const r = carEl.getBoundingClientRect();
+    const p = (r.top + r.height/2 - innerHeight/2) / innerHeight;
+    ty = Math.max(-1, Math.min(1, -p * 1.4)); kick();
+  }, {passive:true});
 }
 
 /* countdown */
