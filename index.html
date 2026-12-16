@@ -340,6 +340,38 @@ body.opened .hero__text>*:nth-child(6){animation-delay:.62s}
 .carousel{text-align:center}
 .dots button{border-color:var(--gold2)}
 
+/* ---------- v5: moments dot-mask transition (own implementation) ---------- */
+@property --r{syntax:"<length>";inherits:false;initial-value:0px}
+.frame{aspect-ratio:4/5}
+.moment-layer{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;aspect-ratio:auto;display:block}
+.moment-layer--base{z-index:1}
+.moment-layer--next{z-index:2;opacity:0;--r:0px;
+ -webkit-mask-image:radial-gradient(circle at center,#000 var(--r),transparent calc(var(--r) + .5px));
+ mask-image:radial-gradient(circle at center,#000 var(--r),transparent calc(var(--r) + .5px));
+ -webkit-mask-size:32px 32px;mask-size:32px 32px;
+ -webkit-mask-repeat:repeat;mask-repeat:repeat;
+ -webkit-mask-position:center;mask-position:center}
+.moment-layer--next.revealing{opacity:1;animation:dotReveal 1.2s cubic-bezier(.22,1,.36,1) forwards}
+@keyframes dotReveal{from{--r:0px}to{--r:23px}}
+.moment-layer--next.fading{opacity:0;transition:opacity 1.2s ease;
+ -webkit-mask-image:none;mask-image:none}
+.moment-layer--next.fading.on{opacity:1}
+.moment-petals{z-index:3}
+@media(prefers-reduced-motion:reduce){
+ .moment-layer--next.revealing{animation:none}
+}
+
+/* ---------- v6: moments plain black photo frame ---------- */
+.carousel{padding-top:0}
+.carousel::before{display:none}
+.frame{margin:0 auto;border:14px solid #111;border-radius:4px;background:#111;
+ box-shadow:0 24px 54px rgba(0,0,0,.6)}
+.frame::before{display:none}
+.frame::after{background:none}
+.filmstrip button{border:3px solid #111;outline:none;border-radius:3px;box-shadow:0 8px 18px rgba(0,0,0,.45)}
+.filmstrip button.on{border-color:#000;outline:2px solid rgba(255,255,255,.75);outline-offset:1px}
+.caption{background:none;border:none;box-shadow:none;color:#FFE9A8;padding:0}
+
 /* animations off (screenshot mode) */
 body.no-anim *,body.no-anim *::before,body.no-anim *::after{animation:none!important;transition:none!important}
 body.no-anim [data-reveal]{opacity:1!important;transform:none!important}
@@ -419,9 +451,8 @@ body.no-anim .fab{display:none!important}
     <div class="rule" data-reveal></div>
     <div class="carousel" data-reveal>
       <div class="frame" id="moment-frame"><div class="moment-stage" id="moment-stage">
-        <div class="moment-wrap moment-wrap--bg"><img class="moment-bg" id="moment-bg" src="assets/gallery-1.webp" alt="" aria-hidden="true"></div>
-        <div class="moment-wrap moment-wrap--main"><img class="moment-main" id="moment-img" src="assets/gallery-1.webp" alt="Couple before the golden temple gopuram"></div>
-        <div class="moment-shimmer" aria-hidden="true"></div>
+        <img class="moment-layer moment-layer--base" id="moment-img" src="assets/gallery-1.webp" alt="Couple before the golden temple gopuram">
+        <img class="moment-layer moment-layer--next" id="moment-next" src="assets/gallery-1.webp" alt="" aria-hidden="true">
         <div class="moment-petals" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
       </div></div>
       <button class="car-btn car-btn--l" id="car-prev" type="button" aria-label="Previous photo">‹</button>
@@ -718,31 +749,54 @@ $("#fs-toggle").addEventListener("click", () => {
   else document.documentElement.requestFullscreen().catch(()=>{});
 });
 
-/* carousel */
-let idx = 0, timer = null;
-const img = $("#moment-img"), cap = $("#car-caption"), dots = $("#car-dots");
+/* carousel: dot-mask reveal (hold ~3s, transition 1.2s) */
+let idx = 0, timer = null, transitioning = false, settleTimer = null;
+const img = $("#moment-img"), nextImg = $("#moment-next"), cap = $("#car-caption"), dots = $("#car-dots");
+const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const staticMode = noAnim || reducedMotion;
+/* @property support decides dot-mask vs crossfade fallback */
+let dotMaskOK = !!(window.CSS && typeof CSS.registerProperty === "function");
+if (dotMaskOK){ try { CSS.registerProperty({name:"--r", syntax:"<length>", inherits:false, initialValue:"0px"}); } catch(e){ /* already registered via @property in CSS */ } }
+CONFIG.photos.forEach(ph => { const p = new Image(); p.src = ph.src; });
 dots.innerHTML = CONFIG.photos.map((_,i) => `<button type="button" aria-label="Photo ${i+1}"></button>`).join("");
 const thumbs = $("#car-thumbs");
 thumbs.innerHTML = CONFIG.photos.map((ph,i) => `<button type="button" aria-label="Show photo ${i+1}"><img src="${ph.src}" alt="" loading="lazy"></button>`).join("");
 Array.from(thumbs.children).forEach((b,i) => b.addEventListener("click", () => { show(i); auto(); }));
-function show(i){
-  idx = (i + CONFIG.photos.length) % CONFIG.photos.length;
-  img.src = CONFIG.photos[idx].src; const bg = $("#moment-bg"); if (bg) bg.src = CONFIG.photos[idx].src;
-  img.classList.remove("kb"); void img.offsetWidth; img.classList.add("kb");
+function markUI(){
   cap.textContent = CONFIG.photos[idx].caption || "";
-  const fr = img.closest(".frame"); fr.classList.remove("swap"); void fr.offsetWidth; fr.classList.add("swap");
   Array.from(dots.children).forEach((d,j) => d.classList.toggle("on", j === idx));
   Array.from(thumbs.children).forEach((d,j) => d.classList.toggle("on", j === idx));
 }
-function auto(){ clearInterval(timer); if (!noAnim) timer = setInterval(() => show(idx + 1), 3800); }
+function settle(){
+  clearTimeout(settleTimer);
+  img.src = CONFIG.photos[idx].src;
+  nextImg.classList.remove("revealing","fading","on");
+  transitioning = false;
+}
+function show(i, instant){
+  const target = (i + CONFIG.photos.length) % CONFIG.photos.length;
+  if (transitioning) settle();
+  idx = target; markUI();
+  if (instant || staticMode || CONFIG.photos.length < 2){ settle(); return; }
+  transitioning = true;
+  nextImg.src = CONFIG.photos[idx].src;
+  nextImg.classList.remove("revealing","fading","on"); void nextImg.offsetWidth;
+  if (dotMaskOK){ nextImg.classList.add("revealing"); }
+  else { nextImg.classList.add("fading"); requestAnimationFrame(() => nextImg.classList.add("on")); }
+  settleTimer = setTimeout(settle, 1250);
+}
+function auto(){ clearInterval(timer); if (!staticMode) timer = setInterval(() => show(idx + 1), 4200); }
 $("#car-prev").addEventListener("click", () => { show(idx - 1); auto(); });
 $("#car-next").addEventListener("click", () => { show(idx + 1); auto(); });
 Array.from(dots.children).forEach((d,i) => d.addEventListener("click", () => { show(i); auto(); }));
+const frameEl2 = $("#moment-frame");
 let touchX = null;
-img.addEventListener("touchstart", e => touchX = e.touches[0].clientX, {passive:true});
-img.addEventListener("touchend", e => { if (touchX === null) return;
+frameEl2.addEventListener("touchstart", e => { touchX = e.touches[0].clientX; clearInterval(timer); }, {passive:true});
+frameEl2.addEventListener("touchend", e => { if (touchX === null) return;
   const dx = e.changedTouches[0].clientX - touchX; if (Math.abs(dx) > 42) show(idx + (dx < 0 ? 1 : -1)); touchX = null; auto(); }, {passive:true});
-show(0); auto();
+frameEl2.addEventListener("pointerenter", () => clearInterval(timer));
+frameEl2.addEventListener("pointerleave", () => auto());
+show(0, true); auto();
 
 /* hero text: gentle parallax on scroll (no jump) */
 if (!noAnim) {
