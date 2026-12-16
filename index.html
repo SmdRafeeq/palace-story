@@ -149,6 +149,91 @@ body.opened .fab{display:flex}
 #music-toggle.is-playing .bars{display:block}
 #music-toggle.is-playing .note{display:none}
 @media(max-width:400px){section{padding:56px 14px}.leaf img{height:200px}.count__row{gap:7px}.unit b{font-size:1.55rem}}
+
+/* ---------- v2 fixes ---------- */
+html,body{overflow-x:clip;max-width:100%}
+body{position:relative}
+main,section,header,footer{max-width:100%;overflow-x:clip}
+.hero{position:relative;overflow:hidden}
+.closing{position:relative}
+#cover{width:100%;max-width:100%}
+.door{min-width:0;overflow:hidden;background:
+ radial-gradient(120% 60% at 50% 0%,rgba(232,201,106,.22),transparent 55%),
+ repeating-linear-gradient(90deg,rgba(0,0,0,.16) 0 3px,transparent 3px 54px),
+ linear-gradient(160deg,#7A1E38,var(--maroon) 55%,#380914)}
+.door::after{content:"";position:absolute;inset:38px 26px;border:1px solid rgba(232,201,106,.5);border-radius:120px 120px 8px 8px;
+ background:radial-gradient(circle at 50% 18%,rgba(232,201,106,.20),transparent 42%),
+ repeating-radial-gradient(circle at 50% 50%,transparent 0 34px,rgba(201,162,39,.07) 34px 35px);
+ box-shadow:inset 0 0 0 6px rgba(61,10,21,.35),inset 0 0 42px rgba(0,0,0,.45)}
+.door-knob{position:absolute;top:63%;width:54px;height:54px;border-radius:50%;border:3px solid var(--gold2);
+ box-shadow:0 0 0 5px rgba(201,162,39,.25),0 10px 24px rgba(0,0,0,.55),inset 0 0 14px rgba(232,201,106,.5);
+ background:radial-gradient(circle at 35% 30%,#FFE9A8,var(--gold) 55%,#7A5A0E);z-index:2}
+.door--l .door-knob{right:18px}.door--r .door-knob{left:18px}
+.door-knob::after{content:"";position:absolute;inset:15px;border-radius:50%;border:2px solid rgba(61,10,21,.55)}
+#cover::before{content:"";position:absolute;top:0;left:0;right:0;height:54px;z-index:3;pointer-events:none;
+ background:
+ radial-gradient(circle at 18px 14px,#F59E0B 11px,#B45309 12px,transparent 13px),
+ radial-gradient(circle at 52px 30px,#FBF3E2 8px,#D9C9A3 9px,transparent 10px),
+ radial-gradient(circle at 86px 14px,#E8A812 11px,#92400E 12px,transparent 13px);
+ background-size:102px 54px;background-repeat:repeat-x;filter:drop-shadow(0 4px 6px rgba(0,0,0,.45))}
+#cover.open .door{filter:brightness(1.12)}
+/* hero: no abrupt reveal jump; gentle entrance + JS parallax */
+.hero [data-reveal]{opacity:1;transform:none;transition:none}
+body.opened .hero__text>*{animation:heroRise 1s cubic-bezier(.22,1,.36,1) both}
+body.opened .hero__text>*:nth-child(2){animation-delay:.12s}
+body.opened .hero__text>*:nth-child(3){animation-delay:.24s}
+body.opened .hero__text>*:nth-child(4){animation-delay:.38s}
+body.opened .hero__text>*:nth-child(5){animation-delay:.5s}
+body.opened .hero__text>*:nth-child(6){animation-delay:.62s}
+@keyframes heroRise{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
+.hero__text{will-change:transform,opacity}
+@media(min-width:760px){
+ .hero::before{content:"";position:absolute;inset:0;background:url("assets/hero.webp") center/cover no-repeat;
+  filter:blur(26px) brightness(.62) saturate(1.1);transform:scale(1.08)}
+ .hero__img{object-fit:contain;object-position:center center}
+ .hero__shade{background:linear-gradient(180deg,rgba(61,10,21,.10),transparent 30%,transparent 55%,rgba(61,10,21,.55))}
+}
+/* invite card mobile: text clear of top art */
+@media(max-width:640px){
+ .card__bg{object-position:center top}
+ .card__inner{padding:37% 9% 24%}
+ .card__shubham{display:inline-block;background:rgba(251,243,226,.94);padding:7px 20px;border-radius:999px;
+  box-shadow:0 6px 18px rgba(92,18,32,.28);position:relative;z-index:2;font-size:1.32rem}
+ .card__lead{margin-top:18px}
+}
+/* moments: arch-window + filmstrip (new style) */
+.carousel{max-width:480px}
+.frame{border-radius:999px 999px 20px 20px;border:4px solid var(--gold);outline:none;position:relative;
+ box-shadow:0 0 0 8px rgba(92,18,32,.9),0 0 0 10px rgba(232,201,106,.55),0 34px 64px rgba(0,0,0,.6)}
+.frame::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+ background:linear-gradient(180deg,rgba(232,201,106,.14),transparent 32%,transparent 68%,rgba(61,10,21,.38))}
+.frame img{aspect-ratio:4/5.1}
+.frame.swap img{animation:momentIn .75s cubic-bezier(.22,1,.36,1)}
+@keyframes momentIn{from{opacity:.25;transform:scale(1.07)}to{opacity:1;transform:scale(1)}}
+.car-btn--l{left:10px}.car-btn--r{right:10px}
+.filmstrip{display:flex;gap:10px;justify-content:center;margin-top:24px;padding:0 4px}
+.filmstrip button{width:62px;height:76px;padding:0;border-radius:34px 34px 10px 10px;overflow:hidden;cursor:pointer;
+ border:2px solid rgba(201,162,39,.4);background:#2A0711;opacity:.62;transition:all .35s ease;flex:0 1 62px}
+.filmstrip button img{width:100%;height:100%;object-fit:cover}
+.filmstrip button.on{opacity:1;border-color:var(--gold2);transform:translateY(-6px);box-shadow:0 12px 24px rgba(0,0,0,.5)}
+.caption{font-family:"Noto Serif Telugu",serif;font-style:normal;color:#FFE9A8}
+/* venue: map-style card (new look) */
+.venue-card{padding:0;overflow:hidden;text-align:center;background:linear-gradient(180deg,#701A30,#420C19);
+ border:1px solid rgba(232,201,106,.6);box-shadow:0 30px 64px rgba(0,0,0,.55)}
+.venue__head{position:relative;height:190px;overflow:hidden}
+.venue__head img{width:100%;height:100%;object-fit:cover;object-position:center 32%}
+.venue__head::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 42%,rgba(66,12,25,.92))}
+.venue__pin{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);z-index:2;width:58px;height:58px;border-radius:50%;
+ background:radial-gradient(circle at 35% 30%,#FFE9A8,var(--gold) 60%,#8A6508);display:flex;align-items:center;justify-content:center;
+ box-shadow:0 14px 30px rgba(0,0,0,.55),0 0 0 6px rgba(232,201,106,.22);animation:pinBob 2.4s ease-in-out infinite}
+.venue__pin svg{width:28px;height:28px;fill:#3D0A15}
+@keyframes pinBob{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(-7px)}}
+.venue__body{padding:24px 24px 30px}
+.venue__route{display:flex;align-items:center;gap:10px;max-width:340px;margin:18px auto 4px;color:var(--gold2);font-size:.8rem}
+.venue__route::before,.venue__route::after{content:"";flex:1;border-top:2px dashed rgba(232,201,106,.65)}
+.venue-card p{margin:10px 0 22px}
+.venue-actions .btn{flex:1 1 200px}
+
 /* animations off (screenshot mode) */
 body.no-anim *,body.no-anim *::before,body.no-anim *::after{animation:none!important;transition:none!important}
 body.no-anim [data-reveal]{opacity:1!important;transform:none!important}
@@ -160,7 +245,7 @@ body.no-anim .fab{display:none!important}
 
 <!-- temple door cover -->
 <div id="cover" aria-label="Invitation cover">
-  <div class="door door--l"></div><div class="door door--r"></div>
+  <div class="door door--l"><span class="door-knob"></span></div><div class="door door--r"><span class="door-knob"></span></div>
   <div class="cover-center">
     <svg class="namam" viewBox="0 0 60 90" aria-hidden="true"><path d="M12 6 V52 Q12 78 30 84 Q48 78 48 52 V6" fill="none" stroke="#FBF3E2" stroke-width="7" stroke-linecap="round"/><path d="M30 14 V76" stroke="#E8A812" stroke-width="6" stroke-linecap="round"/></svg>
     <p class="cover-shubham telugu">శుభమస్తు</p>
@@ -230,6 +315,7 @@ body.no-anim .fab{display:none!important}
       <div class="frame"><img id="moment-img" src="assets/gallery-1.webp" alt="Couple before the golden temple gopuram"></div>
       <button class="car-btn car-btn--l" id="car-prev" type="button" aria-label="Previous photo">‹</button>
       <button class="car-btn car-btn--r" id="car-next" type="button" aria-label="Next photo">›</button>
+      <div class="filmstrip" id="car-thumbs"></div>
       <div class="dots" id="car-dots"></div>
       <p class="caption" id="car-caption"></p>
     </div>
@@ -260,11 +346,16 @@ body.no-anim .fab{display:none!important}
     <h2 class="title" data-reveal>Venue &amp; Directions</h2>
     <div class="rule" data-reveal></div>
     <div class="venue-card" data-reveal>
+      <div class="venue__head"><img src="assets/closing-temple.webp" alt="" aria-hidden="true" loading="lazy">
+        <span class="venue__pin"><svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"/></svg></span></div>
+      <div class="venue__body">
       <h3 data-cfg="venueShort"></h3>
+      <div class="venue__route"><span>✦</span></div>
       <p data-cfg="venue"></p>
       <div class="venue-actions">
         <a class="btn btn--gold" id="map-btn" href="#" target="_blank" rel="noopener">Open in Google Maps</a>
         <button class="btn" id="copy-addr" type="button">Copy Address</button>
+      </div>
       </div>
     </div>
   </div>
@@ -520,10 +611,15 @@ $("#fs-toggle").addEventListener("click", () => {
 let idx = 0, timer = null;
 const img = $("#moment-img"), cap = $("#car-caption"), dots = $("#car-dots");
 dots.innerHTML = CONFIG.photos.map((_,i) => `<button type="button" aria-label="Photo ${i+1}"></button>`).join("");
+const thumbs = $("#car-thumbs");
+thumbs.innerHTML = CONFIG.photos.map((ph,i) => `<button type="button" aria-label="Show photo ${i+1}"><img src="${ph.src}" alt="" loading="lazy"></button>`).join("");
+Array.from(thumbs.children).forEach((b,i) => b.addEventListener("click", () => { show(i); auto(); }));
 function show(i){
   idx = (i + CONFIG.photos.length) % CONFIG.photos.length;
   img.src = CONFIG.photos[idx].src; cap.textContent = CONFIG.photos[idx].caption || "";
+  const fr = img.closest(".frame"); fr.classList.remove("swap"); void fr.offsetWidth; fr.classList.add("swap");
   Array.from(dots.children).forEach((d,j) => d.classList.toggle("on", j === idx));
+  Array.from(thumbs.children).forEach((d,j) => d.classList.toggle("on", j === idx));
 }
 function auto(){ clearInterval(timer); if (!noAnim) timer = setInterval(() => show(idx + 1), 3800); }
 $("#car-prev").addEventListener("click", () => { show(idx - 1); auto(); });
@@ -534,6 +630,20 @@ img.addEventListener("touchstart", e => touchX = e.touches[0].clientX, {passive:
 img.addEventListener("touchend", e => { if (touchX === null) return;
   const dx = e.changedTouches[0].clientX - touchX; if (Math.abs(dx) > 42) show(idx + (dx < 0 ? 1 : -1)); touchX = null; auto(); }, {passive:true});
 show(0); auto();
+
+/* hero text: gentle parallax on scroll (no jump) */
+if (!noAnim) {
+  const heroText = $(".hero__text"); let cur = 0, raf = null;
+  const step = () => {
+    const target = Math.min(window.scrollY, window.innerHeight);
+    cur += (target - cur) * 0.09;
+    if (Math.abs(target - cur) < 0.4) cur = target;
+    heroText.style.transform = "translateY(" + (cur * 0.22).toFixed(1) + "px)";
+    heroText.style.opacity = String(Math.max(0, 1 - cur / (window.innerHeight * 0.85)));
+    raf = (cur !== target) ? requestAnimationFrame(step) : null;
+  };
+  addEventListener("scroll", () => { if (!raf) raf = requestAnimationFrame(step); }, {passive:true});
+}
 
 /* countdown */
 const target = new Date(CONFIG.weddingISO).getTime();
