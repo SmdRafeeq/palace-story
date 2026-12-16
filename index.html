@@ -1,1351 +1,356 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Zayd &amp; Mariam — Nikah Invitation | E-Invite Hub</title>
-    <meta name="description" content="Noir Lumière — a luxury illuminated-manuscript Nikah invitation by E-Invite Hub. Together with our families, we invite you to celebrate our Nikah in Hyderabad.">
-    <meta property="og:type" content="website">
-    <meta property="og:title" content="Zayd &amp; Mariam — Nikah Invitation">
-    <meta property="og:description" content="Together with our families, we invite you to celebrate our Nikah in Hyderabad.">
-    <meta property="og:image" content="assets/og.jpg">
-    <meta name="twitter:card" content="summary_large_image">
-    <link rel="icon" href="assets/og.jpg">
-
-    <!-- Google Fonts: High-Fashion Editorial, Arabic Calligraphy & Crisp Upright Cinzel Numerals -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Cinzel:wght@500;600;700&family=Cinzel+Decorative:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,600&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
-
-    <!-- Tailwind CSS -->
-    <script src="assets/tailwind.js"></script>
-    <script>
-        if (window.tailwind) tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        obsidian: {
-                            DEFAULT: '#060508',
-                            deep: '#040306',
-                            card: 'rgba(15, 13, 22, 0.78)',
-                            light: '#13101C'
-                        },
-                        plum: {
-                            velvet: '#1A0D1E'
-                        },
-                        gold: {
-                            DEFAULT: '#D4AF37',
-                            bright: '#F7E7B4',
-                            burnished: '#9E7B2F',
-                            pale: 'rgba(212, 175, 55, 0.22)'
-                        },
-                        ivory: {
-                            DEFAULT: '#F8F4EC',
-                            parchment: '#EFE8D8',
-                            muted: '#C8C0B2',
-                            faint: '#8D8578'
-                        }
-                    },
-                    fontFamily: {
-                        cinzel: ['Cinzel', 'serif'],
-                        decorative: ['Cinzel Decorative', 'serif'],
-                        cormorant: ['Cormorant Garamond', 'serif'],
-                        montserrat: ['Montserrat', 'sans-serif'],
-                        ruqaa: ['Aref Ruqaa', 'serif'],
-                        amiri: ['Amiri', 'serif']
-                    }
-                }
-            }
-        };
-    </script>
-
-    <style>
-        @font-face{font-family:'Amiri';src:url('assets/fonts/amiri.woff2') format('woff2');font-weight:400 700;font-display:swap}
-        /* Noir Lumière production additions */
-        .gate-art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 38%}
-        @media(min-width:768px){.gate-art{object-position:center 30%}}
-        .hero-art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;opacity:.5;pointer-events:none}
-        .hero-shade{position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(6,5,8,.25),rgba(6,5,8,.88) 78%);pointer-events:none}
-        #music-toggle{position:fixed;left:20px;bottom:20px;z-index:60;width:48px;height:48px;border-radius:999px;background:rgba(19,16,28,.88);backdrop-filter:blur(14px);border:1px solid rgba(212,175,55,.5);color:#F7E7B4;display:none;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 8px 30px rgba(0,0,0,.7)}
-        #music-toggle.is-ready{display:flex}
-        #fs-btn{position:fixed;right:20px;bottom:20px;z-index:60;width:48px;height:48px;border-radius:999px;background:rgba(19,16,28,.85);backdrop-filter:blur(14px);border:1px solid rgba(212,175,55,.4);color:#F8F4EC;display:flex;align-items:center;justify-content:center;cursor:pointer}
-        #share-wa{display:block;text-align:center;margin-top:14px;padding:14px;border-radius:12px;border:1px solid rgba(212,175,55,.55);color:#F7E7B4;font-size:11px;letter-spacing:.24em;text-transform:uppercase;text-decoration:none}
-        .plate-img{width:100%;height:100%;object-fit:cover;display:block}
-        input,textarea{font-size:16px}
-        @media(max-width:640px){
-          main section:first-child h1{font-size:2.55rem}
-          .gate-centerpiece>span{letter-spacing:.2em;font-size:9px}
-          #book-prev-btn,#book-next-btn{padding:8px 10px;font-size:8.5px;letter-spacing:.12em;white-space:nowrap}
-          #book-status-badge{font-size:8.5px;letter-spacing:.12em;white-space:nowrap}
-        }
-
-        /* Base Luxury Theme & Scrollbar */
-        html, body {
-            background-color: #060508;
-            color: #F8F4EC;
-            font-family: 'Montserrat', sans-serif;
-            overflow-x: clip; /* clip preserves position: sticky without breaking sticky pinning */
-            -webkit-font-smoothing: antialiased;
-        }
-
-        body.gate-closed {
-            overflow: hidden;
-            height: 100vh;
-        }
-
-        ::-webkit-scrollbar {
-            width: 5px;
-        }
-        ::-webkit-scrollbar-track {
-            background: #060508;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: linear-gradient(180deg, #9E7B2F, #D4AF37);
-            border-radius: 999px;
-        }
-
-        /* Tactile Silk Grain Overlay */
-        .silk-grain {
-            position: fixed;
-            inset: 0;
-            pointer-events: none;
-            z-index: 44;
-            opacity: 0.03;
-            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
-        }
-
-        /* Liquid Gold Shimmer Typography */
-        @keyframes goldShimmer {
-            0% { background-position: 0% 50%; }
-            50% { background-position: 100% 50%; }
-            100% { background-position: 0% 50%; }
-        }
-        .liquid-gold-text {
-            background: linear-gradient(115deg, #9E7B2F 0%, #F7E7B4 28%, #D4AF37 52%, #FFF5D4 76%, #9E7B2F 100%);
-            background-size: 240% 240%;
-            -webkit-background-clip: text;
-            background-clip: text;
-            color: transparent;
-            animation: goldShimmer 7s ease-in-out infinite;
-        }
-
-        /* CRISP, UPRIGHT CINZEL COUNTDOWN NUMERALS (NO ITALIC CLIPPING) */
-        .countdown-numeral {
-            font-family: 'Cinzel', serif;
-            font-style: normal;
-            font-weight: 700;
-            font-variant-numeric: tabular-nums lining-nums;
-            line-height: 1.2;
-            padding: 0.15em 0.25em;
-            letter-spacing: 0.04em;
-            color: #F7E7B4;
-            text-shadow: 0 6px 26px rgba(212, 175, 55, 0.36), 0 0 12px rgba(247, 231, 180, 0.22);
-            display: inline-block;
-        }
-
-        /* Octagonal Badge Clip-Path for Countdown Units */
-        .octagonal-badge {
-            position: relative;
-            background: linear-gradient(155deg, rgba(22, 18, 34, 0.85) 0%, rgba(9, 8, 14, 0.92) 100%);
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-            clip-path: polygon(16px 0%, calc(100% - 16px) 0%, 100% 16px, 100% calc(100% - 16px), calc(100% - 16px) 100%, 16px 100%, 0% calc(100% - 16px), 0% 16px);
-            box-shadow: inset 0 0 0 1px rgba(212, 175, 55, 0.35);
-            transition: transform 0.35s ease, box-shadow 0.35s ease;
-        }
-        .octagonal-badge:hover {
-            transform: translateY(-3px);
-            box-shadow: inset 0 0 0 1.5px rgba(247, 231, 180, 0.65);
-        }
-
-        /* Smoked Obsidian Glass Card */
-        .obsidian-glass {
-            background: linear-gradient(155deg, rgba(22, 18, 32, 0.8) 0%, rgba(9, 8, 14, 0.88) 100%);
-            backdrop-filter: blur(18px);
-            -webkit-backdrop-filter: blur(18px);
-            border: 1px solid rgba(212, 175, 55, 0.24);
-            box-shadow: 0 28px 65px -20px rgba(0, 0, 0, 0.88), inset 0 1px 0 rgba(247, 231, 180, 0.12);
-            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.4s ease, box-shadow 0.45s ease;
-        }
-        .obsidian-glass:hover {
-            border-color: rgba(212, 175, 55, 0.5);
-            box-shadow: 0 34px 75px -18px rgba(0, 0, 0, 0.92), 0 0 32px rgba(212, 175, 55, 0.12);
-        }
-
-        /* Bi-Fold Velvet Curtain Gate */
-        .curtain-panel {
-            transition: transform 1.4s cubic-bezier(0.76, 0, 0.24, 1), opacity 1.1s ease;
-            will-change: transform;
-        }
-        #velvet-gate.opened .curtain-left {
-            transform: translateX(-102%);
-        }
-        #velvet-gate.opened .curtain-right {
-            transform: translateX(102%);
-        }
-        #velvet-gate.opened .gate-centerpiece {
-            opacity: 0;
-            transform: scale(0.88);
-            pointer-events: none;
-        }
-
-        /* Royal crescent moon medallion gate centrepiece */
-        @keyframes medallionFloat { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-7px)} }
-        @keyframes haloPulse { 0%,100%{opacity:.5} 50%{opacity:1} }
-        @keyframes pearlPulse { 0%,100%{transform:scale(1);opacity:.85} 50%{transform:scale(1.14);opacity:1} }
-        @keyframes ringSpin { from{transform:rotate(0deg)} to{transform:rotate(360deg)} }
-        .gate-medallion { animation:medallionFloat 5.5s ease-in-out infinite; filter:drop-shadow(0 22px 38px rgba(0,0,0,.8)) drop-shadow(0 0 26px rgba(212,175,55,.35)); transition:filter .65s ease; }
-        #unveil-btn:hover .gate-medallion, #unveil-btn:focus-visible .gate-medallion { animation-play-state:paused; }
-        .medallion-halo { animation:haloPulse 3.2s ease-in-out infinite; }
-        .medallion-beads { transform-origin:130px 152px; animation:ringSpin 90s linear infinite; }
-        .medallion-pearl { transform-origin:176px 112px; animation:pearlPulse 2.8s ease-in-out infinite; }
-        .ring-half { transition:transform .7s cubic-bezier(.65,0,.25,1), opacity .7s ease; }
-        .ring-left { transform-origin:20px 152px; }
-        .ring-right { transform-origin:240px 152px; }
-        .medallion-crescent { transform-origin:130px 148px; transition:transform .7s ease; }
-        .light-burst { opacity:0; transform-origin:130px 148px; transform:scale(.55) rotate(-8deg); transition:opacity .55s ease, transform .7s ease; }
-        .lantern-glow { animation:haloPulse 2.6s ease-in-out infinite; }
-        #velvet-gate.opening .ring-left { transform:translateX(-26px) rotate(-7deg); opacity:.25; }
-        #velvet-gate.opening .ring-right { transform:translateX(26px) rotate(7deg); opacity:.25; }
-        #velvet-gate.opening .medallion-crescent { transform:scale(1.13); }
-        #velvet-gate.opening .gate-medallion { filter:drop-shadow(0 22px 38px rgba(0,0,0,.8)) drop-shadow(0 0 52px rgba(255,233,168,.85)); }
-        #velvet-gate.opening .light-burst { opacity:1; transform:scale(1.18) rotate(0deg); }
-        @keyframes crescentFloat { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-6px)} }
-        .hero-crescent { animation:crescentFloat 5s ease-in-out infinite; filter:drop-shadow(0 0 18px rgba(212,175,55,.45)); }
-        @keyframes globeSpin { from{transform:rotate(0deg)} to{transform:rotate(360deg)} }
-        .globe-meridians { transform-origin:200px 200px; animation:globeSpin 46s linear infinite; }
-        @media (prefers-reduced-motion: reduce){ .gate-medallion,.hero-crescent,.globe-meridians,.medallion-beads,.medallion-pearl,.medallion-halo,.lantern-glow{animation:none} }
-        /* Countdown: single line even on mobile */
-        .countdown-row{display:grid;grid-template-columns:repeat(4,1fr);gap:.5rem;max-width:56rem;margin:0 auto}
-        .countdown-row .octagonal-badge{padding:1rem .15rem}
-        .countdown-row .countdown-numeral{font-size:1.65rem;padding:.1em .05em}
-        .countdown-row .cd-label{margin-top:.35rem;font-size:8px;letter-spacing:.16em;text-transform:uppercase;color:#B9B0C4}
-        @media (min-width:640px){.countdown-row{gap:1.5rem}.countdown-row .octagonal-badge{padding:1.75rem 1rem}.countdown-row .countdown-numeral{font-size:3.75rem}.countdown-row .cd-label{font-size:10px;letter-spacing:.32em}}
-
-        /* Scroll Pulse Line */
-        @keyframes scrollLinePulse {
-            0% { transform: scaleY(0); transform-origin: top; opacity: 0; }
-            45% { transform: scaleY(1); transform-origin: top; opacity: 1; }
-            55% { transform: scaleY(1); transform-origin: bottom; opacity: 1; }
-            100% { transform: scaleY(0); transform-origin: bottom; opacity: 0; }
-        }
-        .scroll-line-anim {
-            animation: scrollLinePulse 2.8s cubic-bezier(0.65, 0, 0.35, 1) infinite;
-        }
-
-        /* Audio Wave Bars */
-        @keyframes audioBar {
-            0%, 100% { height: 5px; }
-            50% { height: 16px; }
-        }
-        .wave-bar-1 { animation: audioBar 1.1s ease-in-out infinite 0.0s; }
-        .wave-bar-2 { animation: audioBar 0.9s ease-in-out infinite 0.2s; }
-        .wave-bar-3 { animation: audioBar 1.2s ease-in-out infinite 0.4s; }
-        .wave-bar-4 { animation: audioBar 1.0s ease-in-out infinite 0.15s; }
-
-        /* =================================================================
-           3D STICKY SCROLL-LOCKED HARDCOVER ILLUMINATED FOLIO BOOK
-           ================================================================= */
-        #itinerary-scroll-track {
-            position: relative;
-            height: 420vh;
-        }
-        @media (min-width: 768px) {
-            #itinerary-scroll-track {
-                height: 460vh;
-            }
-        }
-        #itinerary-sticky-stage {
-            position: sticky;
-            top: 0;
-            height: 100vh;
-            width: 100%;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-        }
-        .book-stage {
-            perspective: 2400px;
-            transform-style: preserve-3d;
-        }
-        .book-volume {
-            position: relative;
-            transform-style: preserve-3d;
-            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
-        }
-        .book-sheet {
-            position: absolute;
-            inset: 0;
-            transform-origin: left center;
-            transform-style: preserve-3d;
-            will-change: transform;
-            border-radius: 0.4rem 1.35rem 1.35rem 0.4rem;
-            box-shadow:
-                10px 18px 42px rgba(0, 0, 0, 0.75),
-                inset -4px 0 0 rgba(212, 175, 55, 0.7),
-                inset -8px 0 0 rgba(158, 123, 47, 0.48),
-                inset -11px 0 0 rgba(247, 231, 180, 0.28);
-        }
-        .sheet-face {
-            position: absolute;
-            inset: 0;
-            backface-visibility: hidden;
-            -webkit-backface-visibility: hidden;
-            border-radius: inherit;
-            overflow: hidden;
-        }
-        .sheet-front {
-            z-index: 2;
-        }
-        .sheet-back {
-            transform: rotateY(180deg);
-            z-index: 1;
-            border-radius: 1.35rem 0.4rem 0.4rem 1.35rem;
-            box-shadow:
-                -10px 18px 42px rgba(0, 0, 0, 0.75),
-                inset 4px 0 0 rgba(212, 175, 55, 0.65);
-        }
-        /* Gilded Spine Crease, Curl Highlight & Dynamic Page Curl Shadow */
-        .spine-shadow {
-            background: linear-gradient(90deg, rgba(0,0,0,0.68) 0%, rgba(212,175,55,0.22) 3.5%, rgba(0,0,0,0.24) 8.5%, transparent 18%);
-        }
-        .spine-shadow-verso {
-            background: linear-gradient(270deg, rgba(0,0,0,0.68) 0%, rgba(212,175,55,0.22) 3.5%, rgba(0,0,0,0.24) 8.5%, transparent 18%);
-        }
-        .page-curl-shade {
-            position: absolute;
-            inset: 0;
-            pointer-events: none;
-            background: linear-gradient(90deg, rgba(0,0,0,0.58) 0%, rgba(247,231,180,0.12) 28%, rgba(0,0,0,0.22) 60%, transparent 100%);
-            opacity: 0;
-            transition: opacity 0.08s linear;
-        }
-
-        /* =================================================================
-           3D AUTO-GLIDING PARALLAX COVERFLOW / RUNWAY SLIDER
-           ================================================================= */
-        @keyframes cfAmbientFloat {
-            0%, 100% { margin-top: 0px; }
-            50% { margin-top: -8px; }
-        }
-        .coverflow-viewport {
-            perspective: 1900px;
-            transform-style: preserve-3d;
-            animation: cfAmbientFloat 6.5s ease-in-out infinite;
-        }
-        .coverflow-slide {
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            transition: transform 0.95s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.8s ease, filter 0.8s ease;
-            will-change: transform, opacity;
-            transform-style: preserve-3d;
-        }
-
-        /* Scroll Reveal Animation */
-        .reveal-section {
-            opacity: 0;
-            transform: translateY(34px);
-            transition: opacity 0.95s cubic-bezier(0.22, 1, 0.36, 1), transform 0.95s cubic-bezier(0.22, 1, 0.36, 1);
-        }
-        .reveal-section.is-visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        /* Poetic Farewell Gentle Levitation */
-        @keyframes sereneFloat {
-            0%, 100% { transform: translateY(0px); }
-            50% { transform: translateY(-8px); }
-        }
-        .serene-float {
-            animation: sereneFloat 6s ease-in-out infinite;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Venkateswara Kalyanam — Telugu Wedding Invitation | E-Invite Hub</title>
+<meta name="description" content="A premium Telugu wedding invitation website — Tirupati temple theme, opening temple doors, countdown, gallery, venue map and WhatsApp RSVP.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Sravani &amp; Karthik — Kalyanam Invitation">
+<meta property="og:description" content="With the blessings of Lord Venkateswara, we invite you to celebrate our Kalyanam in Hyderabad.">
+<meta property="og:image" content="https://einvitehub.com/venkateswara-kalyanam/assets/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/poster.webp">
+<link rel="preload" as="image" href="assets/hero.webp">
+<style>
+@font-face{font-family:"Noto Serif Telugu";src:url("assets/fonts/noto-serif-telugu.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Noto Serif Telugu";src:url("assets/fonts/noto-serif-telugu-bold.woff2") format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Great Vibes";src:url("assets/fonts/GreatVibes-400.woff2") format("woff2");font-display:swap}
+:root{--maroon:#5C1220;--maroon2:#3D0A15;--gold:#C9A227;--gold2:#E8C96A;--turmeric:#E8A812;--ivory:#FBF3E2;--leaf:#2E5E3A;--ink:#3A1420}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{font-family:Georgia,"Times New Roman",serif;background:var(--maroon2);color:var(--ivory);overflow-x:hidden}
+body.locked{overflow:hidden;height:100dvh}
+img{max-width:100%;display:block}
+.telugu{font-family:"Noto Serif Telugu",serif}
+.script{font-family:"Great Vibes",cursive;font-weight:400}
+section{position:relative;padding:64px 18px}
+.wrap{max-width:680px;margin:0 auto}
+.kicker{letter-spacing:.32em;text-transform:uppercase;font-size:.72rem;color:var(--gold2);text-align:center}
+h2.title{font-family:"Noto Serif Telugu",serif;font-size:clamp(1.9rem,7vw,2.6rem);text-align:center;color:var(--ivory);margin:10px 0 6px;font-weight:700}
+.rule{width:170px;height:2px;margin:16px auto;background:linear-gradient(90deg,transparent,var(--gold),transparent);position:relative}
+.rule::after{content:"✦";position:absolute;left:50%;top:50%;transform:translate(-50%,-54%);color:var(--gold2);font-size:.85rem;background:inherit}
+[data-reveal]{opacity:0;transform:translateY(34px);transition:opacity .9s ease,transform .9s cubic-bezier(.22,1,.36,1)}
+[data-reveal].in{opacity:1;transform:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:12px 26px;border-radius:999px;border:1px solid var(--gold);background:linear-gradient(180deg,#8A1E33,var(--maroon));color:var(--ivory);font-family:inherit;font-size:1rem;letter-spacing:.06em;cursor:pointer;text-decoration:none;box-shadow:0 10px 26px rgba(0,0,0,.4)}
+.btn:active{transform:scale(.97)}
+.btn--gold{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#3D0A15;font-weight:700}
+/* ---------- temple door cover ---------- */
+#cover{position:fixed;inset:0;z-index:60;display:flex;overflow:hidden;background:var(--maroon2)}
+.door{flex:1;position:relative;background:linear-gradient(160deg,#6E1830,var(--maroon) 55%,#420C19);transition:transform 1.6s cubic-bezier(.7,0,.2,1);display:flex;align-items:center;justify-content:center}
+.door::before{content:"";position:absolute;inset:14px;border:2px solid rgba(201,162,39,.55);border-radius:6px;background:repeating-linear-gradient(0deg,transparent 0 46px,rgba(201,162,39,.12) 46px 48px)}
+.door--l{border-right:2px solid var(--gold)} .door--r{border-left:2px solid var(--gold)}
+#cover.open .door--l{transform:translateX(-102%)} #cover.open .door--r{transform:translateX(102%)}
+#cover.gone{display:none}
+.cover-center{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;transition:opacity .6s}
+#cover.open .cover-center{opacity:0;pointer-events:none}
+.namam{width:64px;height:auto;filter:drop-shadow(0 6px 18px rgba(0,0,0,.5));animation:glow 2.6s ease-in-out infinite}
+@keyframes glow{0%,100%{filter:drop-shadow(0 0 6px rgba(232,201,106,.35))}50%{filter:drop-shadow(0 0 20px rgba(232,201,106,.8))}}
+.cover-shubham{font-family:"Noto Serif Telugu",serif;font-size:clamp(1.6rem,7vw,2.3rem);color:var(--gold2);margin-top:18px;text-shadow:0 2px 14px rgba(0,0,0,.6)}
+.cover-names{font-family:"Great Vibes",cursive;font-size:clamp(2.6rem,12vw,4rem);line-height:1.15;margin-top:8px;text-shadow:0 3px 18px rgba(0,0,0,.65)}
+.cover-sub{letter-spacing:.3em;text-transform:uppercase;font-size:.72rem;color:#F3DFA8;margin:14px 0 28px}
+.bell-btn{background:none;border:none;cursor:pointer;color:var(--ivory);font-family:inherit;display:flex;flex-direction:column;align-items:center;gap:10px;min-height:48px}
+.bell-btn svg{width:52px;height:52px;stroke:var(--gold2);fill:none;stroke-width:1.6;transform-origin:50% 8%;animation:swing 2.2s ease-in-out infinite}
+@keyframes swing{0%,100%{transform:rotate(9deg)}50%{transform:rotate(-9deg)}}
+.bell-btn span{letter-spacing:.24em;text-transform:uppercase;font-size:.78rem;color:#F3DFA8}
+/* ---------- hero ---------- */
+.hero{padding:0;min-height:100dvh;background:var(--maroon2)}
+.hero__img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top}
+.hero__shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(61,10,21,.12),transparent 34%,transparent 58%,rgba(61,10,21,.35))}
+.hero__text{position:relative;z-index:2;min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;text-align:center;padding:24px 20px 7dvh}
+.hero__shubham{font-family:"Noto Serif Telugu",serif;font-size:clamp(1.5rem,6.5vw,2.1rem);color:var(--gold2);text-shadow:0 2px 16px rgba(0,0,0,.75)}
+.hero__kicker{letter-spacing:.34em;text-transform:uppercase;font-size:.7rem;color:#F3DFA8;margin-top:12px;text-shadow:0 1px 10px #000}
+.hero__names{font-family:"Great Vibes",cursive;font-size:clamp(3rem,14vw,4.8rem);line-height:1.18;margin-top:6px;text-shadow:0 4px 24px rgba(0,0,0,.8)}
+.hero__date{font-family:"Noto Serif Telugu",serif;font-size:1.12rem;color:#FFF6DF;margin-top:10px;text-shadow:0 2px 12px #000}
+.hero__city{letter-spacing:.26em;text-transform:uppercase;font-size:.74rem;color:#F3DFA8;margin:8px 0 22px;text-shadow:0 1px 10px #000}
+@media(min-width:760px){.hero__img{object-position:center 22%}.hero__text{padding-bottom:9dvh}}
+/* ---------- invitation card ---------- */
+.invite{background:radial-gradient(120% 90% at 50% 0%,#701A30,var(--maroon2) 70%)}
+.card{position:relative;max-width:620px;margin:0 auto;border-radius:18px;overflow:hidden;color:var(--ink);box-shadow:0 30px 70px rgba(0,0,0,.55)}
+.card__bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.card__inner{position:relative;padding:18% 11% 13%;text-align:center}
+.card__shubham{font-family:"Noto Serif Telugu",serif;font-weight:700;font-size:1.5rem;color:var(--maroon)}
+.card__lead{margin-top:16px;font-size:1.05rem;line-height:1.7;color:#5A2436}
+.card__name{font-family:"Great Vibes",cursive;font-size:clamp(2.7rem,12vw,3.8rem);line-height:1.2;color:var(--maroon);margin-top:14px}
+.card__family{font-size:.98rem;color:#7A4A3A}
+.card__amp{font-style:italic;color:var(--gold);font-size:1.4rem;margin-top:8px}
+.card__meta{margin:26px auto 0;max-width:440px;padding:18px 14px;border-top:1px solid rgba(201,162,39,.7);border-bottom:1px solid rgba(201,162,39,.7)}
+.card__date{font-family:"Noto Serif Telugu",serif;font-weight:700;font-size:1.25rem;color:var(--maroon)}
+.card__muhurtham{margin-top:6px;letter-spacing:.16em;text-transform:uppercase;font-size:.8rem;font-weight:700;color:#9A6B12}
+.card__venue{margin-top:10px;color:#5A2436;line-height:1.55}
+/* ---------- events : banana leaf cards ---------- */
+.events{background:linear-gradient(180deg,var(--maroon2),#4A0E1E 40%,var(--maroon2))}
+.ev-note{text-align:center;color:#EFD9A7;margin-bottom:30px}
+.ev{display:flex;flex-direction:column;gap:26px}
+.leaf{position:relative;background:linear-gradient(155deg,#35704A,var(--leaf) 55%,#1E4229);border-radius:8px 64px 8px 64px;overflow:hidden;box-shadow:0 24px 50px rgba(0,0,0,.5);border:1px solid rgba(232,201,106,.35)}
+.leaf::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,transparent 0 26px,rgba(255,255,255,.045) 26px 28px);pointer-events:none}
+.leaf img{width:100%;height:230px;object-fit:cover}
+.leaf__body{position:relative;z-index:1;padding:22px 24px 26px;text-align:center}
+.leaf__telugu{font-family:"Noto Serif Telugu",serif;color:#FFE9A8;font-size:1.05rem}
+.leaf__name{font-family:"Noto Serif Telugu",serif;font-size:1.7rem;font-weight:700;margin:4px 0 10px}
+.leaf__when{color:#FFF3D6;line-height:1.65}
+.leaf__venue{color:#DCEBD8;margin-top:4px}
+.leaf__note{color:#FFE9A8;font-style:italic;margin-top:8px}
+.leaf__actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+.leaf__actions .btn{min-height:46px;padding:10px 18px;font-size:.92rem}
+/* ---------- moments ---------- */
+.moments{background:radial-gradient(120% 90% at 50% 0%,#701A30,var(--maroon2) 72%)}
+.carousel{position:relative;max-width:520px;margin:26px auto 0}
+.frame{border:3px solid var(--gold);outline:1px solid rgba(232,201,106,.5);outline-offset:7px;border-radius:10px;overflow:hidden;background:#2A0711;box-shadow:0 30px 60px rgba(0,0,0,.55)}
+.frame img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.car-btn{position:absolute;top:50%;transform:translateY(-50%);width:48px;height:48px;border-radius:50%;border:1px solid var(--gold);background:rgba(61,10,21,.82);color:var(--gold2);font-size:1.3rem;cursor:pointer;z-index:2}
+.car-btn--l{left:-8px}.car-btn--r{right:-8px}
+.dots{display:flex;gap:9px;justify-content:center;margin-top:20px}
+.dots button{width:11px;height:11px;border-radius:50%;border:1px solid var(--gold);background:transparent;cursor:pointer;padding:0}
+.dots button.on{background:var(--gold2)}
+.caption{text-align:center;color:#EFD9A7;margin-top:12px;font-style:italic;min-height:1.4em}
+/* ---------- countdown ---------- */
+.count{padding:0;overflow:hidden}
+.count__bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.count__shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(61,10,21,.78),rgba(61,10,21,.45) 45%,rgba(61,10,21,.85))}
+.count__inner{position:relative;padding:72px 16px 80px;text-align:center}
+.count__row{display:flex;gap:10px;justify-content:center;flex-wrap:nowrap;max-width:560px;margin:30px auto 0}
+.unit{flex:1 1 0;min-width:0;background:rgba(61,10,21,.72);border:1px solid rgba(232,201,106,.65);border-radius:14px;padding:16px 2px 12px;backdrop-filter:blur(3px)}
+.unit b{display:block;font-family:"Noto Serif Telugu",serif;font-size:clamp(1.7rem,8vw,2.6rem);color:#FFE9A8;line-height:1}
+.unit span{display:block;margin-top:7px;font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:#F3DFA8}
+.count__date{margin-top:26px;color:#FFF6DF;font-family:"Noto Serif Telugu",serif;font-size:1.05rem;text-shadow:0 2px 12px #000}
+/* ---------- venue / rsvp ---------- */
+.venue{background:linear-gradient(180deg,var(--maroon2),#4A0E1E)}
+.venue-card{max-width:560px;margin:26px auto 0;background:rgba(251,243,226,.06);border:1px solid rgba(232,201,106,.45);border-radius:18px;padding:30px 24px;text-align:center}
+.venue-card h3{font-family:"Noto Serif Telugu",serif;font-size:1.45rem;color:#FFE9A8}
+.venue-card p{color:#F6E7C8;line-height:1.7;margin:12px 0 22px}
+.venue-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.rsvp{background:radial-gradient(120% 90% at 50% 0%,#701A30,var(--maroon2) 72%)}
+.rsvp-note{text-align:center;color:#EFD9A7;margin-bottom:8px}
+.rsvp-by{text-align:center;color:#F3DFA8;font-style:italic;margin-bottom:26px}
+form{max-width:520px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+label{font-size:.92rem;letter-spacing:.08em;color:#F3DFA8}
+input,select,textarea{width:100%;margin-top:7px;padding:14px 16px;border-radius:12px;border:1px solid rgba(232,201,106,.55);background:rgba(251,243,226,.96);color:var(--ink);font-family:inherit;font-size:16px}
+textarea{min-height:96px;resize:vertical}
+.rsvp-actions{display:flex;flex-direction:column;gap:12px;margin-top:6px}
+.rsvp-actions .btn{width:100%}
+#rsvp-status{text-align:center;color:#FFE9A8;min-height:1.5em;line-height:1.6}
+/* ---------- closing ---------- */
+.closing{padding:0;overflow:hidden;text-align:center}
+.closing__bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:slowzoom 26s ease-in-out infinite alternate}
+@keyframes slowzoom{from{transform:scale(1)}to{transform:scale(1.09)}}
+.closing__shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(61,10,21,.42),rgba(61,10,21,.12) 40%,rgba(61,10,21,.82))}
+.closing__inner{position:relative;padding:110px 20px 96px;display:flex;flex-direction:column;align-items:center}
+.closing__telugu{font-family:"Noto Serif Telugu",serif;font-size:clamp(1.5rem,6.5vw,2.1rem);color:#FFE9A8;text-shadow:0 2px 16px #000;line-height:1.5}
+.closing__en{margin-top:12px;color:#FFF6DF;font-style:italic;text-shadow:0 2px 12px #000}
+.closing__names{font-family:"Great Vibes",cursive;font-size:clamp(2.8rem,13vw,4.2rem);margin-top:30px;text-shadow:0 4px 24px #000}
+.closing__meta{margin-top:16px;margin-bottom:30px;color:#F6E7C8;text-shadow:0 2px 12px #000;line-height:1.7}
+/* ---------- fixed controls ---------- */
+.fab{position:fixed;bottom:18px;z-index:50;width:52px;height:52px;border-radius:50%;border:1px solid var(--gold);background:rgba(61,10,21,.88);color:var(--gold2);cursor:pointer;display:none;align-items:center;justify-content:center;box-shadow:0 12px 28px rgba(0,0,0,.5)}
+.fab svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#music-toggle{left:16px}#fs-toggle{right:16px}
+body.opened .fab{display:flex}
+#music-toggle .bars{display:none}
+#music-toggle.is-playing .bars{display:block}
+#music-toggle.is-playing .note{display:none}
+@media(max-width:400px){section{padding:56px 14px}.leaf img{height:200px}.count__row{gap:7px}.unit b{font-size:1.55rem}}
+/* animations off (screenshot mode) */
+body.no-anim *,body.no-anim *::before,body.no-anim *::after{animation:none!important;transition:none!important}
+body.no-anim [data-reveal]{opacity:1!important;transform:none!important}
+body.no-anim #cover{display:none!important}
+body.no-anim .fab{display:none!important}
+</style>
 </head>
-<body class="gate-closed selection:bg-gold selection:text-obsidian">
-
-    <!-- 1. LIVE ANIMATED COSMOS & LIQUID AURORA CANVAS (60FPS) -->
-    <canvas id="live-bg-canvas" class="fixed inset-0 w-full h-full pointer-events-none z-0"></canvas>
-
-    <!-- CELEBRATORY GOLD STARDUST BURST CANVAS -->
-    <canvas id="burst-canvas" class="fixed inset-0 w-full h-full pointer-events-none z-50"></canvas>
-
-    <!-- TACTILE SILK PAPER GRAIN OVERLAY -->
-    <div class="silk-grain"></div>
-
-    <!-- ELEGANT TOAST NOTIFICATION BANNER -->
-    <div id="toast-banner" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-6 py-3 rounded-full bg-obsidian-light/95 backdrop-blur-xl border border-gold/50 text-ivory text-xs uppercase tracking-[0.22em] shadow-2xl opacity-0 translate-y-4 pointer-events-none transition-all duration-300 flex items-center gap-2.5">
-        <span class="w-2 h-2 rounded-full bg-gold-bright animate-pulse"></span>
-        <span id="toast-text">Notification</span>
-    </div>
-
-
-    <!-- =====================================================================
-         3. VELVET CURTAIN & CRESCENT MOON MEDALLION GATE
-         ===================================================================== -->
-    <div id="velvet-gate" class="fixed inset-0 z-50 flex items-center justify-center overflow-hidden">
-        <img class="gate-art" src="assets/gate-hero.webp" alt="" aria-hidden="true">
-        <div class="absolute inset-0 bg-obsidian/20"></div>
-        <!-- Left Smoked Velvet Door -->
-        <div class="curtain-panel curtain-left absolute inset-y-0 left-0 w-1/2 bg-gradient-to-br from-[#09070E]/42 via-[#1A0D1E]/34 to-[#060508]/42 border-r border-gold/35 shadow-[14px_0_55px_rgba(0,0,0,0.92)]">
-            <svg class="absolute top-6 left-6 w-24 h-24 text-gold/35" viewBox="0 0 100 100" fill="none">
-                <path d="M2 98V2H98" stroke="currentColor" stroke-width="1"/>
-                <path d="M12 88V12H88" stroke="currentColor" stroke-width="0.6" stroke-dasharray="3 3"/>
-                <polygon points="12,12 30,12 12,30" fill="currentColor" fill-opacity="0.28"/>
-            </svg>
-            <svg class="absolute bottom-6 left-6 w-24 h-24 text-gold/35" viewBox="0 0 100 100" fill="none">
-                <path d="M2 2V98H98" stroke="currentColor" stroke-width="1"/>
-                <path d="M12 12V88H88" stroke="currentColor" stroke-width="0.6" stroke-dasharray="3 3"/>
-                <polygon points="12,88 30,88 12,70" fill="currentColor" fill-opacity="0.28"/>
-            </svg>
-        </div>
-
-        <!-- Right Smoked Velvet Door -->
-        <div class="curtain-panel curtain-right absolute inset-y-0 right-0 w-1/2 bg-gradient-to-bl from-[#09070E]/42 via-[#1A0D1E]/34 to-[#060508]/42 border-l border-gold/35 shadow-[-14px_0_55px_rgba(0,0,0,0.92)]">
-            <svg class="absolute top-6 right-6 w-24 h-24 text-gold/35" viewBox="0 0 100 100" fill="none">
-                <path d="M98 98V2H2" stroke="currentColor" stroke-width="1"/>
-                <path d="M88 88V12H12" stroke="currentColor" stroke-width="0.6" stroke-dasharray="3 3"/>
-                <polygon points="88,12 70,12 88,30" fill="currentColor" fill-opacity="0.28"/>
-            </svg>
-            <svg class="absolute bottom-6 right-6 w-24 h-24 text-gold/35" viewBox="0 0 100 100" fill="none">
-                <path d="M98 2V98H2" stroke="currentColor" stroke-width="1"/>
-                <path d="M88 12V88H12" stroke="currentColor" stroke-width="0.6" stroke-dasharray="3 3"/>
-                <polygon points="88,88 70,88 88,70" fill="currentColor" fill-opacity="0.28"/>
-            </svg>
-        </div>
-
-        <!-- Central Sacred Calligraphy, Guest Greeting & Crescent Moon Medallion -->
-        <div class="gate-centerpiece relative z-10 flex flex-col items-center text-center px-6 max-w-lg transition-all duration-700">
-            <p class="font-ruqaa text-3xl sm:text-4xl text-gold-bright drop-shadow-[0_4px_18px_rgba(212,175,55,0.4)] mb-4" dir="rtl">
-                بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ
-            </p>
-
-            <span class="text-[9px] sm:text-[10px] uppercase tracking-[0.2em] sm:tracking-[0.38em] text-ivory mb-2 px-2">
-                With the blessings of Allah, you are invited
-            </span>
-
-            <!-- Personalized Guest Name (?to=Guest+Name, defaults to Honored Guest) -->
-            <h2 id="gate-guest-name" class="font-cormorant italic text-2xl sm:text-3xl text-ivory mb-8 px-6 py-1.5 rounded-full border border-gold/30 bg-obsidian/70 backdrop-blur-md">
-                Honored Guest
-            </h2>
-
-            <p class="font-cormorant italic text-xl sm:text-2xl text-ivory mb-6 -mt-3"><span data-cfg="groomFull">Zayd Al-Mansoor</span> &amp; <span data-cfg="brideFull">Mariam Siddiqui</span></p>
-            <!-- Interactive Royal Crescent Moon Medallion -->
-            <button id="unveil-btn" aria-label="Tap to open the invitation"
-                class="group relative w-64 h-72 sm:w-72 sm:h-80 flex items-start justify-center cursor-pointer focus:outline-none">
-<span class="medallion-halo absolute top-10 inset-x-0 bottom-4 rounded-full bg-gold/20 blur-3xl group-hover:bg-gold/35 transition-all duration-700"></span>
-                <svg class="gate-medallion relative z-10 w-full h-full" viewBox="0 0 260 300" fill="none" role="img" aria-label="Royal gold crescent moon medallion">
-                  <defs>
-                    <linearGradient id="medallionGold" x1="0" y1="0" x2="1" y2="1">
-                      <stop offset="0" stop-color="#FFF3C4"/><stop offset=".32" stop-color="#D4AF37"/>
-                      <stop offset=".58" stop-color="#9E7B2F"/><stop offset=".8" stop-color="#F1D98A"/><stop offset="1" stop-color="#7C5C1E"/>
-                    </linearGradient>
-                    <radialGradient id="pearlGlow" cx=".5" cy=".5" r=".5">
-                      <stop offset="0" stop-color="#FFF7DC" stop-opacity=".98"/><stop offset=".45" stop-color="#FFE9A8" stop-opacity=".55"/><stop offset="1" stop-color="#D4AF37" stop-opacity="0"/>
-                    </radialGradient>
-                    <radialGradient id="pearlBody" cx=".35" cy=".3" r=".85">
-                      <stop offset="0" stop-color="#FFFFFF"/><stop offset=".45" stop-color="#F7E7B4"/><stop offset="1" stop-color="#C9A44A"/>
-                    </radialGradient>
-                    <mask id="crescentMask">
-                      <circle cx="122" cy="148" r="79" fill="#fff"/>
-                      <circle cx="157" cy="129" r="67" fill="#000"/>
-                    </mask>
-                    <clipPath id="ringClipLeft"><rect x="0" y="30" width="130" height="245"/></clipPath>
-                    <clipPath id="ringClipRight"><rect x="130" y="30" width="130" height="245"/></clipPath>
-                  </defs>
-                  <!-- hanging pearl finial -->
-                  <path d="M130 14 v20" stroke="url(#medallionGold)" stroke-width="2"/>
-                  <circle cx="130" cy="10" r="5" fill="url(#pearlBody)" stroke="url(#medallionGold)" stroke-width="1.6"/>
-                  <circle cx="130" cy="38" r="3.4" fill="url(#medallionGold)"/>
-                  <!-- light burst on tap -->
-                  <g class="light-burst"><path d="M188.0 148.0 L248.0 148.0" stroke="#FFE9A8" stroke-width="2.4" stroke-linecap="round" stroke-opacity=".85"/><path d="M180.2 177.0 L232.2 207.0" stroke="#FFE9A8" stroke-width="2.4" stroke-linecap="round" stroke-opacity=".85"/><path d="M159.0 198.2 L189.0 250.2" stroke="#FFE9A8" stroke-width="2.4" stroke-linecap="round" stroke-opacity=".85"/><path d="M130.0 206.0 L130.0 266.0" stroke="#FFE9A8" stroke-width="2.4" stroke-linecap="round" stroke-opacity=".85"/><path d="M101.0 198.2 L71.0 250.2" stroke="#FFE9A8" stroke-width="2.4" stroke-linecap="round" stroke-opacity=".85"/><path d="M79.8 177.0 L27.8 207.0" stroke="#FFE9A8" stroke-width="2.4" stroke-linecap="round" stroke-opacity=".85"/><path d="M72.0 148.0 L12.0 148.0" stroke="#FFE9A8" stroke-width="2.4" stroke-linecap="round" stroke-opacity=".85"/><path d="M79.8 119.0 L27.8 89.0" stroke="#FFE9A8" stroke-width="2.4" stroke-linecap="round" stroke-opacity=".85"/><path d="M101.0 97.8 L71.0 45.8" stroke="#FFE9A8" stroke-width="2.4" stroke-linecap="round" stroke-opacity=".85"/><path d="M130.0 90.0 L130.0 30.0" stroke="#FFE9A8" stroke-width="2.4" stroke-linecap="round" stroke-opacity=".85"/><path d="M159.0 97.8 L189.0 45.8" stroke="#FFE9A8" stroke-width="2.4" stroke-linecap="round" stroke-opacity=".85"/><path d="M180.2 119.0 L232.2 89.0" stroke="#FFE9A8" stroke-width="2.4" stroke-linecap="round" stroke-opacity=".85"/></g>
-                  <!-- delicate arabesque ring, opens like doors -->
-                  <g class="ring-half ring-left" clip-path="url(#ringClipLeft)"><circle cx="130" cy="152" r="110" fill="rgba(20,10,28,.28)" stroke="url(#medallionGold)" stroke-width="3.4"/>
-                    <circle cx="130" cy="152" r="103" stroke="#D4AF37" stroke-opacity=".5" stroke-width="1.2"/>
-                    <circle cx="130" cy="152" r="89" stroke="#D4AF37" stroke-opacity=".45" stroke-width="1.4"/>
-                    <path d="M215.7 183.8 Q222.7 165.8 229.7 183.8" stroke="#D4AF37" stroke-opacity=".7" stroke-width="1.5" fill="none" transform="rotate(105 222.7 176.8)"/><path d="M190.9 226.9 Q197.9 208.9 204.9 226.9" stroke="#D4AF37" stroke-opacity=".7" stroke-width="1.5" fill="none" transform="rotate(135 197.9 219.9)"/><path d="M147.8 251.7 Q154.8 233.7 161.8 251.7" stroke="#D4AF37" stroke-opacity=".7" stroke-width="1.5" fill="none" transform="rotate(165 154.8 244.7)"/><path d="M98.2 251.7 Q105.2 233.7 112.2 251.7" stroke="#D4AF37" stroke-opacity=".7" stroke-width="1.5" fill="none" transform="rotate(195 105.2 244.7)"/><path d="M55.1 226.9 Q62.1 208.9 69.1 226.9" stroke="#D4AF37" stroke-opacity=".7" stroke-width="1.5" fill="none" transform="rotate(225 62.1 219.9)"/><path d="M30.3 183.8 Q37.3 165.8 44.3 183.8" stroke="#D4AF37" stroke-opacity=".7" stroke-width="1.5" fill="none" transform="rotate(255 37.3 176.8)"/><path d="M30.3 134.2 Q37.3 116.2 44.3 134.2" stroke="#D4AF37" stroke-opacity=".7" stroke-width="1.5" fill="none" transform="rotate(285 37.3 127.2)"/><path d="M55.1 91.1 Q62.1 73.1 69.1 91.1" stroke="#D4AF37" stroke-opacity=".7" stroke-width="1.5" fill="none" transform="rotate(315 62.1 84.1)"/><path d="M98.2 66.3 Q105.2 48.3 112.2 66.3" stroke="#D4AF37" stroke-opacity=".7" stroke-width="1.5" fill="none" transform="rotate(345 105.2 59.3)"/><path d="M147.8 66.3 Q154.8 48.3 161.8 66.3" stroke="#D4AF37" stroke-opacity=".7" stroke-width="1.5" fill="none" transform="rotate(375 154.8 59.3)"/><path d="M190.9 91.1 Q197.9 73.1 204.9 91.1" stroke="#D4AF37" stroke-opacity=".7" stroke-width="1.5" fill="none" transform="rotate(405 197.9 84.1)"/><path d="M215.7 134.2 Q222.7 116.2 229.7 134.2" stroke="#D4AF37" stroke-opacity=".7" stroke-width="1.5" fill="none" transform="rotate(435 222.7 127.2)"/></g>
-                  <g class="ring-half ring-right" clip-path="url(#ringClipRight)"><circle cx="130" cy="152" r="110" fill="rgba(20,10,28,.28)" stroke="url(#medallionGold)" stroke-width="3.4"/>
-                    <circle cx="130" cy="152" r="103" stroke="#D4AF37" stroke-opacity=".5" stroke-width="1.2"/>
-                    <circle cx="130" cy="152" r="89" stroke="#D4AF37" stroke-opacity=".45" stroke-width="1.4"/>
-                    <path d="M215.7 183.8 Q222.7 165.8 229.7 183.8" stroke="#D4AF37" stroke-opacity=".7" stroke-width="1.5" fill="none" transform="rotate(105 222.7 176.8)"/><path d="M190.9 226.9 Q197.9 208.9 204.9 226.9" stroke="#D4AF37" stroke-opacity=".7" stroke-width="1.5" fill="none" transform="rotate(135 197.9 219.9)"/><path d="M147.8 251.7 Q154.8 233.7 161.8 251.7" stroke="#D4AF37" stroke-opacity=".7" stroke-width="1.5" fill="none" transform="rotate(165 154.8 244.7)"/><path d="M98.2 251.7 Q105.2 233.7 112.2 251.7" stroke="#D4AF37" stroke-opacity=".7" stroke-width="1.5" fill="none" transform="rotate(195 105.2 244.7)"/><path d="M55.1 226.9 Q62.1 208.9 69.1 226.9" stroke="#D4AF37" stroke-opacity=".7" stroke-width="1.5" fill="none" transform="rotate(225 62.1 219.9)"/><path d="M30.3 183.8 Q37.3 165.8 44.3 183.8" stroke="#D4AF37" stroke-opacity=".7" stroke-width="1.5" fill="none" transform="rotate(255 37.3 176.8)"/><path d="M30.3 134.2 Q37.3 116.2 44.3 134.2" stroke="#D4AF37" stroke-opacity=".7" stroke-width="1.5" fill="none" transform="rotate(285 37.3 127.2)"/><path d="M55.1 91.1 Q62.1 73.1 69.1 91.1" stroke="#D4AF37" stroke-opacity=".7" stroke-width="1.5" fill="none" transform="rotate(315 62.1 84.1)"/><path d="M98.2 66.3 Q105.2 48.3 112.2 66.3" stroke="#D4AF37" stroke-opacity=".7" stroke-width="1.5" fill="none" transform="rotate(345 105.2 59.3)"/><path d="M147.8 66.3 Q154.8 48.3 161.8 66.3" stroke="#D4AF37" stroke-opacity=".7" stroke-width="1.5" fill="none" transform="rotate(375 154.8 59.3)"/><path d="M190.9 91.1 Q197.9 73.1 204.9 91.1" stroke="#D4AF37" stroke-opacity=".7" stroke-width="1.5" fill="none" transform="rotate(405 197.9 84.1)"/><path d="M215.7 134.2 Q222.7 116.2 229.7 134.2" stroke="#D4AF37" stroke-opacity=".7" stroke-width="1.5" fill="none" transform="rotate(435 222.7 127.2)"/></g>
-                  <g class="medallion-beads"><circle cx="234.0" cy="152.0" r="2.4" fill="url(#medallionGold)"/><circle cx="230.5" cy="178.9" r="2.4" fill="url(#medallionGold)"/><circle cx="220.1" cy="204.0" r="2.4" fill="url(#medallionGold)"/><circle cx="203.5" cy="225.5" r="2.4" fill="url(#medallionGold)"/><circle cx="182.0" cy="242.1" r="2.4" fill="url(#medallionGold)"/><circle cx="156.9" cy="252.5" r="2.4" fill="url(#medallionGold)"/><circle cx="130.0" cy="256.0" r="2.4" fill="url(#medallionGold)"/><circle cx="103.1" cy="252.5" r="2.4" fill="url(#medallionGold)"/><circle cx="78.0" cy="242.1" r="2.4" fill="url(#medallionGold)"/><circle cx="56.5" cy="225.5" r="2.4" fill="url(#medallionGold)"/><circle cx="39.9" cy="204.0" r="2.4" fill="url(#medallionGold)"/><circle cx="29.5" cy="178.9" r="2.4" fill="url(#medallionGold)"/><circle cx="26.0" cy="152.0" r="2.4" fill="url(#medallionGold)"/><circle cx="29.5" cy="125.1" r="2.4" fill="url(#medallionGold)"/><circle cx="39.9" cy="100.0" r="2.4" fill="url(#medallionGold)"/><circle cx="56.5" cy="78.5" r="2.4" fill="url(#medallionGold)"/><circle cx="78.0" cy="61.9" r="2.4" fill="url(#medallionGold)"/><circle cx="103.1" cy="51.5" r="2.4" fill="url(#medallionGold)"/><circle cx="130.0" cy="48.0" r="2.4" fill="url(#medallionGold)"/><circle cx="156.9" cy="51.5" r="2.4" fill="url(#medallionGold)"/><circle cx="182.0" cy="61.9" r="2.4" fill="url(#medallionGold)"/><circle cx="203.5" cy="78.5" r="2.4" fill="url(#medallionGold)"/><circle cx="220.1" cy="100.0" r="2.4" fill="url(#medallionGold)"/><circle cx="230.5" cy="125.1" r="2.4" fill="url(#medallionGold)"/></g>
-                  <!-- crescent moon cradling a glowing pearl star -->
-                  <g class="medallion-crescent">
-                    <circle cx="128" cy="148" r="88" fill="url(#pearlGlow)" opacity=".55"/>
-                    <circle cx="122" cy="148" r="79" fill="url(#medallionGold)" mask="url(#crescentMask)"/>
-                    <circle cx="122" cy="148" r="68" fill="none" stroke="#FFF3C4" stroke-opacity=".65" stroke-width="1.6" mask="url(#crescentMask)"/>
-                    <g class="medallion-pearl">
-                      <circle cx="176" cy="112" r="30" fill="url(#pearlGlow)"/>
-                      <path d="M176 84 l5 20 20 8 -20 8 -5 20 -5 -20 -20 -8 20 -8 Z" fill="#FFE9A8" fill-opacity=".9"/>
-                      <circle cx="176" cy="112" r="11" fill="url(#pearlBody)" stroke="url(#medallionGold)" stroke-width="2"/>
-                      <circle cx="172" cy="108" r="3" fill="#FFFFFF"/>
-                    </g>
-                    <path d="M150 178 l3 10 10 3 -10 3 -3 10 -3 -10 -10 -3 10 -3 Z" fill="#F1D98A" fill-opacity=".85"/>
-                    <!-- monogram -->
-                    <text class="js-monogram" x="138" y="240" text-anchor="middle" font-family="Cinzel Decorative, Cinzel, serif" font-size="19" font-weight="700" letter-spacing="3" fill="#F7E7B4">Z &amp; M</text>
-                    <path d="M102 250 h72" stroke="#D4AF37" stroke-opacity=".65" stroke-width="1.2"/>
-                    <path d="M138 244 l5 6 -5 6 -5 -6z" fill="url(#medallionGold)"/>
-                  </g>
-                  <!-- hanging lantern finials -->
-                  <g>
-                      <path d="M42 218 v14" stroke="url(#medallionGold)" stroke-width="2"/>
-                      <circle cx="42" cy="236" r="3" fill="url(#medallionGold)"/>
-                      <path d="M31 246 L42 238 L53 246 L50 250 H34 Z" fill="url(#medallionGold)"/>
-                      <path d="M33 250 h18 l3 20 q0 7 -7 7 h-10 q-7 0 -7 -7 Z" fill="rgba(36,18,40,.88)" stroke="url(#medallionGold)" stroke-width="2.2"/>
-                      <circle class="lantern-glow" cx="42" cy="263" r="9" fill="url(#pearlGlow)"/>
-                      <circle cx="42" cy="263" r="3.4" fill="#FFE9A8"/>
-                      <path d="M35 277 h14 M42 277 v9" stroke="url(#medallionGold)" stroke-width="2" stroke-linecap="round"/>
-                      <circle cx="42" cy="289" r="2.6" fill="url(#medallionGold)"/>
-                    </g>
-                  <g>
-                      <path d="M218 218 v14" stroke="url(#medallionGold)" stroke-width="2"/>
-                      <circle cx="218" cy="236" r="3" fill="url(#medallionGold)"/>
-                      <path d="M207 246 L218 238 L229 246 L226 250 H210 Z" fill="url(#medallionGold)"/>
-                      <path d="M209 250 h18 l3 20 q0 7 -7 7 h-10 q-7 0 -7 -7 Z" fill="rgba(36,18,40,.88)" stroke="url(#medallionGold)" stroke-width="2.2"/>
-                      <circle class="lantern-glow" cx="218" cy="263" r="9" fill="url(#pearlGlow)"/>
-                      <circle cx="218" cy="263" r="3.4" fill="#FFE9A8"/>
-                      <path d="M211 277 h14 M218 277 v9" stroke="url(#medallionGold)" stroke-width="2" stroke-linecap="round"/>
-                      <circle cx="218" cy="289" r="2.6" fill="url(#medallionGold)"/>
-                    </g>
-                </svg>
-            </button>
-
-            <p class="mt-7 text-[11px] uppercase tracking-[0.42em] text-gold-bright/90 animate-pulse">
-                Tap to Open
-            </p>
-        </div>
-    </div>
-
-
-    <!-- =====================================================================
-         MAIN CONTINUOUS EDITORIAL SCROLL (ZERO HEADERS, ZERO FOOTERS, ZERO MENUS)
-         ===================================================================== -->
-    <main class="relative z-10 max-w-6xl mx-auto px-5 sm:px-8 lg:px-12 space-y-28 sm:space-y-36 pb-20">
-
-        <!-- =================================================================
-             4. HERO SECTION
-             ================================================================= -->
-        <section class="min-h-screen flex flex-col items-center justify-center text-center pt-12 pb-8 relative overflow-hidden rounded-b-[2rem]">
-            <img class="hero-art" src="assets/hero-backdrop.webp" alt="" aria-hidden="true">
-            <div class="hero-shade"></div>
-            <div class="relative z-10 flex flex-col items-center">
-            <!-- Golden crescent moon (chaand) -->
-            <div class="mb-6">
-                <svg class="hero-crescent w-16 h-16 sm:w-20 sm:h-20 mx-auto" viewBox="0 0 100 100" fill="none" role="img" aria-label="Crescent moon">
-                  <defs><linearGradient id="cresGold" x1="0" y1="0" x2="1" y2="1">
-                    <stop offset="0" stop-color="#FFF5D4"/><stop offset=".5" stop-color="#D4AF37"/><stop offset="1" stop-color="#9E7B2F"/>
-                  </linearGradient></defs>
-                  <path d="M68 8 a42 42 0 1 0 24 62 a34 34 0 1 1 -24 -62z" fill="url(#cresGold)"/>
-                  <path d="M68 8 a42 42 0 1 0 24 62 a34 34 0 1 1 -24 -62z" fill="none" stroke="#F7E7B4" stroke-opacity=".6" stroke-width="1.4"/>
-                  <line x1="50" y1="86" x2="50" y2="94" stroke="#D4AF37" stroke-width="1.6"/>
-                  <circle cx="50" cy="96.5" r="2.4" fill="#F7E7B4"/>
-                </svg>
-            </div>
-
-            <!-- Arabic & English Salam -->
-            <p class="font-amiri text-2xl sm:text-3xl text-gold-bright mb-2" dir="rtl">
-                السَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللَّهِ وَبَرَكَاتُهُ
-            </p>
-            <p class="text-[11px] sm:text-xs uppercase tracking-[0.36em] text-ivory-muted mb-8">
-                Assalamu Alaikum Wa Rahmatullahi Wa Barakatuh
-            </p>
-
-            <!-- Couple Names in Liquid-Gold Foil Shimmer -->
-            <div class="space-y-2 sm:space-y-3 my-2">
-                <h1 class="font-cormorant font-semibold text-5xl sm:text-7xl lg:text-8xl tracking-tight liquid-gold-text leading-[1.06]">
-                    <span data-cfg="groomFull">Zayd Al-Mansoor</span>
-                </h1>
-                <div class="flex items-center justify-center gap-5 py-1">
-                    <span class="h-[1px] w-14 sm:w-24 bg-gradient-to-r from-transparent to-gold/65"></span>
-                    <span class="font-decorative text-2xl sm:text-3xl text-gold-bright italic">&amp;</span>
-                    <span class="h-[1px] w-14 sm:w-24 bg-gradient-to-l from-transparent to-gold/65"></span>
-                </div>
-                <h1 class="font-cormorant font-semibold text-5xl sm:text-7xl lg:text-8xl tracking-tight liquid-gold-text leading-[1.06]">
-                    <span data-cfg="brideFull">Mariam Siddiqui</span>
-                </h1>
-            </div>
-
-            <p id="parents-line" class="mt-5 font-cormorant italic text-lg sm:text-xl text-ivory-muted max-w-xl"></p>
-            <!-- Date & City Pill Matching Countdown Target -->
-            <div class="mt-10 px-6 py-3.5 rounded-full border border-gold/30 bg-obsidian-light/60 backdrop-blur-md inline-flex flex-wrap items-center justify-center gap-3 text-xs sm:text-sm tracking-[0.24em] uppercase text-ivory">
-                <span class="text-gold-bright font-medium" data-cfg="weddingDatePill">14 • November • 2027</span>
-                <span class="text-gold/55">|</span>
-                <span class="text-ivory-muted" data-cfg="city">Hyderabad</span>
-            </div>
-
-            <!-- Subtle Animated Scroll Line -->
-            <div class="mt-16 flex flex-col items-center gap-3">
-                <span class="text-[9px] uppercase tracking-[0.4em] text-ivory-faint">Scroll</span>
-                <div class="w-[1px] h-14 bg-gold/25 overflow-hidden">
-                    <div class="w-full h-full bg-gradient-to-b from-gold-bright to-gold scroll-line-anim"></div>
-                </div>
-            </div>
-            </div>
-        </section>
-
-
-
-        <!-- Quranic verse on marriage (Ar-Rum 30:21) -->
-        <section class="reveal-section text-center max-w-3xl mx-auto px-2">
-            <p class="font-amiri text-3xl sm:text-4xl text-gold-bright leading-[1.9]" dir="rtl" lang="ar">وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً</p>
-            <p class="mt-5 font-cormorant italic text-xl sm:text-2xl text-ivory leading-relaxed">“And among His signs is that He created for you spouses from among yourselves, that you may find tranquillity in them; and He placed between you affection and mercy.”</p>
-            <p class="mt-3 text-[10px] uppercase tracking-[0.34em] text-gold">— Surah Ar-Rum, 30:21</p>
-            <p class="mt-6 font-cormorant italic text-lg text-ivory-muted">With the duas of our elders and the blessings of Allah, our families joyfully invite you to share in this Nikah, Insha’Allah.</p>
-        </section>
-
-        <!-- =================================================================
-             5. LIVE COUNTDOWN TIMER (UPRIGHT CINZEL NUMERALS)
-             ================================================================= -->
-        <section class="reveal-section text-center space-y-8">
-            <div class="space-y-2">
-                <span class="text-[10px] uppercase tracking-[0.38em] text-gold font-medium">The Blessed Day Approaches</span>
-                <h2 class="font-cormorant text-4xl sm:text-5xl text-ivory">Counting Down to Nikah</h2>
-                <p class="font-cormorant italic text-xl text-ivory-muted">
-                    Awaiting the blessed moment in gratitude, Insha’Allah.
-                </p>
-            </div>
-
-            <div class="countdown-row">
-                <div class="octagonal-badge flex flex-col items-center justify-center">
-                    <span id="cd-days" class="countdown-numeral">00</span>
-                    <span class="cd-label">Days</span>
-                </div>
-                <div class="octagonal-badge flex flex-col items-center justify-center">
-                    <span id="cd-hours" class="countdown-numeral">00</span>
-                    <span class="cd-label">Hours</span>
-                </div>
-                <div class="octagonal-badge flex flex-col items-center justify-center">
-                    <span id="cd-minutes" class="countdown-numeral">00</span>
-                    <span class="cd-label">Minutes</span>
-                </div>
-                <div class="octagonal-badge flex flex-col items-center justify-center">
-                    <span id="cd-seconds" class="countdown-numeral">00</span>
-                    <span class="cd-label">Seconds</span>
-                </div>
-            </div>
-        </section>
-
-
-        <!-- =================================================================
-             7. CEREMONY ITINERARY — STICKY SCROLL-LOCKED 3D PAGE-TURNING BOOK
-             ================================================================= -->
-        <section id="itinerary-scroll-track" aria-label="Wedding Events Book">
-            <div id="itinerary-sticky-stage" class="px-2 sm:px-6">
-                <!-- Section Title Above Book -->
-                <div class="text-center space-y-1.5 mb-4 sm:mb-6">
-                    <span class="text-[10px] uppercase tracking-[0.38em] text-gold font-medium">Scroll to Turn the Pages</span>
-                    <h2 class="font-cormorant text-3xl sm:text-5xl text-ivory">Wedding Events</h2>
-                </div>
-
-                <!-- 3D Hardcover Illuminated Folio Stage -->
-                <div class="book-stage w-full max-w-2xl mx-auto">
-                    <div id="chronicle-book" class="book-volume relative w-full h-[470px] sm:h-[520px] mx-auto">
-
-                        <!-- Silk Bookmark Ribbon Peeking Below -->
-                        <div class="absolute -bottom-5 right-12 w-5 h-10 bg-gradient-to-b from-[#6B1D2F] to-[#420F1B] border-x border-gold/40 shadow-lg z-0"
-                             style="clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 78%, 0 100%);"></div>
-
-                        <!-- =================================================
-                             FIXED BACK COVER BOARD (REVEALED AFTER LEAF 3 TURNS)
-                             ================================================= -->
-                        <div class="book-sheet z-[1]" style="transform: rotateY(0deg);">
-                            <div class="sheet-face sheet-front bg-gradient-to-br from-[#161122] via-[#0B0912] to-[#1A0D1E] text-ivory border-2 border-gold/65 p-7 sm:p-11 flex flex-col items-center justify-between text-center">
-                                <div class="spine-shadow absolute inset-0 pointer-events-none"></div>
-
-                                <div class="relative z-10 w-full flex items-center justify-between text-gold/70 text-[10px] font-cinzel tracking-[0.32em] uppercase">
-                                    <span>The End</span>
-                                    <span>Z &amp; M • 1449 AH</span>
-                                </div>
-
-                                <div class="relative z-10 my-auto space-y-5 max-w-md">
-                                    <svg class="w-14 h-14 mx-auto text-gold-bright" viewBox="0 0 64 64" fill="none">
-                                        <rect x="14" y="14" width="36" height="36" stroke="currentColor" stroke-width="1.3"/>
-                                        <rect x="14" y="14" width="36" height="36" stroke="currentColor" stroke-width="1.3" transform="rotate(45 32 32)"/>
-                                        <circle cx="32" cy="32" r="3.5" fill="currentColor"/>
-                                    </svg>
-                                    <p class="font-amiri text-3xl sm:text-4xl text-gold-bright" dir="rtl">
-                                        وَاللَّهُ خَيْرُ الرَّازِقِينَ
-                                    </p>
-                                    <h3 class="font-cormorant italic text-2xl sm:text-3xl text-ivory">
-                                        End of Our Story
-                                    </h3>
-                                    <p class="text-xs sm:text-sm text-ivory-muted leading-relaxed">
-                                        Continue scrolling downward to view our Our Moments gallery and confirm your RSVP.
-                                    </p>
-                                </div>
-
-                                <button onclick="turnChronicleTo(0)"
-                                    class="relative z-10 px-5 py-2 rounded-full border border-gold/45 bg-gold/10 hover:bg-gold hover:text-obsidian text-gold-bright font-cinzel text-[10px] uppercase tracking-[0.26em] transition cursor-pointer">
-                                    ↺ Close &amp; Return to Cover
-                                </button>
-                            </div>
-                        </div>
-
-                        <!-- =================================================
-                             LEAF 3 (TURNS 0.76 -> 0.95): FOLIO III — ROYAL WALIMA
-                             ================================================= -->
-                        <div id="book-leaf-3" class="book-sheet z-[2]" style="transform: rotateY(0deg);">
-                            <div class="sheet-face sheet-front bg-gradient-to-br from-[#F8F4EC] via-[#F2EBD9] to-[#E6DCC6] text-obsidian border border-gold/75 p-7 sm:p-11 flex flex-col justify-between">
-                                <div class="spine-shadow absolute inset-0 pointer-events-none"></div>
-                                <div class="page-curl-shade"></div>
-
-                                <div class="relative z-10 flex items-center justify-between border-b border-gold-burnished/30 pb-3">
-                                    <span class="font-cinzel text-[10px] sm:text-xs uppercase tracking-[0.28em] text-gold-burnished font-semibold">Folio III • Chapter 03</span>
-                                    <span class="font-cormorant italic text-sm text-obsidian/70">Royal Banquet</span>
-                                </div>
-
-                                <div class="relative z-10 my-auto space-y-4">
-                                    <div class="flex items-center gap-3">
-                                        <span class="w-8 h-8 rounded-lg border border-gold-burnished/55 flex items-center justify-center text-gold-burnished font-cinzel text-xs font-bold">III</span>
-                                        <span class="text-[10px] uppercase tracking-[0.3em] text-gold-burnished font-semibold" id="ev0-when">Monday, Nov 15, 2027 • 8:00 PM</span>
-                                    </div>
-                                    <h3 class="font-cormorant text-3xl sm:text-5xl font-semibold text-[#18141E] leading-tight">
-                                        <span id="ev0-name">The Royal Walima Banquet</span>
-                                    </h3>
-                                    <p class="font-cormorant italic text-lg sm:text-xl text-[#3E3747]">
-                                        <span id="ev0-note">Walima dinner with family, friends and heartfelt duas.</span>
-                                    </p>
-                                    <div class="pt-2 space-y-1.5 text-xs sm:text-sm text-[#2A2433]">
-                                        <p><strong class="font-semibold text-[#120F17]">Venue:</strong> <span id="ev0-venue">Taj Krishna Imperial Pavilion, Hyderabad</span></p>
-                                        <p><strong class="font-semibold text-[#120F17]">Attire:</strong> Modest festive dress</p>
-                                    </div>
-                                </div>
-
-                                <div class="relative z-10 flex items-center justify-between gap-3 pt-3 border-t border-gold-burnished/30">
-                                    <button data-cal-btn
-                                        class="px-4 py-2.5 rounded-lg bg-[#14101C] text-gold-bright hover:bg-gold hover:text-obsidian text-[10px] sm:text-[11px] font-cinzel uppercase tracking-[0.2em] transition cursor-pointer">
-                                        + Add to Calendar
-                                    </button>
-                                    <button onclick="turnChronicleTo(4)" class="font-cinzel text-[10px] uppercase tracking-[0.22em] text-gold-burnished hover:text-obsidian cursor-pointer">
-                                        Close Folio →
-                                    </button>
-                                </div>
-                            </div>
-                            <!-- Verso Backside -->
-                            <div class="sheet-face sheet-back bg-gradient-to-bl from-[#EFE8D8] to-[#DFD4BC] border border-gold/60 p-8 flex items-center justify-center">
-                                <div class="spine-shadow-verso absolute inset-0 pointer-events-none"></div>
-                                <div class="text-center opacity-45 space-y-3">
-                                    <p class="font-amiri text-3xl text-gold-burnished" dir="rtl">الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ</p>
-                                    <p class="font-cinzel text-[10px] uppercase tracking-[0.35em] text-obsidian">Folio III • Verso</p>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- =================================================
-                             LEAF 2 (TURNS 0.52 -> 0.74): FOLIO II — SACRED NIKAH
-                             ================================================= -->
-                        <div id="book-leaf-2" class="book-sheet z-[3]" style="transform: rotateY(0deg);">
-                            <div class="sheet-face sheet-front bg-gradient-to-br from-[#F9F5EE] via-[#F3ECE0] to-[#E8DEC9] text-obsidian border border-gold/75 p-7 sm:p-11 flex flex-col justify-between">
-                                <div class="spine-shadow absolute inset-0 pointer-events-none"></div>
-                                <div class="page-curl-shade"></div>
-
-                                <div class="relative z-10 flex items-center justify-between border-b border-gold-burnished/30 pb-3">
-                                    <span class="font-cinzel text-[10px] sm:text-xs uppercase tracking-[0.28em] text-gold-burnished font-semibold">Folio II • Chapter 02</span>
-                                    <span class="font-cormorant italic text-sm text-obsidian/70">Sacred Vows</span>
-                                </div>
-
-                                <div class="relative z-10 my-auto space-y-4">
-                                    <div class="flex items-center gap-3">
-                                        <span class="w-8 h-8 rounded-lg bg-gold/25 border border-gold-burnished/60 flex items-center justify-center text-gold-burnished font-cinzel text-xs font-bold">II</span>
-                                        <span class="text-[10px] uppercase tracking-[0.3em] text-gold-burnished font-semibold" id="ev1-when">Sunday, Nov 14, 2027 • 5:15 PM (Post-Asr)</span>
-                                    </div>
-                                    <h3 class="font-cormorant text-3xl sm:text-5xl font-semibold text-[#18141E] leading-tight">
-                                        <span id="ev1-name">The Sacred Nikah Ceremony</span>
-                                    </h3>
-                                    <p class="font-cormorant italic text-lg sm:text-xl text-[#3E3747]">
-                                        <span id="ev1-note">The Nikah ceremony in the presence of family and elders, followed by Rukhsati duas.</span>
-                                    </p>
-                                    <div class="pt-2 space-y-1.5 text-xs sm:text-sm text-[#2A2433]">
-                                        <p><strong class="font-semibold text-[#120F17]">Venue:</strong> <span id="ev1-venue">Chowmahalla Durbar Hall, Hyderabad</span></p>
-                                        <p><strong class="font-semibold text-[#120F17]">Attire:</strong> Modest festive dress</p>
-                                    </div>
-                                </div>
-
-                                <div class="relative z-10 flex items-center justify-between gap-3 pt-3 border-t border-gold-burnished/30">
-                                    <button data-cal-btn
-                                        class="px-4 py-2.5 rounded-lg bg-[#14101C] text-gold-bright hover:bg-gold hover:text-obsidian text-[10px] sm:text-[11px] font-cinzel uppercase tracking-[0.2em] transition cursor-pointer">
-                                        + Add to Calendar
-                                    </button>
-                                    <button onclick="turnChronicleTo(3)" class="font-cinzel text-[10px] uppercase tracking-[0.22em] text-gold-burnished hover:text-obsidian cursor-pointer">
-                                        Turn Leaf →
-                                    </button>
-                                </div>
-                            </div>
-                            <!-- Verso Backside -->
-                            <div class="sheet-face sheet-back bg-gradient-to-bl from-[#EFE8D8] to-[#DFD4BC] border border-gold/60 p-8 flex items-center justify-center">
-                                <div class="spine-shadow-verso absolute inset-0 pointer-events-none"></div>
-                                <div class="text-center opacity-45 space-y-3">
-                                    <p class="font-amiri text-3xl text-gold-burnished" dir="rtl">مَوَدَّةً وَرَحْمَةً</p>
-                                    <p class="font-cinzel text-[10px] uppercase tracking-[0.35em] text-obsidian">Folio II • Verso</p>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- =================================================
-                             LEAF 1 (TURNS 0.28 -> 0.50): FOLIO I — MEHNDI & SANGEET
-                             ================================================= -->
-                        <div id="book-leaf-1" class="book-sheet z-[4]" style="transform: rotateY(0deg);">
-                            <div class="sheet-face sheet-front bg-gradient-to-br from-[#F8F4EC] via-[#F2EBD9] to-[#E7DDC8] text-obsidian border border-gold/75 p-7 sm:p-11 flex flex-col justify-between">
-                                <div class="spine-shadow absolute inset-0 pointer-events-none"></div>
-                                <div class="page-curl-shade"></div>
-
-                                <div class="relative z-10 flex items-center justify-between border-b border-gold-burnished/30 pb-3">
-                                    <span class="font-cinzel text-[10px] sm:text-xs uppercase tracking-[0.28em] text-gold-burnished font-semibold">Folio I • Chapter 01</span>
-                                    <span class="font-cormorant italic text-sm text-obsidian/70">Twilight Prelude</span>
-                                </div>
-
-                                <div class="relative z-10 my-auto space-y-4">
-                                    <div class="flex items-center gap-3">
-                                        <span class="w-8 h-8 rounded-lg border border-gold-burnished/55 flex items-center justify-center text-gold-burnished font-cinzel text-xs font-bold">I</span>
-                                        <span class="text-[10px] uppercase tracking-[0.3em] text-gold-burnished font-semibold" id="ev2-when">Friday, Nov 12, 2027 • 7:00 PM</span>
-                                    </div>
-                                    <h3 class="font-cormorant text-3xl sm:text-5xl font-semibold text-[#18141E] leading-tight">
-                                        <span id="ev2-name">Mehndi &amp; Sangeet Evening</span>
-                                    </h3>
-                                    <p class="font-cormorant italic text-lg sm:text-xl text-[#3E3747]">
-                                        <span id="ev2-note">Mehndi, duas and joyful family gatherings.</span>
-                                    </p>
-                                    <div class="pt-2 space-y-1.5 text-xs sm:text-sm text-[#2A2433]">
-                                        <p><strong class="font-semibold text-[#120F17]">Venue:</strong> <span id="ev2-venue">Falaknuma Courtyard, Hyderabad</span></p>
-                                        <p><strong class="font-semibold text-[#120F17]">Attire:</strong> Colourful festive dress</p>
-                                    </div>
-                                </div>
-
-                                <div class="relative z-10 flex items-center justify-between gap-3 pt-3 border-t border-gold-burnished/30">
-                                    <button data-cal-btn
-                                        class="px-4 py-2.5 rounded-lg bg-[#14101C] text-gold-bright hover:bg-gold hover:text-obsidian text-[10px] sm:text-[11px] font-cinzel uppercase tracking-[0.2em] transition cursor-pointer">
-                                        + Add to Calendar
-                                    </button>
-                                    <button onclick="turnChronicleTo(2)" class="font-cinzel text-[10px] uppercase tracking-[0.22em] text-gold-burnished hover:text-obsidian cursor-pointer">
-                                        Turn Leaf →
-                                    </button>
-                                </div>
-                            </div>
-                            <!-- Verso Backside -->
-                            <div class="sheet-face sheet-back bg-gradient-to-bl from-[#EFE8D8] to-[#DFD4BC] border border-gold/60 p-8 flex items-center justify-center">
-                                <div class="spine-shadow-verso absolute inset-0 pointer-events-none"></div>
-                                <div class="text-center opacity-45 space-y-3">
-                                    <p class="font-amiri text-3xl text-gold-burnished" dir="rtl">بِسْمِ اللَّهِ</p>
-                                    <p class="font-cinzel text-[10px] uppercase tracking-[0.35em] text-obsidian">Folio I • Verso</p>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- =================================================
-                             LEAF 0 (TURNS 0.05 -> 0.26): FRONT EMBOSSED HARDCOVER
-                             ================================================= -->
-                        <div id="book-leaf-0" class="book-sheet z-[5]" style="transform: rotateY(0deg);">
-                            <div class="sheet-face sheet-front bg-gradient-to-br from-[#161122] via-[#0B0912] to-[#1A0D1E] text-ivory border-2 border-gold/65 p-7 sm:p-11 flex flex-col items-center justify-between text-center">
-                                <div class="spine-shadow absolute inset-0 pointer-events-none"></div>
-                                <div class="page-curl-shade"></div>
-
-                                <div class="relative z-10 w-full flex items-center justify-between text-gold/70 text-[10px] font-cinzel tracking-[0.32em] uppercase">
-                                    <span>Anno Hijri 1449</span>
-                                    <span>Hyderabad</span>
-                                </div>
-
-                                <div class="relative z-10 my-auto space-y-5 max-w-md">
-                                    <!-- Rub el Hizb Gold Foil Emblem -->
-                                    <svg class="w-16 h-16 mx-auto text-gold-bright" viewBox="0 0 64 64" fill="none">
-                                        <rect x="14" y="14" width="36" height="36" stroke="currentColor" stroke-width="1.3"/>
-                                        <rect x="14" y="14" width="36" height="36" stroke="currentColor" stroke-width="1.3" transform="rotate(45 32 32)"/>
-                                        <circle cx="32" cy="32" r="10" stroke="currentColor" stroke-width="0.9"/>
-                                        <circle cx="32" cy="32" r="3" fill="currentColor"/>
-                                    </svg>
-
-                                    <p class="font-cinzel text-[11px] uppercase tracking-[0.38em] text-gold">
-                                        Illuminated Folio
-                                    </p>
-
-                                    <h3 class="font-decorative text-3xl sm:text-4xl liquid-gold-text leading-snug">
-                                        The Sacred Chronicle
-                                    </h3>
-
-                                    <p class="font-cormorant italic text-xl sm:text-2xl text-ivory-muted">
-                                        Three Chapters of Celebration
-                                    </p>
-
-                                    <div class="w-24 h-[1px] bg-gradient-to-r from-transparent via-gold to-transparent mx-auto"></div>
-
-                                    <p class="text-xs text-ivory-faint tracking-wider">
-                                        <span data-cfg="coupleLine">Zayd Al-Mansoor &amp; Mariam Siddiqui • Nov 12 – 15, 2027</span>
-                                    </p>
-                                </div>
-
-                                <button onclick="turnChronicleTo(1)"
-                                    class="relative z-10 px-6 py-2.5 rounded-full border border-gold/50 bg-gold/10 hover:bg-gold hover:text-obsidian text-gold-bright font-cinzel text-[10px] uppercase tracking-[0.28em] transition cursor-pointer">
-                                    Open Folio I →
-                                </button>
-                            </div>
-                            <!-- Hardcover Inside Front Endpaper with Bismillah -->
-                            <div class="sheet-face sheet-back bg-gradient-to-bl from-[#151020] to-[#0A0810] border border-gold/50 p-8 flex items-center justify-center">
-                                <div class="spine-shadow-verso absolute inset-0 pointer-events-none"></div>
-                                <div class="text-center space-y-3 opacity-75">
-                                    <p class="font-ruqaa text-3xl text-gold-bright" dir="rtl">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ</p>
-                                    <p class="font-cinzel text-[10px] uppercase tracking-[0.35em] text-gold">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ</p>
-                                </div>
-                            </div>
-                        </div>
-
-                    </div>
-                </div>
-
-                <!-- Gilded Folio Progress Bar, Labels & Previous / Next Controls -->
-                <div class="mt-6 w-full max-w-lg mx-auto space-y-3">
-                    <!-- Labels Row -->
-                    <div class="flex items-center justify-between text-[9px] sm:text-[10px] font-cinzel uppercase tracking-[0.2em]">
-                        <button onclick="turnChronicleTo(0)" class="book-step-label text-gold-bright font-semibold transition cursor-pointer">Cover</button>
-                        <button onclick="turnChronicleTo(1)" class="book-step-label text-ivory-faint hover:text-gold-bright transition cursor-pointer">Folio I</button>
-                        <button onclick="turnChronicleTo(2)" class="book-step-label text-ivory-faint hover:text-gold-bright transition cursor-pointer">Folio II</button>
-                        <button onclick="turnChronicleTo(3)" class="book-step-label text-ivory-faint hover:text-gold-bright transition cursor-pointer">Folio III</button>
-                        <button onclick="turnChronicleTo(4)" class="book-step-label text-ivory-faint hover:text-gold-bright transition cursor-pointer">Complete</button>
-                    </div>
-
-                    <!-- Thin Liquid-Gold Scroll Progress Bar -->
-                    <div class="w-full h-[2px] rounded-full bg-gold/20 overflow-hidden">
-                        <div id="book-progress-fill" class="h-full w-0 bg-gradient-to-r from-gold-burnished via-gold to-gold-bright transition-[width] duration-75"></div>
-                    </div>
-
-                    <!-- Previous / Next Folio Tap Buttons -->
-                    <div class="flex items-center justify-between pt-1">
-                        <button id="book-prev-btn" onclick="stepChronicle(-1)"
-                            class="px-4 py-2 rounded-full bg-obsidian-light/85 border border-gold/35 hover:border-gold-bright text-ivory text-[10px] font-cinzel uppercase tracking-[0.22em] transition cursor-pointer">
-                            ← Prev Folio
-                        </button>
-                        <span id="book-status-badge" class="text-[10px] font-cinzel uppercase tracking-[0.25em] text-gold/80">
-                            Cover • 0 / 4
-                        </span>
-                        <button id="book-next-btn" onclick="stepChronicle(1)"
-                            class="px-4 py-2 rounded-full bg-obsidian-light/85 border border-gold/35 hover:border-gold-bright text-ivory text-[10px] font-cinzel uppercase tracking-[0.22em] transition cursor-pointer">
-                            Next Folio →
-                        </button>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-
-        <!-- =================================================================
-             8. EDITORIAL MOMENTS — AUTO-GLIDING 3D PARALLAX COVERFLOW CAROUSEL
-                (100% PROCEDURAL HIGH-RES FINE-ART PLATES — ZERO BROKEN IMAGES)
-             ================================================================= -->
-        <section id="editorial-moments-section" class="reveal-section space-y-10">
-            <div class="text-center space-y-2 max-w-2xl mx-auto">
-                <span class="text-[10px] uppercase tracking-[0.38em] text-gold font-medium">Our Moments</span>
-                <h2 class="font-cormorant text-4xl sm:text-6xl text-ivory">Our Moments</h2>
-                <p class="font-cormorant italic text-lg sm:text-xl text-ivory-muted">
-                    Tap a picture to see it closely.
-                </p>
-            </div>
-
-            <!-- 3D Coverflow Carousel Container -->
-            <div id="coverflow-stage" class="coverflow-viewport relative w-full h-[460px] sm:h-[530px] select-none overflow-visible">
-
-                <!-- Plate I: Niyyah — The First Promise -->
-                <div data-slide-index="0" class="coverflow-slide w-[290px] sm:w-[370px] h-[410px] sm:h-[490px] rounded-3xl obsidian-glass p-3 cursor-pointer">
-                    <div class="relative w-full h-full rounded-2xl overflow-hidden bg-[#0A0810]">
-                        <img id="art-img-0" src="assets/plate-niyyah.webp" alt="" class="plate-img" loading="lazy">
-                        <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/20 to-transparent"></div>
-                        <div class="absolute top-4 left-4 right-4 flex items-center justify-between text-[10px] uppercase tracking-[0.26em]">
-                            <span class="px-3 py-1 rounded-full bg-obsidian/80 backdrop-blur-md border border-gold/35 text-gold-bright">Plate I • Niyyah</span>
-                            <span class="font-cinzel text-gold/80">01 / 04</span>
-                        </div>
-                        <div class="absolute bottom-5 left-5 right-5 space-y-1">
-                            <p class="text-[10px] uppercase tracking-[0.3em] text-gold">The First Promise</p>
-                            <h3 class="font-cormorant italic text-2xl sm:text-3xl text-ivory leading-snug">
-                                Golden Rings &amp; Silk
-                            </h3>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Plate II: Naqsh — Henna & Saffron -->
-                <div data-slide-index="1" class="coverflow-slide w-[290px] sm:w-[370px] h-[410px] sm:h-[490px] rounded-3xl obsidian-glass p-3 cursor-pointer">
-                    <div class="relative w-full h-full rounded-2xl overflow-hidden bg-[#0A0810]">
-                        <img id="art-img-1" src="assets/plate-naqsh.webp" alt="" class="plate-img" loading="lazy">
-                        <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/20 to-transparent"></div>
-                        <div class="absolute top-4 left-4 right-4 flex items-center justify-between text-[10px] uppercase tracking-[0.26em]">
-                            <span class="px-3 py-1 rounded-full bg-obsidian/80 backdrop-blur-md border border-gold/35 text-gold-bright">Plate II • Naqsh</span>
-                            <span class="font-cinzel text-gold/80">02 / 04</span>
-                        </div>
-                        <div class="absolute bottom-5 left-5 right-5 space-y-1">
-                            <p class="text-[10px] uppercase tracking-[0.3em] text-gold">Henna &amp; Saffron</p>
-                            <h3 class="font-cormorant italic text-2xl sm:text-3xl text-ivory leading-snug">
-                                Henna Paisley &amp; Flowers
-                            </h3>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Plate III: Nur — Lanterns of Granada -->
-                <div data-slide-index="2" class="coverflow-slide w-[290px] sm:w-[370px] h-[410px] sm:h-[490px] rounded-3xl obsidian-glass p-3 cursor-pointer">
-                    <div class="relative w-full h-full rounded-2xl overflow-hidden bg-[#0A0810]">
-                        <img id="art-img-2" src="assets/plate-nur.webp" alt="" class="plate-img" loading="lazy">
-                        <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/20 to-transparent"></div>
-                        <div class="absolute top-4 left-4 right-4 flex items-center justify-between text-[10px] uppercase tracking-[0.26em]">
-                            <span class="px-3 py-1 rounded-full bg-obsidian/80 backdrop-blur-md border border-gold/35 text-gold-bright">Plate III • Nur</span>
-                            <span class="font-cinzel text-gold/80">03 / 04</span>
-                        </div>
-                        <div class="absolute bottom-5 left-5 right-5 space-y-1">
-                            <p class="text-[10px] uppercase tracking-[0.3em] text-gold">Lanterns of Granada</p>
-                            <h3 class="font-cormorant italic text-2xl sm:text-3xl text-ivory leading-snug">
-                                Illuminated Brass Fanoos &amp; Amber Glow
-                            </h3>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Plate IV: Barakah — Eternal Union -->
-                <div data-slide-index="3" class="coverflow-slide w-[290px] sm:w-[370px] h-[410px] sm:h-[490px] rounded-3xl obsidian-glass p-3 cursor-pointer">
-                    <div class="relative w-full h-full rounded-2xl overflow-hidden bg-[#0A0810]">
-                        <img id="art-img-3" src="assets/plate-barakah.webp" alt="" class="plate-img" loading="lazy">
-                        <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/20 to-transparent"></div>
-                        <div class="absolute top-4 left-4 right-4 flex items-center justify-between text-[10px] uppercase tracking-[0.26em]">
-                            <span class="px-3 py-1 rounded-full bg-obsidian/80 backdrop-blur-md border border-gold/35 text-gold-bright">Plate IV • Barakah</span>
-                            <span class="font-cinzel text-gold/80">04 / 04</span>
-                        </div>
-                        <div class="absolute bottom-5 left-5 right-5 space-y-1">
-                            <p class="text-[10px] uppercase tracking-[0.3em] text-gold">Eternal Union</p>
-                            <h3 class="font-cormorant italic text-2xl sm:text-3xl text-ivory leading-snug">
-                                Celestial Astrolabe, Damask Roses &amp; Pearls
-                            </h3>
-                        </div>
-                    </div>
-                </div>
-
-            </div>
-
-            <!-- Animated Golden Auto-Advance Hairline & Coverflow Navigation Controls -->
-            <div class="max-w-xs mx-auto space-y-4 pt-1">
-                <div class="w-full h-[2px] rounded-full bg-gold/20 overflow-hidden">
-                    <div id="cf-auto-progress" class="h-full w-0 bg-gradient-to-r from-gold-burnished via-gold to-gold-bright"></div>
-                </div>
-
-                <div class="flex items-center justify-center gap-5">
-                    <button onclick="stepCoverflow(-1)" aria-label="Previous Plate"
-                        class="w-11 h-11 rounded-full bg-obsidian-light/85 border border-gold/35 hover:border-gold-bright text-ivory hover:text-gold-bright flex items-center justify-center transition cursor-pointer">
-                        ←
-                    </button>
-                    <div class="flex items-center gap-2.5">
-                        <button onclick="setCoverflowSlide(0)" class="cf-dot w-7 h-1.5 rounded-full bg-gold-bright transition-all cursor-pointer" aria-label="Plate 1"></button>
-                        <button onclick="setCoverflowSlide(1)" class="cf-dot w-2 h-1.5 rounded-full bg-gold/35 transition-all cursor-pointer" aria-label="Plate 2"></button>
-                        <button onclick="setCoverflowSlide(2)" class="cf-dot w-2 h-1.5 rounded-full bg-gold/35 transition-all cursor-pointer" aria-label="Plate 3"></button>
-                        <button onclick="setCoverflowSlide(3)" class="cf-dot w-2 h-1.5 rounded-full bg-gold/35 transition-all cursor-pointer" aria-label="Plate 4"></button>
-                    </div>
-                    <button onclick="stepCoverflow(1)" aria-label="Next Plate"
-                        class="w-11 h-11 rounded-full bg-obsidian-light/85 border border-gold/35 hover:border-gold-bright text-ivory hover:text-gold-bright flex items-center justify-center transition cursor-pointer">
-                        →
-                    </button>
-                </div>
-            </div>
-        </section>
-
-
-        <!-- =================================================================
-             9. VENUE & ARCHITECTURAL NAVIGATION
-             ================================================================= -->
-        <section class="reveal-section">
-            <div class="obsidian-glass rounded-3xl overflow-hidden grid grid-cols-1 lg:grid-cols-12">
-                <!-- Left Architectural Coordinate Map Vector -->
-                <div class="lg:col-span-6 relative min-h-[290px] sm:min-h-[360px] bg-gradient-to-br from-[#0E0C15] via-[#1A0D1E] to-[#08070C] p-8 flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-gold/25 overflow-hidden">
-                    <svg class="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 400 400" preserveAspectRatio="xMidYMid meet" fill="none" aria-hidden="true">
-                        <defs>
-                          <radialGradient id="globeFill" cx=".38" cy=".32" r=".85">
-                            <stop offset="0" stop-color="#3B2350"/><stop offset=".55" stop-color="#1A0D24"/><stop offset="1" stop-color="#08060E"/>
-                          </radialGradient>
-                        </defs>
-                        <circle cx="200" cy="205" r="138" fill="url(#globeFill)" stroke="#D4AF37" stroke-width="2"/>
-                        <g stroke="#D4AF37" stroke-opacity=".55" stroke-width="1.1">
-                          <ellipse cx="200" cy="205" rx="46" ry="138"/>
-                          <ellipse cx="200" cy="205" rx="92" ry="138"/>
-                          <ellipse cx="200" cy="205" rx="126" ry="138"/>
-                          <line x1="200" y1="67" x2="200" y2="343"/>
-                        </g>
-                        <g stroke="#F7E7B4" stroke-opacity=".5" stroke-width="1.1">
-                          <line x1="62" y1="205" x2="338" y2="205"/>
-                          <path d="M78 150 Q200 182 322 150"/><path d="M78 260 Q200 228 322 260"/>
-                          <path d="M108 108 Q200 132 292 108"/><path d="M108 302 Q200 278 292 302"/>
-                        </g>
-                        <circle cx="200" cy="205" r="138" fill="none" stroke="#F7E7B4" stroke-opacity=".35" stroke-width="6"/>
-                        <!-- stand -->
-                        <path d="M200 343 v22 M158 378 h84 M172 365 h56" stroke="#D4AF37" stroke-width="4" stroke-linecap="round"/>
-                        <path d="M86 150 a138 138 0 0 0 228 110" stroke="#D4AF37" stroke-opacity=".8" stroke-width="3" fill="none" stroke-linecap="round"/>
-                      </svg>
-
-                    <div class="relative z-10 flex items-center justify-between text-[10px] uppercase tracking-[0.28em] text-gold-bright">
-                        <span class="px-3 py-1 rounded-full bg-obsidian/80 border border-gold/30">17.3578° N, 78.4717° E</span>
-                        <span class="text-ivory-muted">Hyderabad, India</span>
-                    </div>
-
-                    <div class="relative z-10 my-auto flex flex-col items-center text-center">
-                        <div class="relative flex items-center justify-center w-16 h-16">
-                            <span class="absolute inset-0 rounded-full bg-gold/25 animate-ping"></span>
-                            <div class="relative w-12 h-12 rounded-full bg-obsidian border-2 border-gold-bright flex items-center justify-center shadow-[0_0_25px_rgba(212,175,55,0.5)]">
-                                <svg class="w-5 h-5 text-gold-bright" viewBox="0 0 24 24" fill="currentColor">
-                                    <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 010-5 2.5 2.5 0 010 5z"/>
-                                </svg>
-                            </div>
-                        </div>
-                        <span class="mt-3 text-xs uppercase tracking-[0.3em] text-ivory font-medium" data-cfg="venueShort">Chowmahalla Durbar Hall</span>
-                    </div>
-
-                    <p class="relative z-10 text-center text-[11px] uppercase tracking-[0.26em] text-ivory-faint">
-                        Please arrive a little early, Insha’Allah
-                    </p>
-                </div>
-
-                <!-- Right Venue Details -->
-                <div class="lg:col-span-6 p-8 sm:p-12 flex flex-col justify-center space-y-6">
-                    <div class="space-y-2">
-                        <span class="text-[10px] uppercase tracking-[0.38em] text-gold font-medium">Venue &amp; Directions</span>
-                        <h2 class="font-cormorant text-3xl sm:text-5xl text-ivory leading-tight" data-cfg="venueShort">Chowmahalla Durbar Hall</h2>
-                    </div>
-
-                    <p id="venue-address" class="text-sm sm:text-base text-ivory-muted leading-relaxed">
-                        <span data-cfg="venue">Khilwat, Motigalli, Near Charminar Royal Precinct, Hyderabad, Telangana 500002, India</span>
-                    </p>
-
-                    <div class="p-4 rounded-2xl bg-obsidian-light/75 border border-gold/20 text-xs text-ivory-muted space-y-1">
-                        <p class="text-gold-bright uppercase tracking-[0.22em] font-medium">Arrival Note</p>
-                        <p>Doors open 45 minutes before the Nikah. A separate family and ladies’ seating area will be arranged, Insha’Allah.</p>
-                    </div>
-
-                    <div class="flex flex-col sm:flex-row gap-3.5 pt-2">
-                        <a id="venue-map-link" href="https://maps.google.com/?q=Chowmahalla+Palace+Hyderabad" target="_blank" rel="noopener noreferrer"
-                            class="flex-1 py-3.5 px-5 rounded-xl bg-gradient-to-r from-gold-burnished via-gold to-gold-bright text-obsidian text-xs font-semibold uppercase tracking-[0.22em] text-center hover:brightness-110 transition">
-                            Open in Google Maps
-                        </a>
-                        <button id="copy-address-btn" type="button"
-                            class="flex-1 py-3.5 px-5 rounded-xl bg-obsidian-light border border-gold/35 hover:border-gold-bright text-ivory text-xs font-medium uppercase tracking-[0.22em] transition cursor-pointer">
-                            Copy Address
-                        </button>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-
-        <!-- =================================================================
-             10. PRIVATE RSVP DISPATCH (NO PUBLIC WISHES / DUAS WALL)
-             ================================================================= -->
-        <section class="reveal-section">
-            <div class="obsidian-glass rounded-3xl p-8 sm:p-14 border border-gold/35 max-w-3xl mx-auto">
-                <div class="text-center space-y-3 mb-10">
-                    <span class="text-[10px] uppercase tracking-[0.38em] text-gold font-medium">RSVP</span>
-                    <h2 class="font-cormorant text-4xl sm:text-6xl text-ivory">Will You Come?</h2>
-                    <p class="font-cormorant italic text-xl text-ivory-muted">
-                        <span data-cfg="rsvpBy">Kindly respond by October 20, 2027, so our families may prepare for your gracious arrival.</span>
-                    </p>
-                </div>
-
-                <form id="rsvp-form" class="space-y-6">
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                        <div>
-                            <label for="rsvp-name" class="block text-[10px] uppercase tracking-[0.28em] text-ivory-faint mb-2">
-                                Guest / Family Name *
-                            </label>
-                            <input type="text" id="rsvp-name" required placeholder="e.g., Mr. & Mrs. Tariq Rahman"
-                                class="w-full px-4 py-3.5 rounded-xl bg-obsidian-light/85 border border-gold/25 text-ivory placeholder-ivory-faint/50 focus:outline-none focus:border-gold-bright transition">
-                        </div>
-
-                        <div>
-                            <span class="block text-[10px] uppercase tracking-[0.28em] text-ivory-faint mb-2">
-                                Will you attend?
-                            </span>
-                            <div class="grid grid-cols-2 gap-3">
-                                <button type="button" id="btn-accept" onclick="toggleAttendance(true)"
-                                    class="py-3.5 px-3 rounded-xl bg-gradient-to-r from-gold-burnished via-gold to-gold-bright text-obsidian text-[11px] font-semibold uppercase tracking-wider transition cursor-pointer">
-                                    Yes, I Will Come
-                                </button>
-                                <button type="button" id="btn-decline" onclick="toggleAttendance(false)"
-                                    class="py-3.5 px-3 rounded-xl bg-obsidian-light/70 border border-gold/25 text-ivory-muted text-[11px] font-medium uppercase tracking-wider hover:border-gold transition cursor-pointer">
-                                    Sorry, I Cannot Come
-                                </button>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div id="rsvp-extra-fields" class="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                        <div>
-                            <span class="block text-[10px] uppercase tracking-[0.28em] text-ivory-faint mb-2">
-                                Events Attending
-                            </span>
-                            <div class="flex flex-wrap gap-4 pt-1.5 text-sm text-ivory">
-                                <label class="inline-flex items-center gap-2 cursor-pointer">
-                                    <input type="checkbox" name="ceremony" value="Mehndi" checked class="accent-[#D4AF37] w-4 h-4 rounded">
-                                    <span>Mehndi</span>
-                                </label>
-                                <label class="inline-flex items-center gap-2 cursor-pointer">
-                                    <input type="checkbox" name="ceremony" value="Nikah" checked class="accent-[#D4AF37] w-4 h-4 rounded">
-                                    <span>Nikah</span>
-                                </label>
-                                <label class="inline-flex items-center gap-2 cursor-pointer">
-                                    <input type="checkbox" name="ceremony" value="Walima" checked class="accent-[#D4AF37] w-4 h-4 rounded">
-                                    <span>Walima</span>
-                                </label>
-                            </div>
-                        </div>
-
-                        <div>
-                            <span class="block text-[10px] uppercase tracking-[0.28em] text-ivory-faint mb-2">
-                                Number of Guests
-                            </span>
-                            <div class="flex items-center gap-4">
-                                <button type="button" onclick="stepGuests(-1)" aria-label="Decrease Guests"
-                                    class="w-10 h-10 rounded-xl bg-obsidian-light border border-gold/30 text-ivory hover:border-gold-bright transition flex items-center justify-center cursor-pointer">
-                                    −
-                                </button>
-                                <span id="guest-stepper-val" class="font-cinzel text-xl font-semibold text-gold-bright w-8 text-center">2</span>
-                                <button type="button" onclick="stepGuests(1)" aria-label="Increase Guests"
-                                    class="w-10 h-10 rounded-xl bg-obsidian-light border border-gold/30 text-ivory hover:border-gold-bright transition flex items-center justify-center cursor-pointer">
-                                    +
-                                </button>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div>
-                        <label for="rsvp-note" class="block text-[10px] uppercase tracking-[0.28em] text-ivory-faint mb-2">
-                            Your Message / Dua (optional)
-                        </label>
-                        <textarea id="rsvp-note" rows="3" placeholder="Write your dua / message for the couple..."
-                            class="w-full px-4 py-3.5 rounded-xl bg-obsidian-light/85 border border-gold/25 text-ivory placeholder-ivory-faint/50 focus:outline-none focus:border-gold-bright transition"></textarea>
-                    </div>
-
-                    <button type="submit"
-                        class="w-full py-4 rounded-xl bg-gradient-to-r from-gold-burnished via-gold to-gold-bright text-obsidian font-semibold text-xs uppercase tracking-[0.3em] shadow-[0_12px_35px_rgba(212,175,55,0.28)] hover:brightness-110 transition cursor-pointer">
-                        Send RSVP
-                    </button>
-                </form>
-                <p id="rsvp-sample-note" class="mt-6 text-center font-cormorant italic text-ivory-muted">This is a sample invitation, so replies are not collected. On your own invitation every RSVP arrives straight with the family.</p>
-
-                <!-- Wax-Seal Private Confirmation Box -->
-                <div id="rsvp-receipt" class="hidden mt-8 p-7 rounded-2xl bg-obsidian-light/95 border border-gold/50 text-center space-y-3">
-                    <div class="w-14 h-14 mx-auto rounded-full bg-gradient-to-b from-gold-bright to-gold-burnished text-obsidian flex items-center justify-center shadow-[0_0_25px_rgba(212,175,55,0.5)]">
-                        <span class="font-decorative text-lg font-bold">Z&amp;M</span>
-                    </div>
-                    <p class="font-cormorant text-2xl sm:text-3xl text-gold-bright">JazakAllah Khair — Sealed &amp; Recorded</p>
-                    <p id="rsvp-receipt-detail" class="text-sm text-ivory-muted"></p>
-                    <a id="share-wa" href="#" target="_blank" rel="noopener">Share on WhatsApp</a>
-                </div>
-            </div>
-        </section>
-
-
-        <!-- =================================================================
-             11. POETIC PARTING BENEDICTION (NO FOOTER)
-             ================================================================= -->
-        <section class="reveal-section pt-4 pb-10">
-            <div class="relative max-w-3xl mx-auto rounded-3xl border border-gold/25 bg-obsidian-light/45 backdrop-blur-md px-7 py-16 sm:px-14 sm:py-20 text-center overflow-hidden">
-                <div class="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_34%,rgba(212,175,55,0.16),transparent_68%)]"></div>
-
-                <div class="relative z-10 space-y-7">
-                    <!-- Animated Octagonal Rub el Hizb Star Emblem -->
-                    <div class="serene-float mx-auto w-24 h-24 rounded-full border border-gold/45 bg-obsidian/85 flex items-center justify-center shadow-[0_0_40px_rgba(212,175,55,0.24)]">
-                        <svg class="w-12 h-12" viewBox="0 0 100 100" fill="none" aria-hidden="true">
-                            <path d="M68 8 a42 42 0 1 0 24 62 a34 34 0 1 1 -24 -62z" fill="#D4AF37"/>
-                        </svg>
-                    </div>
-
-                    <!-- Traditional Arabic Marriage Prayer -->
-                    <p class="font-amiri text-3xl sm:text-5xl text-gold-bright leading-relaxed" dir="rtl">
-                        بَارَكَ اللَّهُ لَكُمَا وَبَارَكَ عَلَيْكُمَا وَجَمَعَ بَيْنَكُمَا فِي خَيْرٍ
-                    </p>
-
-                    <p class="font-cormorant italic text-xl sm:text-3xl text-ivory leading-relaxed max-w-2xl mx-auto">
-                        “May Allah bless you both, shower His grace upon you, and unite you together in all that is good.”
-                    </p>
-
-                    <div class="w-24 h-[1px] bg-gradient-to-r from-transparent via-gold/65 to-transparent mx-auto"></div>
-
-                    <p class="text-[10px] uppercase tracking-[0.3em] text-ivory-faint">Crafted by <a href="https://einvitehub.com" class="text-gold-bright">E-Invite Hub</a></p>
-                    <p class="font-cormorant italic text-lg sm:text-2xl text-ivory-muted">
-                        <span data-cfg="closingLine">With endless gratitude &amp; prayers — The Al-Mansoor &amp; Siddiqui Families</span>
-                    </p>
-                </div>
-            </div>
-        </section>
-
-    </main>
-
-
-    <audio id="bg-music" src="assets/music.mp3" loop preload="auto"></audio>
-    <button id="music-toggle" type="button" aria-label="Toggle music" aria-pressed="false">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 18V6l10-2v11"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="15" r="2.5"/></svg>
+<body class="locked">
+
+<!-- temple door cover -->
+<div id="cover" aria-label="Invitation cover">
+  <div class="door door--l"></div><div class="door door--r"></div>
+  <div class="cover-center">
+    <svg class="namam" viewBox="0 0 60 90" aria-hidden="true"><path d="M12 6 V52 Q12 78 30 84 Q48 78 48 52 V6" fill="none" stroke="#FBF3E2" stroke-width="7" stroke-linecap="round"/><path d="M30 14 V76" stroke="#E8A812" stroke-width="6" stroke-linecap="round"/></svg>
+    <p class="cover-shubham telugu">శుభమస్తు</p>
+    <p class="cover-names"><span data-cfg="bride"></span> &amp; <span data-cfg="groom"></span></p>
+    <p class="cover-sub">Kalyanam Invitation</p>
+    <button class="bell-btn" id="open-invite" type="button" aria-label="Tap the bell to open the invitation">
+      <svg viewBox="0 0 24 24"><path d="M6 16v-5a6 6 0 1 1 12 0v5l1.5 3h-15L6 16Z"/><path d="M10 21a2.2 2.2 0 0 0 4 0"/><path d="M12 2v2"/></svg>
+      <span>Tap the Bell to Open</span>
     </button>
-    <button id="fs-btn" type="button" aria-label="Full screen">
-        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
-    </button>
+  </div>
+</div>
 
-    <!-- =====================================================================
-         FULL-SCREEN GILDED LIGHTBOX MODAL FOR EDITORIAL PLATES
-         ===================================================================== -->
-    <div id="lightbox-modal" class="fixed inset-0 z-50 bg-obsidian/95 backdrop-blur-2xl hidden items-center justify-center p-4 sm:p-8">
-        <button onclick="closeLightbox()" aria-label="Close Lightbox"
-            class="fixed top-5 right-5 w-11 h-11 rounded-full bg-obsidian-light border border-gold/40 text-ivory hover:text-gold-bright hover:border-gold-bright flex items-center justify-center text-lg transition cursor-pointer z-10">
-            ✕
-        </button>
+<main>
+<!-- hero -->
+<header class="hero">
+  <img class="hero__img" src="assets/hero.webp" alt="Golden Tirupati temple gopuram with marigold garlands and brass lamps">
+  <div class="hero__shade"></div>
+  <div class="hero__text">
+    <p class="hero__shubham telugu" data-reveal>శుభమస్తు</p>
+    <p class="hero__kicker" id="hero-kicker" data-reveal>With the blessings of Lord Venkateswara</p>
+    <h1 class="hero__names" data-reveal><span data-cfg="bride"></span> &amp; <span data-cfg="groom"></span></h1>
+    <p class="hero__date" data-reveal data-cfg="weddingDateText"></p>
+    <p class="hero__city" data-reveal data-cfg="city"></p>
+    <a class="btn btn--gold" id="save-date" href="#" target="_blank" rel="noopener" data-reveal>Save the Date</a>
+  </div>
+</header>
 
-        <div class="max-w-3xl w-full space-y-5 text-center">
-            <div class="relative rounded-2xl overflow-hidden border border-gold/45 bg-obsidian-light max-h-[68vh] flex items-center justify-center mx-auto shadow-[0_0_50px_rgba(212,175,55,0.18)]">
-                <img id="lightbox-img" src="" alt="Illuminated Editorial Plate" class="max-h-[68vh] w-auto object-contain">
-            </div>
-            <div class="space-y-1.5">
-                <p id="lightbox-plate" class="text-[10px] uppercase tracking-[0.34em] text-gold-bright"></p>
-                <p id="lightbox-caption" class="font-cormorant italic text-2xl sm:text-3xl text-ivory"></p>
-            </div>
-            <div class="flex items-center justify-center gap-4 pt-1">
-                <button onclick="stepLightbox(-1)"
-                    class="px-5 py-2.5 rounded-full bg-obsidian-light border border-gold/35 text-[11px] uppercase tracking-[0.24em] text-ivory hover:border-gold-bright transition cursor-pointer">
-                    ← Previous Plate
-                </button>
-                <button onclick="stepLightbox(1)"
-                    class="px-5 py-2.5 rounded-full bg-obsidian-light border border-gold/35 text-[11px] uppercase tracking-[0.24em] text-ivory hover:border-gold-bright transition cursor-pointer">
-                    Next Plate →
-                </button>
-            </div>
-        </div>
+<!-- invitation card -->
+<section class="invite" id="invite">
+  <div class="card" data-reveal>
+    <img class="card__bg" src="assets/invite-card-bg.webp" alt="" aria-hidden="true" loading="lazy">
+    <div class="card__inner">
+      <p class="card__shubham telugu">శ్రీ వేంకటేశ్వరాయ నమః</p>
+      <p class="card__lead">With the blessings of Lord Venkateswara<br>and our elders, we request the honour<br>of your presence at the Kalyanam of</p>
+      <p class="card__name" data-cfg="bride"></p>
+      <p class="card__family" data-cfg="brideParents"></p>
+      <p class="card__amp">&amp;</p>
+      <p class="card__name" data-cfg="groom"></p>
+      <p class="card__family" data-cfg="groomParents"></p>
+      <div class="card__meta">
+        <p class="card__date" data-cfg="weddingDateText"></p>
+        <p class="card__muhurtham" id="invite-time">Muhurtham 10:30 AM</p>
+        <p class="card__venue" data-cfg="venue"></p>
+      </div>
     </div>
+  </div>
+</section>
 
+<!-- events -->
+<section class="events" id="events">
+  <div class="wrap">
+    <p class="kicker" data-reveal>వేడుకలు</p>
+    <h2 class="title" data-reveal>Wedding Celebrations</h2>
+    <div class="rule" data-reveal></div>
+    <p class="ev-note" id="events-note" data-reveal>Five joyful celebrations</p>
+    <div class="ev" id="events-list"></div>
+  </div>
+</section>
 
-    <!-- =====================================================================
-         JAVASCRIPT ENGINE: COSMOS CANVAS, WEB AUDIO, 3D BOOK, COVERFLOW & ART
-         ===================================================================== -->
+<!-- moments -->
+<section class="moments" id="moments">
+  <div class="wrap">
+    <p class="kicker" data-reveal>జ్ఞాపకాలు</p>
+    <h2 class="title" data-reveal>Our Moments</h2>
+    <div class="rule" data-reveal></div>
+    <div class="carousel" data-reveal>
+      <div class="frame"><img id="moment-img" src="assets/gallery-1.webp" alt="Couple before the golden temple gopuram"></div>
+      <button class="car-btn car-btn--l" id="car-prev" type="button" aria-label="Previous photo">‹</button>
+      <button class="car-btn car-btn--r" id="car-next" type="button" aria-label="Next photo">›</button>
+      <div class="dots" id="car-dots"></div>
+      <p class="caption" id="car-caption"></p>
+    </div>
+  </div>
+</section>
+
+<!-- countdown -->
+<section class="count" id="count">
+  <img class="count__bg" src="assets/countdown-deepam.webp" alt="" aria-hidden="true" loading="lazy">
+  <div class="count__shade"></div>
+  <div class="count__inner">
+    <p class="kicker" data-reveal>శుభ ఘడియ</p>
+    <h2 class="title" data-reveal>The Blessed Day Approaches</h2>
+    <div class="count__row" data-reveal aria-live="off">
+      <div class="unit"><b id="cd-d">00</b><span>Days</span></div>
+      <div class="unit"><b id="cd-h">00</b><span>Hours</span></div>
+      <div class="unit"><b id="cd-m">00</b><span>Minutes</span></div>
+      <div class="unit"><b id="cd-s">00</b><span>Seconds</span></div>
+    </div>
+    <p class="count__date" data-reveal><span data-cfg="weddingDateText"></span> · <span data-cfg="venueShort"></span></p>
+  </div>
+</section>
+
+<!-- venue -->
+<section class="venue" id="venue">
+  <div class="wrap">
+    <p class="kicker" data-reveal>వేదిక</p>
+    <h2 class="title" data-reveal>Venue &amp; Directions</h2>
+    <div class="rule" data-reveal></div>
+    <div class="venue-card" data-reveal>
+      <h3 data-cfg="venueShort"></h3>
+      <p data-cfg="venue"></p>
+      <div class="venue-actions">
+        <a class="btn btn--gold" id="map-btn" href="#" target="_blank" rel="noopener">Open in Google Maps</a>
+        <button class="btn" id="copy-addr" type="button">Copy Address</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- rsvp -->
+<section class="rsvp" id="rsvp">
+  <div class="wrap">
+    <p class="kicker" data-reveal>మీ సమాధానం</p>
+    <h2 class="title" data-reveal>Will You Come?</h2>
+    <div class="rule" data-reveal></div>
+    <p class="rsvp-note" id="rsvp-note" data-reveal>Your reply goes straight to the family on WhatsApp.</p>
+    <p class="rsvp-by" data-reveal data-cfg="rsvpBy"></p>
+    <form id="rsvp-form" data-reveal>
+      <div><label for="g-name">Your Name</label><input id="g-name" name="guest_name" type="text" autocomplete="name" required placeholder="e.g. Ramesh Garu"></div>
+      <div><label for="g-att">Will you attend?</label>
+        <select id="g-att" name="attendance">
+          <option value="Kalyanam">Yes — Kalyanam</option>
+          <option value="Reception">Yes — Reception</option>
+          <option value="Both">Yes — Both</option>
+          <option value="Blessings from afar">Blessings from afar</option>
+        </select></div>
+      <div><label for="g-count">How many guests?</label>
+        <select id="g-count" name="guest_count"><option>1</option><option>2</option><option>3</option><option>4</option><option>5+</option></select></div>
+      <div><label for="g-msg">Your blessings / message</label><textarea id="g-msg" name="message" placeholder="శుభాకాంక్షలు..."></textarea></div>
+      <div class="rsvp-actions">
+        <button class="btn btn--gold" type="submit">Send RSVP</button>
+        <a class="btn" id="share-wa" href="#" target="_blank" rel="noopener">Send RSVP on WhatsApp</a>
+      </div>
+      <p id="rsvp-status" aria-live="polite"></p>
+    </form>
+  </div>
+</section>
+
+<!-- closing -->
+<footer class="closing" id="closing">
+  <img class="closing__bg" src="assets/closing-temple.webp" alt="" aria-hidden="true" loading="lazy">
+  <div class="closing__shade"></div>
+  <div class="closing__inner">
+    <p class="closing__telugu telugu" data-reveal>మీ రాకకై ఎదురుచూస్తున్నాము</p>
+    <p class="closing__en" data-reveal>We are waiting for your arrival, with folded hands.</p>
+    <p class="closing__names" data-reveal><span data-cfg="bride"></span> &amp; <span data-cfg="groom"></span></p>
+    <p class="closing__meta" data-reveal><span data-cfg="weddingDateText"></span><br><span data-cfg="venueShort"></span></p>
+    <a class="btn" id="share-wa-2" href="#" target="_blank" rel="noopener" data-reveal>Share on WhatsApp</a>
+  </div>
+</footer>
+</main>
+
+<button class="fab" id="music-toggle" type="button" aria-label="Toggle music" aria-pressed="false">
+  <svg class="note" viewBox="0 0 24 24"><path d="M9 18V6l10-2v11"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="15" r="2.5"/></svg>
+  <svg class="bars" viewBox="0 0 24 24"><path d="M5 10v4M9.5 7v10M14 4v16M18.5 8v8"/></svg>
+</button>
+<button class="fab" id="fs-toggle" type="button" aria-label="Toggle full screen">
+  <svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
+</button>
+<audio id="bg-music" src="assets/music.mp3" loop preload="auto"></audio>
+
 <script>
-/* ================= CONFIG (sample: Zayd & Mariam) =================
-   Customer mode: /noir-lumiere/?invite=<slug> loads that customer's
-   invitation from the E-Invite Hub API (same contract as Awadh
-   Chandni / Palace Story). Without ?invite= this stays the sample. */
 const CONFIG = {
-  groomFull:"Zayd Al-Mansoor", brideFull:"Mariam Siddiqui",
-  groom:"Zayd", bride:"Mariam",
-  weddingISO:"2027-11-14T17:15:00+05:30",
-  weddingDatePill:"14 • November • 2027",
-  weddingDateText:"Sunday, 14 November 2027",
-  venue:"Khilwat, Motigalli, Near Charminar Royal Precinct, Hyderabad, Telangana 500002, India",
-  venueShort:"Chowmahalla Durbar Hall",
-  city:"Hyderabad",
-  mapUrl:"https://maps.google.com/?q=Chowmahalla+Palace+Hyderabad",
-  rsvpBy:"Kindly respond by October 20, 2027, so our families may prepare for your gracious arrival.",
-  coupleLine:"Zayd Al-Mansoor & Mariam Siddiqui • Nov 12 – 15, 2027",
-  closingLine:"With endless gratitude & prayers — The Al-Mansoor & Siddiqui Families",
-  parentsLine:"",
-  /* DOM folio order: leaf3 Walima, leaf2 Nikah, leaf1 Mehndi */
-  events:[
-    {name:"The Royal Walima Banquet", when:"Monday, Nov 15, 2027 • 8:00 PM",
-     note:"An evening of royal hospitality, candlelit banquet dining, and heartfelt blessings beneath the chandeliers.",
-     venue:"Taj Krishna Imperial Pavilion, Hyderabad", iso:"2027-11-15T20:00:00+05:30"},
-    {name:"The Sacred Nikah Ceremony", when:"Sunday, Nov 14, 2027 • 5:15 PM (Post-Asr)",
-     note:"The solemn covenant of marriage witnessed by elders, followed by traditional Rukhsati blessings.",
-     venue:"Chowmahalla Durbar Hall, Hyderabad", iso:"2027-11-14T17:15:00+05:30"},
-    {name:"Mehndi & Sangeet Evening", when:"Friday, Nov 12, 2027 • 7:00 PM",
-     note:"Sufi melodies under the stars, artisanal henna artistry, rosewater sherbets, and joyful family gatherings.",
-     venue:"Falaknuma Courtyard, Hyderabad", iso:"2027-11-12T19:00:00+05:30"}
+  bride: "Sravani", groom: "Karthik",
+  brideParents: "D/o Sri Srinivas Rao & Smt. Lakshmi Devi",
+  groomParents: "S/o Sri Venkata Ramana & Smt. Padma Sri",
+  weddingISO: "2027-02-14T10:30:00+05:30",
+  weddingDateText: "Sunday, 14 February 2027",
+  venue: "Sri Venkateswara Kalyana Mandapam, Banjara Hills, Hyderabad",
+  venueShort: "Sri Venkateswara Kalyana Mandapam, Hyderabad",
+  city: "Hyderabad",
+  mapUrl: "https://www.google.com/maps/search/?api=1&query=Sri+Venkateswara+Kalyana+Mandapam+Banjara+Hills+Hyderabad",
+  rsvpBy: "Kindly reply by 7 February 2027",
+  events: [
+    {name:"Pellikuthuru", telugu:"పెళ్లికూతురు", art:"assets/event-pellikuthuru.webp", date:"", time:"9:00 AM", venue:"Bride's Residence, Hyderabad", note:"Turmeric, jasmine and blessings", iso:""},
+    {name:"Pasupu", telugu:"పసుపు", art:"assets/event-pasupu.webp", date:"", time:"10:00 AM", venue:"Bride's Residence, Hyderabad", note:"Haldi celebration — wear yellow", iso:""},
+    {name:"Sangeet", telugu:"సంగీతం", art:"assets/event-sangeet.webp", date:"", time:"7:00 PM", venue:"Sri Venkateswara Kalyana Mandapam, Hyderabad", note:"Music, dance and family fun", iso:""},
+    {name:"Kalyanam", telugu:"కళ్యాణం", art:"assets/event-kalyanam.webp", date:"", time:"10:30 AM", venue:"Sri Venkateswara Kalyana Mandapam, Hyderabad", note:"Muhurtham — please arrive early", iso:""},
+    {name:"Reception", telugu:"విందు", art:"assets/event-reception.webp", date:"", time:"7:00 PM", venue:"Sri Venkateswara Kalyana Mandapam, Hyderabad", note:"Dinner and blessings", iso:""}
   ],
-  photos:["assets/plate-niyyah.webp","assets/plate-naqsh.webp","assets/plate-nur.webp","assets/plate-barakah.webp"]
+  photos: [
+    {src:"assets/gallery-1.webp", caption:"Blessed beginnings"},
+    {src:"assets/hero.webp", caption:"Under His blessings"},
+    {src:"assets/event-kalyanam.webp", caption:"The sacred fire"},
+    {src:"assets/closing-temple.webp", caption:"Waiting for you"}
+  ]
 };
+</script>
+<script>
+/* customer mode: ?invite=<slug> personalises from E-Invite Hub API (same contract as Awadh Chandni) */
 window.__customerReady = (async () => {
   const q = new URLSearchParams(location.search);
   const slug = q.get("invite");
@@ -1360,970 +365,232 @@ window.__customerReady = (async () => {
     window.__invitation = inv;
     const ed = inv.event_details || {}, vd = inv.venue_details || {}, cd = inv.customization_data || {};
     const names = String(inv.couple_or_person_names || "").split(/\s*(?:&|\band\b)\s*/i).filter(Boolean);
-    CONFIG.groomFull = ed.partner_one_name || names[0] || CONFIG.groomFull;
-    CONFIG.brideFull = ed.partner_two_name || names[1] || CONFIG.brideFull;
-    CONFIG.groom = CONFIG.groomFull.split(" ")[0];
-    CONFIG.bride = CONFIG.brideFull.split(" ")[0];
-    const p1 = (ed.partner_one_parents || ed.family_details || "").replace(/Family \/ Additional Celebration Details/i, "").trim();
-    const p2 = ed.partner_two_parents || (ed.host_names ? "Hosted by " + ed.host_names : "");
-    CONFIG.parentsLine = [p1, p2].filter(Boolean).join("  •  ");
-    const parseTime = v => { let hh = 17, mm = 15;
-      const m = String(v || "").match(/(\d{1,2}):(\d{2})\s*(AM|PM)?/i);
-      if (m) { hh = +m[1]; mm = +m[2]; if (/pm/i.test(m[3] || "") && hh < 12) hh += 12; if (/am/i.test(m[3] || "") && hh === 12) hh = 0; }
-      return [hh, mm]; };
-    const fmtDate = v => { const d = new Date(v + "T12:00:00+05:30");
-      return isNaN(d) ? v : d.toLocaleDateString("en-IN", {weekday:"long", day:"numeric", month:"long", year:"numeric", timeZone:"Asia/Kolkata"}); };
-    const fmtTime = v => { const m = /^(\d{1,2}):(\d{2})/.exec(String(v || "").trim());
-      if (!m) return v || ""; let h = +m[1]; const p = h >= 12 ? "PM" : "AM"; h = h % 12 || 12; return h + ":" + m[2] + " " + p; };
-    const isoFor = (date, time) => { if (!date) return CONFIG.weddingISO;
-      const [hh, mm] = parseTime(time);
+    CONFIG.bride = ed.partner_one_name || names[0] || CONFIG.bride;
+    CONFIG.groom = ed.partner_two_name || names[1] || CONFIG.groom;
+    CONFIG.brideParents = (ed.partner_one_parents || ed.family_details || "").replace(/Family \/ Additional Celebration Details/i, "").trim();
+    CONFIG.groomParents = ed.partner_two_parents || (ed.host_names ? "Hosted by " + ed.host_names : "");
+    const parseTime = (v, dh, dm) => { let hh = dh, mm = dm; const m = String(v || "").match(/(\d{1,2}):(\d{2})\s*(AM|PM)?/i);
+      if (m) { hh = +m[1]; mm = +m[2]; if (/pm/i.test(m[3] || "") && hh < 12) hh += 12; if (/am/i.test(m[3] || "") && hh === 12) hh = 0; } return [hh, mm]; };
+    const fmtDate = v => { const d = new Date(v + "T12:00:00+05:30"); return isNaN(d) ? v : d.toLocaleDateString("en-IN", {weekday:"long",day:"numeric",month:"long",year:"numeric",timeZone:"Asia/Kolkata"}); };
+    const fmtTime = v => { const m = /^(\d{1,2}):(\d{2})/.exec(String(v || "").trim()); if (!m) return v || ""; let h = +m[1]; const p = h >= 12 ? "PM" : "AM"; h = h % 12 || 12; return h + ":" + m[2] + " " + p; };
+    const isoFor = (date, time) => { if (!date) return CONFIG.weddingISO; const [hh, mm] = parseTime(time, 10, 30);
       return date + "T" + String(hh).padStart(2,"0") + ":" + String(mm).padStart(2,"0") + ":00+05:30"; };
-    if (ed.event_date) {
-      CONFIG.weddingISO = isoFor(ed.event_date, ed.event_time);
-      CONFIG.weddingDateText = fmtDate(ed.event_date);
-      const d = new Date(ed.event_date + "T12:00:00+05:30");
-      CONFIG.weddingDatePill = d.toLocaleDateString("en-IN", {day:"numeric", month:"long", year:"numeric", timeZone:"Asia/Kolkata"}).replace(/(\d+) (\w+) (\d+)/, "$1 • $2 • $3");
-    }
+    if (ed.event_date) { CONFIG.weddingISO = isoFor(ed.event_date, ed.event_time); CONFIG.weddingDateText = fmtDate(ed.event_date); }
     const venueFull = [vd.venue_name, vd.address, vd.city].filter(Boolean).join(", ");
     if (venueFull) CONFIG.venue = venueFull;
-    if (vd.venue_name) CONFIG.venueShort = vd.venue_name;
+    const venueShort = [vd.venue_name, vd.city].filter(Boolean).join(", ");
+    if (venueShort) CONFIG.venueShort = venueShort;
     if (vd.city) CONFIG.city = vd.city;
     CONFIG.mapUrl = vd.google_maps_url || ("https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(venueFull || CONFIG.venue));
-    CONFIG.rsvpBy = cd.rsvp_note || "Kindly reply soon, so our families may prepare for your arrival.";
-    CONFIG.coupleLine = CONFIG.groomFull + " & " + CONFIG.brideFull + " • " + CONFIG.weddingDateText;
-    CONFIG.closingLine = "With endless gratitude & prayers — " + CONFIG.groom + " & " + CONFIG.bride + " and our families";
+    CONFIG.rsvpBy = cd.rsvp_note || "Kindly reply soon";
+    const artFor = t => /pellikuthuru|pellikuturu/i.test(t) ? "assets/event-pellikuthuru.webp"
+      : /pasupu|haldi|turmeric/i.test(t) ? "assets/event-pasupu.webp"
+      : /sangeet|music/i.test(t) ? "assets/event-sangeet.webp"
+      : /reception|dinner|vindu/i.test(t) ? "assets/event-reception.webp" : "assets/event-kalyanam.webp";
     if (Array.isArray(ed.schedule) && ed.schedule.length) {
-      /* book has 3 folios; show up to 3 events, chronological as given,
-         mapped onto folio slots III/II/I display order */
-      const evs = ed.schedule.slice(0, 3).map(ev => ({
-        name: ev.title || "Celebration",
-        when: (ev.date ? fmtDate(ev.date) : CONFIG.weddingDateText) + (ev.time ? " • " + fmtTime(ev.time) : ""),
-        note: ev.description || (ed.dress_code ? "Dress code: " + ed.dress_code : ""),
-        venue: ev.venue || CONFIG.venueShort,
-        iso: isoFor(ev.date || ed.event_date, ev.time || ed.event_time)
-      }));
-      while (evs.length < 3) evs.push(evs[evs.length - 1]);
-      CONFIG.events = [evs[2], evs[1] || evs[0], evs[0]];
-      if (ed.schedule.length === 1) CONFIG.events = [evs[0], evs[0], evs[0]];
-      if (ed.schedule.length === 2) CONFIG.events = [evs[1], evs[1], evs[0]];
+      CONFIG.events = ed.schedule.map(ev => ({ name: ev.title || "Celebration", telugu: "", art: artFor(ev.title || ""),
+        date: ev.date ? fmtDate(ev.date) : CONFIG.weddingDateText, time: fmtTime(ev.time || ed.event_time || ""),
+        venue: ev.venue || venueShort || CONFIG.venueShort, note: ev.description || "", iso: isoFor(ev.date || ed.event_date, ev.time || ed.event_time) }));
     } else {
-      const main = { name: inv.event_title || "Nikah Ceremony",
-        when: CONFIG.weddingDateText + (ed.event_time ? " • " + fmtTime(ed.event_time) : ""),
-        note: ed.dress_code ? "Dress code: " + ed.dress_code : "",
-        venue: CONFIG.venueShort, iso: CONFIG.weddingISO };
-      CONFIG.events = [main, main, main];
+      CONFIG.events = [{ name: inv.event_title || "Kalyanam", telugu: "కళ్యాణం", art: "assets/event-kalyanam.webp",
+        date: ed.event_date ? fmtDate(ed.event_date) : CONFIG.weddingDateText, time: fmtTime(ed.event_time || ""),
+        venue: venueShort || CONFIG.venueShort, note: ed.dress_code ? "Dress code: " + ed.dress_code : "", iso: CONFIG.weddingISO }];
     }
     if (cd.music_url) { const a = document.querySelector("#bg-music"); if (a) a.src = cd.music_url; }
-    const pics = [cd.hero_photo].concat(inv.gallery_images || []).filter(Boolean);
-    const uniq = Array.from(new Set(pics));
-    if (uniq.length) CONFIG.photos = uniq.slice(0, 4);
-    document.title = CONFIG.groom + " & " + CONFIG.bride + " — Nikah Invitation | E-Invite Hub";
-    const note = document.querySelector("#rsvp-sample-note");
+    const pics = Array.from(new Set([cd.hero_photo].concat(inv.gallery_images || []).filter(Boolean)));
+    if (pics.length) CONFIG.photos = pics.map(src => ({src, caption: ""}));
+    document.title = CONFIG.bride + " & " + CONFIG.groom + " — Kalyanam Invitation | E-Invite Hub";
+    const kicker = document.querySelector("#hero-kicker");
+    if (kicker && ed.greeting_line) kicker.textContent = ed.greeting_line;
+    const evNote = document.querySelector("#events-note");
+    if (evNote) evNote.textContent = CONFIG.events.length > 1 ? CONFIG.events.length + " joyful celebrations" : "One beautiful celebration";
+    const note = document.querySelector("#rsvp-note");
     if (note) note.textContent = "Your RSVP goes straight to the family.";
-  } catch (e) { /* fall back to sample */ }
+  } catch (e) { /* sample fallback */ }
 })();
-/* apply CONFIG to DOM once customer data (if any) is in */
-window.__applyConfig = () => {
-  document.querySelectorAll("[data-cfg]").forEach(el => {
-    const v = CONFIG[el.dataset.cfg]; if (v) el.textContent = v;
-  });
-  document.querySelectorAll(".js-monogram").forEach(el=>{ el.textContent = (CONFIG.groom||"Z")[0] + " & " + (CONFIG.bride||"M")[0]; });
-  const pl = document.querySelector("#parents-line");
-  if (pl) { pl.textContent = CONFIG.parentsLine; pl.style.display = CONFIG.parentsLine ? "" : "none"; }
-  CONFIG.events.forEach((ev, i) => {
-    const set = (id, v) => { const el = document.getElementById(id); if (el && v) el.textContent = v; };
-    set("ev" + i + "-when", ev.when); set("ev" + i + "-name", ev.name);
-    set("ev" + i + "-note", ev.note); set("ev" + i + "-venue", ev.venue);
-  });
-  const map = document.querySelector("#venue-map-link"); if (map) map.href = CONFIG.mapUrl;
-  CONFIG.photos.forEach((src, i) => {
-    const img = document.getElementById("art-img-" + i); if (img) img.src = src;
-    if (typeof editorialPlatesData !== "undefined" && editorialPlatesData[i]) editorialPlatesData[i].dataUrl = src;
-  });
-};
 </script>
-    <script>
-        /* -------------------------------------------------------------------
-           1. PERSONALIZED GUEST GREETING (?to=Guest+Name) & TOAST HELPER
-           ------------------------------------------------------------------- */
-        (function initGuestPersonalization() {
-            const params = new URLSearchParams(window.location.search);
-            const toParam = params.get('to');
-            if (toParam && toParam.trim().length > 0) {
-                const cleanGuest = toParam.trim();
-                document.getElementById('gate-guest-name').textContent = cleanGuest;
-                document.getElementById('rsvp-name').value = cleanGuest;
-            }
-        })();
-
-        let toastTimer = null;
-        function showToast(msg) {
-            const banner = document.getElementById('toast-banner');
-            document.getElementById('toast-text').textContent = msg;
-            banner.classList.remove('opacity-0', 'translate-y-4');
-            banner.classList.add('opacity-100', 'translate-y-0');
-            clearTimeout(toastTimer);
-            toastTimer = setTimeout(() => {
-                banner.classList.add('opacity-0', 'translate-y-4');
-                banner.classList.remove('opacity-100', 'translate-y-0');
-            }, 3200);
-        }
-
-        /* -------------------------------------------------------------------
-           2. WEB AUDIO API: AMBIENT HARMONIC CHORDS, QANUN CHIMES & PAGE TURN FX
-           ------------------------------------------------------------------- */
-        let audioCtx = null;
-        let isAudioPlaying = false;
-        let chimeLoop = null;
-        let droneNodes = null;
-
-        const qanunNotes = [293.66, 311.13, 369.99, 392.00, 440.00, 466.16, 587.33];
-
-        function startHarmonicDrone() {
-            if (!audioCtx || droneNodes) return;
-            const now = audioCtx.currentTime;
-            const masterGain = audioCtx.createGain();
-            masterGain.gain.setValueAtTime(0.0001, now);
-            masterGain.gain.exponentialRampToValueAtTime(0.024, now + 2.5);
-            masterGain.connect(audioCtx.destination);
-
-            const osc1 = audioCtx.createOscillator();
-            const osc2 = audioCtx.createOscillator();
-            osc1.type = 'sine';
-            osc2.type = 'triangle';
-            osc1.frequency.setValueAtTime(146.83, now);
-            osc2.frequency.setValueAtTime(220.00, now);
-
-            const filter = audioCtx.createBiquadFilter();
-            filter.type = 'lowpass';
-            filter.frequency.setValueAtTime(340, now);
-
-            osc1.connect(filter);
-            osc2.connect(filter);
-            filter.connect(masterGain);
-
-            osc1.start(now);
-            osc2.start(now);
-            droneNodes = { osc1, osc2, masterGain };
-        }
-
-        function stopHarmonicDrone() {
-            if (!droneNodes || !audioCtx) return;
-            const now = audioCtx.currentTime;
-            try {
-                droneNodes.masterGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.8);
-                droneNodes.osc1.stop(now + 0.85);
-                droneNodes.osc2.stop(now + 0.85);
-            } catch (e) {}
-            droneNodes = null;
-        }
-
-        function pluckQanunChime(freq) {
-            if (!audioCtx || !isAudioPlaying) return;
-            const now = audioCtx.currentTime;
-
-            const osc = audioCtx.createOscillator();
-            const harmonic = audioCtx.createOscillator();
-            const filter = audioCtx.createBiquadFilter();
-            const env = audioCtx.createGain();
-
-            osc.type = 'triangle';
-            osc.frequency.setValueAtTime(freq, now);
-
-            harmonic.type = 'sine';
-            harmonic.frequency.setValueAtTime(freq * 2, now);
-
-            filter.type = 'lowpass';
-            filter.frequency.setValueAtTime(1900, now);
-            filter.frequency.exponentialRampToValueAtTime(420, now + 2.4);
-
-            env.gain.setValueAtTime(0.0001, now);
-            env.gain.exponentialRampToValueAtTime(0.042, now + 0.03);
-            env.gain.exponentialRampToValueAtTime(0.0001, now + 2.8);
-
-            const harmGain = audioCtx.createGain();
-            harmGain.gain.setValueAtTime(0.26, now);
-
-            osc.connect(filter);
-            harmonic.connect(harmGain);
-            harmGain.connect(filter);
-            filter.connect(env);
-            env.connect(audioCtx.destination);
-
-            osc.start(now);
-            harmonic.start(now);
-            osc.stop(now + 2.9);
-            harmonic.stop(now + 2.9);
-        }
-
-        // Tactile Parchment Page-Turn Rustle Sound Effect
-        function playPageTurnSound() {
-            if (!audioCtx || !isAudioPlaying) return;
-            const now = audioCtx.currentTime;
-            const bufferSize = Math.floor(audioCtx.sampleRate * 0.24);
-            const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
-            const data = buffer.getChannelData(0);
-            for (let i = 0; i < bufferSize; i++) {
-                data[i] = (Math.random() * 2 - 1) * Math.sin((i / bufferSize) * Math.PI);
-            }
-            const noise = audioCtx.createBufferSource();
-            noise.buffer = buffer;
-
-            const filter = audioCtx.createBiquadFilter();
-            filter.type = 'bandpass';
-            filter.frequency.setValueAtTime(900, now);
-            filter.frequency.exponentialRampToValueAtTime(2200, now + 0.22);
-            filter.Q.value = 1.4;
-
-            const gain = audioCtx.createGain();
-            gain.gain.setValueAtTime(0.065, now);
-            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.23);
-
-            noise.connect(filter);
-            filter.connect(gain);
-            gain.connect(audioCtx.destination);
-            noise.start(now);
-        }
-
-        const bgMusic = document.getElementById('bg-music');
-        const musicBtn = document.getElementById('music-toggle');
-        if (bgMusic) { bgMusic.volume = 0.35;
-            bgMusic.addEventListener('canplay', () => musicBtn.classList.add('is-ready'), { once: true });
-            bgMusic.load(); }
-        function setMusic(on) {
-            if (!bgMusic) return;
-            if (on) { bgMusic.play().catch(()=>{}); isAudioPlaying = true; musicBtn.setAttribute('aria-pressed','true'); musicBtn.style.color = '#F7E7B4'; }
-            else { bgMusic.pause(); isAudioPlaying = false; musicBtn.setAttribute('aria-pressed','false'); musicBtn.style.color = '#8D8578'; }
-        }
-        function enableAmbientAudio() { setMusic(true); }
-        function disableAmbientAudio() { setMusic(false); }
-        musicBtn.addEventListener('click', () => setMusic(bgMusic.paused));
-        document.getElementById('fs-btn').addEventListener('click', () => {
-            if (document.fullscreenElement) document.exitFullscreen().catch(()=>{});
-            else document.documentElement.requestFullscreen().catch(()=>{});
-        });
-
-        /* -------------------------------------------------------------------
-           3. VELVET CURTAIN & CRESCENT MEDALLION UNVEIL INTERACTION
-           ------------------------------------------------------------------- */
-        document.getElementById('unveil-btn').addEventListener('click', () => {
-            const gate = document.getElementById('velvet-gate');
-            if (gate.classList.contains('opening')) return;
-            gate.classList.add('opening'); /* crescent glows, ring opens like doors */
-            enableAmbientAudio();
-            setTimeout(() => {
-                gate.classList.add('opened');
-                document.body.classList.remove('gate-closed');
-                triggerStardustBurst(window.innerWidth / 2, window.innerHeight / 2, 70);
-                setTimeout(() => { gate.style.display = 'none'; }, 1450);
-            }, 680);
-        });
-
-        /* -------------------------------------------------------------------
-           4. LIVE COUNTDOWN TIMER — NOVEMBER 14, 2027 (UPRIGHT CINZEL NUMERALS)
-           ------------------------------------------------------------------- */
-        /* Demo countdown: random 3-20 days each load (never 00); customer mode uses real date. */
-        const demoCountdownTarget = Date.now()
-            + (3 + Math.floor(Math.random() * 18)) * 864e5   /* random whole days: 3..20 */
-            + (1 + Math.floor(Math.random() * 23)) * 36e5    /* natural ticking hours */
-            + Math.floor(Math.random() * 3600) * 1e3;        /* natural minutes/seconds */
-        let countdownTarget = window.__invitation ? new Date(CONFIG.weddingISO).getTime() : demoCountdownTarget;
-
-        function tickCountdown() {
-            const remaining = Math.max(0, countdownTarget - Date.now());
-            const days = Math.floor(remaining / (1000 * 60 * 60 * 24));
-            const hours = Math.floor((remaining / (1000 * 60 * 60)) % 24);
-            const minutes = Math.floor((remaining / (1000 * 60)) % 60);
-            const seconds = Math.floor((remaining / 1000) % 60);
-
-            const daysEl = document.getElementById('cd-days');
-            const hoursEl = document.getElementById('cd-hours');
-            const minutesEl = document.getElementById('cd-minutes');
-            const secondsEl = document.getElementById('cd-seconds');
-
-            if (daysEl) daysEl.textContent = String(days).padStart(2, '0');
-            if (hoursEl) hoursEl.textContent = String(hours).padStart(2, '0');
-            if (minutesEl) minutesEl.textContent = String(minutes).padStart(2, '0');
-            if (secondsEl) secondsEl.textContent = String(seconds).padStart(2, '0');
-        }
-        setInterval(tickCountdown, 1000);
-        tickCountdown();
-
-        /* -------------------------------------------------------------------
-           5. TRUE STICKY SCROLL-LOCKED 3D PAGE-TURNING BOOK ('CEREMONY ITINERARY')
-           ------------------------------------------------------------------- */
-        const itineraryTrack = document.getElementById('itinerary-scroll-track');
-        const bookLeaves = [
-            document.getElementById('book-leaf-0'),
-            document.getElementById('book-leaf-1'),
-            document.getElementById('book-leaf-2'),
-            document.getElementById('book-leaf-3')
-        ];
-        const bookStepLabels = document.querySelectorAll('.book-step-label');
-        const bookProgressFill = document.getElementById('book-progress-fill');
-        const bookStatusBadge = document.getElementById('book-status-badge');
-
-        // Exact sequential scroll progress intervals for each leaf
-        const leafWindows = [
-            { start: 0.05, end: 0.26 }, // Leaf 0: Front Embossed Hardcover
-            { start: 0.28, end: 0.50 }, // Leaf 1: Folio I (Mehndi & Sangeet)
-            { start: 0.52, end: 0.74 }, // Leaf 2: Folio II (Sacred Nikah)
-            { start: 0.76, end: 0.95 }  // Leaf 3: Folio III (Royal Walima)
-        ];
-        // Target progress stops when tapping labels or Prev/Next buttons
-        const stageScrollTargets = [0.00, 0.27, 0.51, 0.75, 0.96];
-        const stageNames = ['Cover', 'Folio I', 'Folio II', 'Folio III', 'Complete'];
-
-        let currentBookStage = 0;
-
-        function applyBookScrollProgress(progress) {
-            const clamped = Math.max(0, Math.min(1, progress));
-
-            if (bookProgressFill) {
-                bookProgressFill.style.width = `${(clamped * 100).toFixed(2)}%`;
-            }
-
-            // Count how many leaves have passed halfway (-90deg)
-            let turnedCount = 0;
-            bookLeaves.forEach((leaf, idx) => {
-                if (!leaf) return;
-                const win = leafWindows[idx];
-                const t = Math.max(0, Math.min(1, (clamped - win.start) / (win.end - win.start)));
-                const deg = -t * 180;
-                leaf.style.transform = `rotateY(${deg.toFixed(2)}deg)`;
-
-                if (t > 0.5) {
-                    turnedCount++;
-                    // Turned leaves stack cleanly on the left spine (z-index 2..5)
-                    leaf.style.zIndex = 2 + idx;
-                } else {
-                    // Unturned leaves stay stacked on the right (z-index 10..7)
-                    leaf.style.zIndex = 10 - idx;
-                }
-
-                const shade = leaf.querySelector('.page-curl-shade');
-                if (shade) {
-                    shade.style.opacity = (Math.sin(t * Math.PI) * 0.68).toFixed(3);
-                }
-            });
-
-            if (turnedCount !== currentBookStage) {
-                currentBookStage = turnedCount;
-                playPageTurnSound();
-
-                bookStepLabels.forEach((lbl, idx) => {
-                    if (idx === turnedCount) {
-                        lbl.className = 'book-step-label text-gold-bright font-semibold transition cursor-pointer';
-                    } else {
-                        lbl.className = 'book-step-label text-ivory-faint hover:text-gold-bright transition cursor-pointer';
-                    }
-                });
-
-                if (bookStatusBadge) {
-                    bookStatusBadge.textContent = `${stageNames[turnedCount]} • ${turnedCount} / 4`;
-                }
-            }
-        }
-
-        function updateChronicleOnScroll() {
-            if (!itineraryTrack) return;
-            const rect = itineraryTrack.getBoundingClientRect();
-            const scrollableDistance = rect.height - window.innerHeight;
-            if (scrollableDistance <= 0) return;
-
-            const scrolled = -rect.top;
-            const ratio = Math.max(0, Math.min(1, scrolled / scrollableDistance));
-            applyBookScrollProgress(ratio);
-        }
-
-        window.addEventListener('scroll', updateChronicleOnScroll, { passive: true });
-
-        function turnChronicleTo(targetStage) {
-            const idx = Math.max(0, Math.min(4, targetStage));
-            const rect = itineraryTrack.getBoundingClientRect();
-            const trackTop = window.scrollY + rect.top;
-            const scrollableDistance = rect.height - window.innerHeight;
-            const targetScrollY = trackTop + stageScrollTargets[idx] * scrollableDistance;
-            window.scrollTo({ top: targetScrollY, behavior: 'smooth' });
-        }
-
-        function stepChronicle(delta) {
-            turnChronicleTo(currentBookStage + delta);
-        }
-
-        // Touch swipe support on the 3D Book
-        let bookTouchStartX = 0;
-        const bookEl = document.getElementById('chronicle-book');
-        bookEl.addEventListener('touchstart', (e) => {
-            if (e.touches && e.touches[0]) bookTouchStartX = e.touches[0].clientX;
-        }, { passive: true });
-        bookEl.addEventListener('touchend', (e) => {
-            if (!e.changedTouches || !e.changedTouches[0]) return;
-            const dx = e.changedTouches[0].clientX - bookTouchStartX;
-            if (Math.abs(dx) > 45) {
-                stepChronicle(dx < 0 ? 1 : -1);
-            }
-        }, { passive: true });
-
-        /* -------------------------------------------------------------------
-           6. .ICS CALENDAR EXPORT FOR CEREMONY CHAPTERS
-           ------------------------------------------------------------------- */
-        function downloadICS(summary, dtStart, dtEnd, location) {
-            const icsLines = [
-                'BEGIN:VCALENDAR',
-                'VERSION:2.0',
-                'PRODID:-//Noir Lumiere E-Invite Hub//EN',
-                'CALSCALE:GREGORIAN',
-                'BEGIN:VEVENT',
-                'DTSTAMP:20261213T120000Z',
-                `DTSTART:${dtStart}`,
-                `DTEND:${dtEnd}`,
-                `SUMMARY:${summary}`,
-                `LOCATION:${location}`,
-                `DESCRIPTION:With gratitude to Allah (SWT), ${CONFIG.groomFull} & ${CONFIG.brideFull} and families request your presence and prayers.`,
-                'END:VEVENT',
-                'END:VCALENDAR'
-            ].join('\r\n');
-
-            const blob = new Blob([icsLines], { type: 'text/calendar;charset=utf-8' });
-            const url = URL.createObjectURL(blob);
-            const anchor = document.createElement('a');
-            anchor.href = url;
-            anchor.download = `${summary.toLowerCase().replace(/[^a-z0-9]+/g, '_')}.ics`;
-            document.body.appendChild(anchor);
-            anchor.click();
-            document.body.removeChild(anchor);
-            URL.revokeObjectURL(url);
-            showToast(`Calendar invite saved: ${summary}`);
-        }
-
-        document.querySelectorAll('[data-cal-btn]').forEach((btn, i) => {
-            btn.addEventListener('click', () => {
-                const ev = CONFIG.events[i] || CONFIG.events[0];
-                const fmt = d => d.toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,'');
-                const start = new Date(ev.iso);
-                downloadICS(ev.name + ' — ' + CONFIG.groom + ' & ' + CONFIG.bride,
-                    fmt(start), fmt(new Date(start.getTime() + 3*36e5)), ev.venue);
-            });
-        });
-
-        /* -------------------------------------------------------------------
-           7. EDITORIAL PLATES (HQ images) + COVERFLOW HIGH-RES EDITORIAL ARTWORK + 3D PARALLAX COVERFLOW
-           ------------------------------------------------------------------- */
-        const editorialPlatesData = [
-            {
-                plate: 'Plate I • Niyyah — The First Promise',
-                caption: '“Golden rings and twin silk bands bound in pure intention.”',
-                dataUrl: 'assets/plate-niyyah.webp'
-            },
-            {
-                plate: 'Plate II • Naqsh — Henna & Saffron',
-                caption: '“Intricate bridal paisley and botanical gold filigree artistry.”',
-                dataUrl: 'assets/plate-naqsh.webp'
-            },
-            {
-                plate: 'Plate III • Nur — Lanterns of Granada',
-                caption: '“Illuminated brass fanoos lanterns casting warm amber light across twilight.”',
-                dataUrl: 'assets/plate-nur.webp'
-            },
-            {
-                plate: 'Plate IV • Barakah — Eternal Union',
-                caption: '“Celestial astrolabe, white Damask roses, and heirloom pearls.”',
-                dataUrl: 'assets/plate-barakah.webp'
-            }
-        ];
-
-        // 3D Coverflow State, Smooth Positioning & Auto-Gliding Loop
-        let activeCoverflowIdx = 0;
-        const cfSlides = document.querySelectorAll('.coverflow-slide');
-        const cfDots = document.querySelectorAll('.cf-dot');
-        const cfAutoProgressEl = document.getElementById('cf-auto-progress');
-
-        const CF_AUTO_INTERVAL_MS = 3400;
-        let cfPausedByHover = false;
-        let cfPausedByDrag = false;
-        let cfPausedByLightbox = false;
-        let cfElapsedMs = 0;
-        let cfLastTick = performance.now();
-
-        function renderCoverflow() {
-            const total = cfSlides.length;
-            const isMobile = window.innerWidth < 640;
-            const xSpacing = isMobile ? 165 : 275;
-
-            cfSlides.forEach((slide, idx) => {
-                // Shortest circular offset (-1, 0, +1, +2)
-                let diff = idx - activeCoverflowIdx;
-                if (diff > total / 2) diff -= total;
-                if (diff < -total / 2) diff += total;
-
-                const absDiff = Math.abs(diff);
-                const translateX = diff * xSpacing;
-                const translateZ = -absDiff * 170;
-                const rotateY = diff * -26;
-                const scale = diff === 0 ? 1 : Math.max(0.74, 1 - absDiff * 0.14);
-                const opacity = absDiff > 1 ? 0.32 : (diff === 0 ? 1 : 0.72);
-
-                slide.style.zIndex = 20 - absDiff;
-                slide.style.opacity = opacity;
-                slide.style.filter = diff === 0 ? 'brightness(1.04)' : 'brightness(0.72)';
-                slide.style.transform = `translate(-50%, -50%) translate3d(${translateX}px, 0px, ${translateZ}px) rotateY(${rotateY}deg) scale(${scale})`;
-            });
-
-            cfDots.forEach((dot, idx) => {
-                if (idx === activeCoverflowIdx) {
-                    dot.className = 'cf-dot w-7 h-1.5 rounded-full bg-gold-bright transition-all cursor-pointer';
-                } else {
-                    dot.className = 'cf-dot w-2 h-1.5 rounded-full bg-gold/35 transition-all cursor-pointer';
-                }
-            });
-        }
-
-        function setCoverflowSlide(index) {
-            activeCoverflowIdx = (index + cfSlides.length) % cfSlides.length;
-            cfElapsedMs = 0;
-            if (cfAutoProgressEl) cfAutoProgressEl.style.width = '0%';
-            renderCoverflow();
-        }
-
-        function stepCoverflow(delta) {
-            setCoverflowSlide(activeCoverflowIdx + delta);
-        }
-
-        function tickCoverflowAutoplay(now) {
-            const dt = now - cfLastTick;
-            cfLastTick = now;
-
-            const isGateClosed = document.body.classList.contains('gate-closed');
-            if (!isGateClosed && !cfPausedByHover && !cfPausedByDrag && !cfPausedByLightbox) {
-                cfElapsedMs += dt;
-                const pct = Math.min(100, (cfElapsedMs / CF_AUTO_INTERVAL_MS) * 100);
-                if (cfAutoProgressEl) {
-                    cfAutoProgressEl.style.width = `${pct.toFixed(1)}%`;
-                }
-                if (cfElapsedMs >= CF_AUTO_INTERVAL_MS) {
-                    cfElapsedMs = 0;
-                    activeCoverflowIdx = (activeCoverflowIdx + 1) % cfSlides.length;
-                    renderCoverflow();
-                }
-            }
-            requestAnimationFrame(tickCoverflowAutoplay);
-        }
-
-        cfSlides.forEach((slide, idx) => {
-            slide.addEventListener('click', () => {
-                if (idx === activeCoverflowIdx) {
-                    openLightbox(idx);
-                } else {
-                    setCoverflowSlide(idx);
-                }
-            });
-        });
-
-        // Pause on hover, drag, or touch; resume smoothly afterwards
-        let cfPointerStartX = 0;
-        const cfStage = document.getElementById('coverflow-stage');
-
-        cfStage.addEventListener('mouseenter', () => { cfPausedByHover = true; });
-        cfStage.addEventListener('mouseleave', () => { cfPausedByHover = false; });
-
-        cfStage.addEventListener('pointerdown', (e) => {
-            cfPausedByDrag = true;
-            cfPointerStartX = e.clientX;
-        });
-        window.addEventListener('pointerup', (e) => {
-            if (!cfPausedByDrag) return;
-            cfPausedByDrag = false;
-            const dx = e.clientX - cfPointerStartX;
-            if (Math.abs(dx) > 42) {
-                stepCoverflow(dx < 0 ? 1 : -1);
-            }
-        });
-        window.addEventListener('resize', renderCoverflow);
-
-        /* -------------------------------------------------------------------
-           8. FULL-SCREEN GILDED LIGHTBOX MODAL
-           ------------------------------------------------------------------- */
-        let activeLightboxIndex = 0;
-
-        function openLightbox(index) {
-            cfPausedByLightbox = true;
-            activeLightboxIndex = index;
-            const item = editorialPlatesData[index];
-            document.getElementById('lightbox-img').src = item.dataUrl;
-            document.getElementById('lightbox-plate').textContent = item.plate;
-            document.getElementById('lightbox-caption').textContent = item.caption;
-            const modal = document.getElementById('lightbox-modal');
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
-        }
-
-        function closeLightbox() {
-            cfPausedByLightbox = false;
-            const modal = document.getElementById('lightbox-modal');
-            modal.classList.add('hidden');
-            modal.classList.remove('flex');
-        }
-
-        function stepLightbox(dir) {
-            activeLightboxIndex = (activeLightboxIndex + dir + editorialPlatesData.length) % editorialPlatesData.length;
-            openLightbox(activeLightboxIndex);
-        }
-
-        document.getElementById('lightbox-modal').addEventListener('click', (e) => {
-            if (e.target.id === 'lightbox-modal') closeLightbox();
-        });
-        document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape') closeLightbox();
-        });
-
-        /* -------------------------------------------------------------------
-           9. VENUE ADDRESS COPY (IFRAME-SAFE EXEC-COMMAND)
-           ------------------------------------------------------------------- */
-        document.getElementById('copy-address-btn').addEventListener('click', () => {
-            const addressStr = document.getElementById('venue-address').textContent.trim();
-            const helper = document.createElement('textarea');
-            helper.value = addressStr;
-            helper.style.position = 'fixed';
-            helper.style.opacity = '0';
-            document.body.appendChild(helper);
-            helper.select();
-            try {
-                document.execCommand('copy');
-                showToast('Venue address copied to clipboard');
-            } catch (err) {
-                showToast('Please copy the address manually');
-            }
-            document.body.removeChild(helper);
-        });
-
-        /* -------------------------------------------------------------------
-           10. PRIVATE RSVP DISPATCH (NO PUBLIC WISHES / DUAS WALL)
-           ------------------------------------------------------------------- */
-        let isAttending = true;
-        let totalGuests = 2;
-
-        function toggleAttendance(accepts) {
-            isAttending = accepts;
-            const acceptBtn = document.getElementById('btn-accept');
-            const declineBtn = document.getElementById('btn-decline');
-            const extraFields = document.getElementById('rsvp-extra-fields');
-
-            if (accepts) {
-                acceptBtn.className = 'py-3.5 px-3 rounded-xl bg-gradient-to-r from-gold-burnished via-gold to-gold-bright text-obsidian text-[11px] font-semibold uppercase tracking-wider transition cursor-pointer';
-                declineBtn.className = 'py-3.5 px-3 rounded-xl bg-obsidian-light/70 border border-gold/25 text-ivory-muted text-[11px] font-medium uppercase tracking-wider hover:border-gold transition cursor-pointer';
-                extraFields.classList.remove('hidden');
-            } else {
-                declineBtn.className = 'py-3.5 px-3 rounded-xl bg-gradient-to-r from-gold-burnished via-gold to-gold-bright text-obsidian text-[11px] font-semibold uppercase tracking-wider transition cursor-pointer';
-                acceptBtn.className = 'py-3.5 px-3 rounded-xl bg-obsidian-light/70 border border-gold/25 text-ivory-muted text-[11px] font-medium uppercase tracking-wider hover:border-gold transition cursor-pointer';
-                extraFields.classList.add('hidden');
-            }
-        }
-
-        function stepGuests(delta) {
-            totalGuests = Math.min(12, Math.max(1, totalGuests + delta));
-            document.getElementById('guest-stepper-val').textContent = totalGuests;
-        }
-
-        function updateWhatsAppButton(guestName, chosen) {
-            const inv = window.__invitation;
-            const num = inv ? String(inv.customer_contact || '').replace(/\D/g, '') : '';
-            const btn = document.getElementById('share-wa');
-            if (!btn) return;
-            if (inv && num) {
-                const note = document.getElementById('rsvp-note').value.trim();
-                const lines = [
-                    'Assalamu alaikum ' + CONFIG.groom + ' & ' + CONFIG.bride + ',',
-                    'RSVP from ' + (guestName || 'a guest') + ': ' + (isAttending
-                        ? 'Attending ' + (chosen && chosen.length ? chosen.join(', ') : 'the celebrations') + ' (' + totalGuests + (totalGuests > 1 ? ' guests' : ' guest') + ')'
-                        : 'Cannot attend — sending dua from afar') + '.',
-                    note ? 'Message: ' + note : '',
-                    'Invitation: ' + location.origin + '/i/' + String(inv.slug || new URLSearchParams(location.search).get('invite') || '').replace(/-([a-z0-9]{4,8})$/, '/$1')
-                ].filter(Boolean);
-                btn.href = 'https://wa.me/' + (num.length === 10 ? '91' + num : num) + '?text=' + encodeURIComponent(lines.join('\n'));
-                btn.textContent = 'Send RSVP on WhatsApp';
-            } else {
-                btn.href = 'https://wa.me/?text=' + encodeURIComponent(CONFIG.groom + ' & ' + CONFIG.bride + ' — Nikah, ' + CONFIG.weddingDateText + ', ' + CONFIG.venueShort + ' ' + location.href);
-                btn.textContent = 'Share on WhatsApp';
-            }
-        }
-        document.getElementById('rsvp-form').addEventListener('submit', async (e) => {
-            e.preventDefault();
-            const guestName = document.getElementById('rsvp-name').value.trim();
-            if (!guestName) return;
-
-            const chosen = Array.from(document.querySelectorAll('input[name="ceremony"]:checked')).map(el => el.value);
-            const receipt = document.getElementById('rsvp-receipt');
-            const detail = document.getElementById('rsvp-receipt-detail');
-
-            if (isAttending) {
-                const list = chosen.length ? chosen.join(', ') : 'the wedding celebrations';
-                detail.textContent = `${guestName} — Confirmed for ${totalGuests} guest(s) attending ${list}.`;
-            } else {
-                detail.textContent = `${guestName} — Your dua has been conveyed to ${CONFIG.groom} & ${CONFIG.bride}.`;
-            }
-
-            if (window.__invitation) {
-                try {
-                    const noteVal = document.getElementById('rsvp-note').value.trim();
-                    const resp = await fetch((window.__apiBase || '') + '/api/public/invitations/' + window.__invitation.id + '/rsvp', {
-                        method: 'POST', headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify({
-                            guest_name: guestName,
-                            attendance: isAttending ? 'attending' : 'not_attending',
-                            guest_count: isAttending ? totalGuests : 0,
-                            message: '[' + (isAttending ? 'Attending ' + (chosen.join(', ') || 'celebrations') : 'Dua from afar') + ']' + (noteVal ? ' ' + noteVal : '')
-                        })
-                    });
-                    if (resp.ok) {
-                        const resData = await resp.json();
-                        if (resData && resData.whatsapp_url) {
-                            const b = document.getElementById('share-wa');
-                            b.href = resData.whatsapp_url; b.textContent = 'Send RSVP via WhatsApp';
-                            window.open(resData.whatsapp_url, '_blank', 'noopener');
-                        }
-                    }
-                } catch (err) { /* thanks still shows; WhatsApp button remains */ }
-            }
-            updateWhatsAppButton(guestName, chosen);
-            receipt.classList.remove('hidden');
-            receipt.scrollIntoView({ behavior: 'smooth', block: 'center' });
-            triggerStardustBurst(window.innerWidth / 2, window.innerHeight * 0.68, 60);
-            showToast('RSVP dispatched — JazakAllah Khair');
-        });
-
-        /* -------------------------------------------------------------------
-           11. SCROLL REVEAL OBSERVER
-           ------------------------------------------------------------------- */
-        const sectionObserver = new IntersectionObserver((entries) => {
-            entries.forEach(entry => entry.target.classList.toggle('is-visible', entry.isIntersecting));
-        }, { threshold: 0.1 });
-
-        document.querySelectorAll('.reveal-section').forEach(sec => sectionObserver.observe(sec));
-
-        /* -------------------------------------------------------------------
-           12. LIVE ANIMATED COSMOS & LIQUID AURORA CANVAS (#live-bg-canvas)
-           ------------------------------------------------------------------- */
-        const bgCanvas = document.getElementById('live-bg-canvas');
-        const bgCtx = bgCanvas.getContext('2d');
-        const burstCanvas = document.getElementById('burst-canvas');
-        const burstCtx = burstCanvas.getContext('2d');
-
-        let vw = 0;
-        let vh = 0;
-        let mouse = { x: 0.5, y: 0.5, px: -999, py: -999 };
-        let burstParticles = [];
-
-        function syncCanvasDimensions() {
-            vw = window.innerWidth;
-            vh = window.innerHeight;
-            bgCanvas.width = vw;
-            bgCanvas.height = vh;
-            burstCanvas.width = vw;
-            burstCanvas.height = vh;
-            if (mouse.px < 0) {
-                mouse.px = vw * 0.5;
-                mouse.py = vh * 0.35;
-            }
-        }
-        window.addEventListener('resize', syncCanvasDimensions);
-        syncCanvasDimensions();
-
-        window.addEventListener('mousemove', (e) => {
-            mouse.px = e.clientX;
-            mouse.py = e.clientY;
-            mouse.x = e.clientX / Math.max(1, vw);
-            mouse.y = e.clientY / Math.max(1, vh);
-        }, { passive: true });
-
-        window.addEventListener('touchmove', (e) => {
-            if (e.touches && e.touches[0]) {
-                mouse.px = e.touches[0].clientX;
-                mouse.py = e.touches[0].clientY;
-                mouse.x = mouse.px / Math.max(1, vw);
-                mouse.y = mouse.py / Math.max(1, vh);
-            }
-        }, { passive: true });
-
-        const silkAuroraRibbons = [
-            { cx: 0.22, cy: 0.24, rScale: 0.54, sx: 0.00032, sy: 0.00026, phase: 0.3, color: 'rgba(26, 13, 30, 0.88)' },
-            { cx: 0.78, cy: 0.30, rScale: 0.50, sx: -0.00028, sy: 0.00030, phase: 1.8, color: 'rgba(212, 175, 55, 0.14)' },
-            { cx: 0.32, cy: 0.74, rScale: 0.56, sx: 0.00025, sy: -0.00024, phase: 3.4, color: 'rgba(42, 20, 48, 0.48)' },
-            { cx: 0.72, cy: 0.72, rScale: 0.46, sx: -0.00030, sy: -0.00022, phase: 5.0, color: 'rgba(247, 231, 180, 0.09)' }
-        ];
-
-        const sacredStarRosettes = [
-            { xPct: 0.13, yPct: 0.20, radius: 138, points: 12, speed:  0.00017, drift: 18, alpha: 0.095, parallax: 0.045 },
-            { xPct: 0.87, yPct: 0.44, radius: 180, points: 12, speed: -0.00014, drift: 22, alpha: 0.085, parallax: 0.075 },
-            { xPct: 0.18, yPct: 0.76, radius: 155, points: 12, speed:  0.00015, drift: 16, alpha: 0.085, parallax: 0.055 },
-            { xPct: 0.84, yPct: 0.85, radius: 120, points: 12, speed: -0.00020, drift: 14, alpha: 0.08, parallax: 0.085 }
-        ];
-
-        const stardustField = []; /* dots removed per user feedback */
-
-        function drawTwelvePointStarRosette(ctx, cx, cy, outerR, points, angle, alpha) {
-            ctx.save();
-            ctx.translate(cx, cy);
-            ctx.rotate(angle);
-
-            ctx.strokeStyle = `rgba(212, 175, 55, ${alpha})`;
-            ctx.lineWidth = 0.95;
-            ctx.beginPath();
-            ctx.arc(0, 0, outerR, 0, Math.PI * 2);
-            ctx.stroke();
-
-            ctx.beginPath();
-            ctx.arc(0, 0, outerR * 0.76, 0, Math.PI * 2);
-            ctx.strokeStyle = `rgba(247, 231, 180, ${alpha * 0.75})`;
-            ctx.stroke();
-
-            const step = (Math.PI * 2) / points;
-            for (let i = 0; i < points / 4; i++) {
-                ctx.save();
-                ctx.rotate(i * step);
-                const halfSide = outerR * 0.54;
-                ctx.strokeStyle = `rgba(212, 175, 55, ${alpha})`;
-                ctx.strokeRect(-halfSide, -halfSide, halfSide * 2, halfSide * 2);
-                ctx.restore();
-            }
-
-            ctx.beginPath();
-            for (let i = 0; i < points * 2; i++) {
-                const rad = i % 2 === 0 ? outerR * 0.46 : outerR * 0.22;
-                const theta = (i * Math.PI) / points;
-                const px = Math.cos(theta) * rad;
-                const py = Math.sin(theta) * rad;
-                if (i === 0) ctx.moveTo(px, py);
-                else ctx.lineTo(px, py);
-            }
-            ctx.closePath();
-            ctx.strokeStyle = `rgba(247, 231, 180, ${alpha * 0.92})`;
-            ctx.stroke();
-
-            ctx.restore();
-        }
-
-        function triggerStardustBurst(originX, originY, count = 0) { return; /* dots removed per user feedback */
-            for (let i = 0; i < count; i++) {
-                const angle = Math.random() * Math.PI * 2;
-                const velocity = Math.random() * 5.2 + 1.4;
-                burstParticles.push({
-                    x: originX,
-                    y: originY,
-                    vx: Math.cos(angle) * velocity,
-                    vy: Math.sin(angle) * velocity - 1.4,
-                    radius: Math.random() * 3.6 + 1.6,
-                    alpha: 1,
-                    fade: Math.random() * 0.014 + 0.009,
-                    color: i % 2 === 0 ? '#D4AF37' : '#F7E7B4'
-                });
-            }
-        }
-
-        function renderCosmosFrame(timestamp) {
-            const t = timestamp || 0;
-            const scrollOffset = window.scrollY || 0;
-
-            bgCtx.clearRect(0, 0, vw, vh);
-            const backdrop = bgCtx.createLinearGradient(0, 0, vw * 0.85, vh);
-            backdrop.addColorStop(0, '#060508');
-            backdrop.addColorStop(0.5, '#120B17');
-            backdrop.addColorStop(1, '#060508');
-            bgCtx.fillStyle = backdrop;
-            bgCtx.fillRect(0, 0, vw, vh);
-
-            bgCtx.save();
-            bgCtx.globalCompositeOperation = 'screen';
-            silkAuroraRibbons.forEach((ribbon, idx) => {
-                const waveX = Math.sin(t * ribbon.sx + ribbon.phase) * vw * 0.13 + (mouse.x - 0.5) * 42 * (idx % 2 === 0 ? 1 : -1);
-                const waveY = Math.cos(t * ribbon.sy + ribbon.phase) * vh * 0.10 + (mouse.y - 0.5) * 32;
-                const cx = ribbon.cx * vw + waveX;
-                const cy = ribbon.cy * vh + waveY;
-                const rad = Math.max(vw, vh) * ribbon.rScale;
-
-                const auroraGrad = bgCtx.createRadialGradient(cx, cy, rad * 0.04, cx, cy, rad);
-                auroraGrad.addColorStop(0, ribbon.color);
-                auroraGrad.addColorStop(1, 'rgba(6, 5, 8, 0)');
-                bgCtx.fillStyle = auroraGrad;
-                bgCtx.beginPath();
-                bgCtx.arc(cx, cy, rad, 0, Math.PI * 2);
-                bgCtx.fill();
-            });
-            bgCtx.restore();
-
-            const pointerGlow = bgCtx.createRadialGradient(mouse.px, mouse.py, 8, mouse.px, mouse.py, 270);
-            pointerGlow.addColorStop(0, 'rgba(212, 175, 55, 0.11)');
-            pointerGlow.addColorStop(0.45, 'rgba(247, 231, 180, 0.04)');
-            pointerGlow.addColorStop(1, 'rgba(6, 5, 8, 0)');
-            bgCtx.fillStyle = pointerGlow;
-            bgCtx.fillRect(0, 0, vw, vh);
-
-            const responsiveScale = Math.min(1.15, Math.max(0.62, vw / 1280));
-            [].forEach((star, idx) => {
-                const pShift = (scrollOffset * star.parallax) % (vh + 320);
-                const drawX = star.xPct * vw + Math.cos(t * 0.00038 + idx) * star.drift;
-                const drawY = ((star.yPct * vh - pShift * 0.36) % vh + vh) % vh;
-                const rotAngle = t * star.speed + idx * 0.65;
-                drawTwelvePointStarRosette(bgCtx, drawX, drawY, star.radius * responsiveScale, star.points, rotAngle, star.alpha);
-            });
-
-            stardustField.forEach(dust => {
-                dust.x += dust.vx + Math.sin(t * 0.001 + dust.phase) * 0.14;
-                dust.y += dust.vy;
-                dust.phase += dust.twinkle;
-
-                if (dust.y < -16) {
-                    dust.y = vh + 16;
-                    dust.x = Math.random() * vw;
-                }
-                if (dust.x < -16) dust.x = vw + 16;
-                if (dust.x > vw + 16) dust.x = -16;
-
-                const alpha = 0.22 + 0.58 * (0.5 + 0.5 * Math.sin(dust.phase));
-                bgCtx.beginPath();
-                bgCtx.arc(dust.x, dust.y, dust.size, 0, Math.PI * 2);
-                bgCtx.fillStyle = dust.champagne
-                    ? `rgba(247, 231, 180, ${alpha})`
-                    : `rgba(212, 175, 55, ${alpha * 0.9})`;
-                bgCtx.fill();
-            });
-
-            burstCtx.clearRect(0, 0, vw, vh);
-            for (let i = burstParticles.length - 1; i >= 0; i--) {
-                const p = burstParticles[i];
-                p.x += p.vx;
-                p.y += p.vy;
-                p.vy += 0.075;
-                p.alpha -= p.fade;
-
-                if (p.alpha <= 0) {
-                    burstParticles.splice(i, 1);
-                    continue;
-                }
-
-                burstCtx.save();
-                burstCtx.globalAlpha = p.alpha;
-                burstCtx.fillStyle = p.color;
-                burstCtx.beginPath();
-                burstCtx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
-                burstCtx.fill();
-                burstCtx.restore();
-            }
-
-            requestAnimationFrame(renderCosmosFrame);
-        }
-
-        window.onload = async function () {
-            await window.__customerReady;
-            window.__applyConfig();
-            countdownTarget = window.__invitation ? new Date(CONFIG.weddingISO).getTime() : demoCountdownTarget;
-            tickCountdown();
-            renderCoverflow();
-            updateChronicleOnScroll();
-            cfLastTick = performance.now();
-            requestAnimationFrame(tickCoverflowAutoplay);
-            renderCosmosFrame(0);
-        };
-    </script>
+<script>
+(async function(){
+await window.__customerReady;
+"use strict";
+const $ = (s,c) => (c||document).querySelector(s);
+const $$ = (s,c) => Array.from((c||document).querySelectorAll(s));
+const noAnim = new URLSearchParams(location.search).get("animations") === "off";
+if (noAnim) document.body.classList.add("no-anim","opened"), document.body.classList.remove("locked");
+
+/* demo: one random 3-20 day offset drives countdown + all displayed dates */
+if (!window.__invitation) {
+  const demoDays = Math.floor(Math.random() * 18) + 3;
+  const ist = {};
+  new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Kolkata",year:"numeric",month:"2-digit",day:"2-digit"})
+    .formatToParts(new Date()).forEach(p => ist[p.type] = p.value);
+  const dayAt = o => new Date(Date.UTC(+ist.year, +ist.month - 1, +ist.day + o));
+  const ymd = d => d.toISOString().slice(0,10);
+  const fmtLong = d => new Date(ymd(d) + "T12:00:00+05:30").toLocaleDateString("en-IN",{weekday:"long",day:"numeric",month:"long",year:"numeric",timeZone:"Asia/Kolkata"});
+  CONFIG.weddingISO = ymd(dayAt(demoDays)) + "T10:30:00+05:30";
+  CONFIG.weddingDateText = fmtLong(dayAt(demoDays));
+  const reply = dayAt(demoDays - Math.min(7, Math.max(1, demoDays - 2)));
+  CONFIG.rsvpBy = "Kindly reply by " + new Date(ymd(reply) + "T12:00:00+05:30")
+    .toLocaleDateString("en-IN",{day:"numeric",month:"long",year:"numeric",timeZone:"Asia/Kolkata"});
+  const offsets = {"Pellikuthuru":-3,"Pasupu":-2,"Sangeet":-1,"Kalyanam":0,"Reception":1};
+  CONFIG.events.forEach(ev => {
+    const date = dayAt(demoDays + (offsets[ev.name] ?? 0));
+    let hh = 10, mm = 30;
+    const t = String(ev.time).match(/(\d{1,2}):(\d{2})\s*(AM|PM)?/i);
+    if (t) { hh = +t[1]; mm = +t[2]; if (/pm/i.test(t[3]||"") && hh < 12) hh += 12; }
+    ev.date = fmtLong(date);
+    ev.iso = ymd(date) + "T" + String(hh).padStart(2,"0") + ":" + String(mm).padStart(2,"0") + ":00+05:30";
+  });
+}
+$$("[data-cfg]").forEach(el => { const v = CONFIG[el.dataset.cfg]; if (v) el.textContent = v; });
+(function(){ const t = $("#invite-time"); const d = new Date(CONFIG.weddingISO);
+  if (t && !isNaN(d)) t.textContent = "Muhurtham " + d.toLocaleTimeString("en-IN",{hour:"numeric",minute:"2-digit",hour12:true,timeZone:"Asia/Kolkata"}).toUpperCase(); })();
+
+/* calendar + map links */
+const gcal = (title, iso, details, location) => {
+  const s = new Date(iso), e = new Date(s.getTime() + 2*3600*1000);
+  const f = d => d.toISOString().replace(/[-:]/g,"").split(".")[0] + "Z";
+  return "https://calendar.google.com/calendar/render?action=TEMPLATE&text=" + encodeURIComponent(title)
+    + "&dates=" + f(s) + "/" + f(e) + "&details=" + encodeURIComponent(details) + "&location=" + encodeURIComponent(location);
+};
+$("#save-date").href = gcal(CONFIG.bride + " & " + CONFIG.groom + " — Kalyanam", CONFIG.weddingISO,
+  "With the blessings of Lord Venkateswara, we invite you to celebrate our Kalyanam. " + CONFIG.weddingDateText + " — " + CONFIG.venueShort, CONFIG.venue);
+$("#map-btn").href = CONFIG.mapUrl;
+$("#copy-addr").addEventListener("click", async e => {
+  try { await navigator.clipboard.writeText(CONFIG.venue); e.target.textContent = "Copied ✓"; }
+  catch(_){ e.target.textContent = CONFIG.venue; }
+  setTimeout(() => e.target.textContent = "Copy Address", 2200);
+});
+
+/* events */
+$("#events-list").innerHTML = CONFIG.events.map(ev => `
+  <article class="leaf" data-reveal>
+    <img src="${ev.art}" alt="${ev.name}" loading="lazy">
+    <div class="leaf__body">
+      ${ev.telugu ? `<p class="leaf__telugu telugu">${ev.telugu}</p>` : ""}
+      <h3 class="leaf__name">${ev.name}</h3>
+      <p class="leaf__when">${ev.date}<br>${ev.time}</p>
+      <p class="leaf__venue">${ev.venue}</p>
+      ${ev.note ? `<p class="leaf__note">${ev.note}</p>` : ""}
+      <div class="leaf__actions">
+        <a class="btn btn--gold" target="_blank" rel="noopener" href="${gcal(CONFIG.bride + " & " + CONFIG.groom + " — " + ev.name, ev.iso || CONFIG.weddingISO, ev.note || "", ev.venue)}">Add to Calendar</a>
+        <a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(ev.venue)}">View on Map</a>
+      </div>
+    </div>
+  </article>`).join("");
+
+/* reveal (repeats) */
+const io = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle("in", e.isIntersecting)), {threshold:.14});
+$$("[data-reveal]").forEach(el => io.observe(el));
+
+/* music + bell + opening */
+const music = $("#bg-music"), musicBtn = $("#music-toggle");
+music.volume = 0.35;
+function setMusic(on){
+  if (on) { music.play().catch(()=>{}); musicBtn.classList.add("is-playing"); musicBtn.setAttribute("aria-pressed","true"); }
+  else { music.pause(); musicBtn.classList.remove("is-playing"); musicBtn.setAttribute("aria-pressed","false"); }
+}
+musicBtn.addEventListener("click", () => setMusic(music.paused));
+function ringBell(){
+  try {
+    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+    [1568, 2093, 2637].forEach((f,i) => {
+      const o = ctx.createOscillator(), g = ctx.createGain();
+      o.frequency.value = f; o.type = "sine";
+      g.gain.setValueAtTime(0.12/(i+1), ctx.currentTime);
+      g.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 2.4);
+      o.connect(g).connect(ctx.destination); o.start(); o.stop(ctx.currentTime + 2.5);
+    });
+  } catch(_){}
+}
+let opened = noAnim;
+$("#open-invite").addEventListener("click", () => {
+  if (opened) return; opened = true;
+  ringBell(); setMusic(true);
+  const cover = $("#cover"); cover.classList.add("open");
+  document.body.classList.remove("locked"); document.body.classList.add("opened");
+  setTimeout(() => cover.classList.add("gone"), 1750);
+});
+$("#fs-toggle").addEventListener("click", () => {
+  if (document.fullscreenElement) document.exitFullscreen().catch(()=>{});
+  else document.documentElement.requestFullscreen().catch(()=>{});
+});
+
+/* carousel */
+let idx = 0, timer = null;
+const img = $("#moment-img"), cap = $("#car-caption"), dots = $("#car-dots");
+dots.innerHTML = CONFIG.photos.map((_,i) => `<button type="button" aria-label="Photo ${i+1}"></button>`).join("");
+function show(i){
+  idx = (i + CONFIG.photos.length) % CONFIG.photos.length;
+  img.src = CONFIG.photos[idx].src; cap.textContent = CONFIG.photos[idx].caption || "";
+  Array.from(dots.children).forEach((d,j) => d.classList.toggle("on", j === idx));
+}
+function auto(){ clearInterval(timer); if (!noAnim) timer = setInterval(() => show(idx + 1), 3800); }
+$("#car-prev").addEventListener("click", () => { show(idx - 1); auto(); });
+$("#car-next").addEventListener("click", () => { show(idx + 1); auto(); });
+Array.from(dots.children).forEach((d,i) => d.addEventListener("click", () => { show(i); auto(); }));
+let touchX = null;
+img.addEventListener("touchstart", e => touchX = e.touches[0].clientX, {passive:true});
+img.addEventListener("touchend", e => { if (touchX === null) return;
+  const dx = e.changedTouches[0].clientX - touchX; if (Math.abs(dx) > 42) show(idx + (dx < 0 ? 1 : -1)); touchX = null; auto(); }, {passive:true});
+show(0); auto();
+
+/* countdown */
+const target = new Date(CONFIG.weddingISO).getTime();
+const pad = n => String(Math.max(0,n)).padStart(2,"0");
+function tick(){
+  let diff = Math.max(0, target - Date.now());
+  const d = Math.floor(diff/86400000); diff -= d*86400000;
+  const h = Math.floor(diff/3600000); diff -= h*3600000;
+  const m = Math.floor(diff/60000); const s = Math.floor((diff - m*60000)/1000);
+  $("#cd-d").textContent = pad(d); $("#cd-h").textContent = pad(h);
+  $("#cd-m").textContent = pad(m); $("#cd-s").textContent = pad(s);
+}
+tick(); setInterval(tick, 1000);
+
+/* RSVP + WhatsApp */
+function waLink(){
+  const inv = window.__invitation;
+  const name = $("#g-name").value.trim(), att = $("#g-att").value, count = $("#g-count").value, msg = $("#g-msg").value.trim();
+  if (inv) {
+    const num = String(inv.customer_contact || "").replace(/\D/g,"");
+    if (num) {
+      const short = location.origin + "/i/" + String(inv.slug || new URLSearchParams(location.search).get("invite") || "").replace(/-([a-z0-9]{4,8})$/, "/$1");
+      const lines = ["Namaste! I am " + (name || "your guest") + ".", "RSVP: " + att, "Guests: " + count];
+      if (msg) lines.push("Message: " + msg);
+      lines.push("Invitation: " + short);
+      return "https://wa.me/" + (num.length === 10 ? "91" + num : num) + "?text=" + encodeURIComponent(lines.join("\n"));
+    }
+  }
+  return "https://wa.me/?text=" + encodeURIComponent(CONFIG.bride + " & " + CONFIG.groom + " — Kalyanam, " + CONFIG.weddingDateText + ", " + CONFIG.venueShort + " " + location.href);
+}
+function refreshWa(){ const u = waLink(); $("#share-wa").href = u; $("#share-wa-2").href = u; }
+["g-name","g-att","g-count","g-msg"].forEach(id => $("#"+id).addEventListener("input", refreshWa));
+refreshWa();
+$("#rsvp-form").addEventListener("submit", async e => {
+  e.preventDefault();
+  const status = $("#rsvp-status");
+  const payload = { guest_name: $("#g-name").value.trim(), attendance: $("#g-att").value,
+    guest_count: parseInt($("#g-count").value, 10) || 1, message: $("#g-msg").value.trim() };
+  if (!payload.guest_name) { status.textContent = "Please write your name."; return; }
+  const inv = window.__invitation;
+  if (inv && inv.id) {
+    status.textContent = "Sending…";
+    try {
+      const resp = await fetch((window.__apiBase || "") + "/api/public/invitations/" + inv.id + "/rsvp", {
+        method: "POST", headers: {"Content-Type":"application/json"}, body: JSON.stringify(payload) });
+      const data = await resp.json().catch(() => ({}));
+      if (!resp.ok) throw new Error("rsvp failed");
+      status.textContent = "Dhanyavaadaalu! Your RSVP has reached the family. 🙏";
+      if (data && data.whatsapp_url) { $("#share-wa").href = data.whatsapp_url; window.open(data.whatsapp_url, "_blank", "noopener"); }
+      else window.open(waLink(), "_blank", "noopener");
+    } catch(_) { status.textContent = "Could not send here — opening WhatsApp instead."; window.open(waLink(), "_blank", "noopener"); }
+  } else {
+    status.textContent = "Dhanyavaadaalu! (Demo — RSVP opens WhatsApp.) 🙏";
+    window.open(waLink(), "_blank", "noopener");
+  }
+});
+})();
+</script>
 </body>
 </html>
