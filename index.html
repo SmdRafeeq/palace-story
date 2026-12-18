@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Aarav &amp; Meera — Engagement Invitation | E-Invite Hub</title>
-<meta name="description" content="Blush Promise — a premium digital engagement invitation with ring-box opening, countdown, gallery, venue map and WhatsApp RSVP.">
+<meta name="description" content="Blush Promise — a premium digital engagement invitation with ring-box opening, romantic hero video, scratch-to-reveal date card, countdown, gallery, venue map and WhatsApp RSVP.">
 <meta property="og:title" content="Aarav &amp; Meera — Engagement Invitation">
 <meta property="og:description" content="With joyful hearts, we invite you to celebrate our engagement.">
 <meta property="og:image" content="https://einvitehub.com/blush-promise/assets/poster.webp">
@@ -52,7 +52,8 @@ h2{font-size:clamp(2.2rem,8vw,3.6rem);text-align:center;color:var(--deep);font-w
 @keyframes pulse{50%{opacity:.45}}
 /* hero */
 .hero{min-height:100dvh;padding:0;display:flex;align-items:flex-start;justify-content:center;background:url("assets/hero.webp") center/cover}
-.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(rgba(255,249,243,.08),rgba(255,249,243,0) 45%,rgba(85,38,56,.24))}
+.bg-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;pointer-events:none}
+.hero:before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(rgba(255,249,243,.08),rgba(255,249,243,0) 45%,rgba(85,38,56,.24))}
 .hero-text{position:relative;z-index:2;text-align:center;padding:11dvh 20px 40px;max-width:760px}
 .hero-text .kicker{color:#9a6a2f}
 .hero-names{font-size:clamp(3.6rem,15vw,7rem);line-height:1.05;color:var(--wine);margin:10px 0}
@@ -66,6 +67,21 @@ h2{font-size:clamp(2.2rem,8vw,3.6rem);text-align:center;color:var(--deep);font-w
 .card-names{font-size:clamp(2.7rem,11vw,4.4rem);color:var(--wine);line-height:1.15;margin:14px 0}
 .parents{color:#7c4a59}.amp{color:var(--gold);font-size:1.5em}
 .card-date{margin-top:20px;font-size:1.12rem;color:var(--deep)}
+/* scratch card */
+.scratch{background:linear-gradient(180deg,#fbe4e7,#fff9f3)}
+.scratch-card{position:relative;max-width:560px;margin:auto;min-height:320px;border-radius:28px;overflow:hidden;border:2px solid var(--champ);box-shadow:0 28px 60px rgba(122,59,79,.24);background:linear-gradient(rgba(255,249,243,.82),rgba(255,243,240,.9)),url("assets/invite-card-bg.webp") center/cover}
+.scratch-reveal{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:34px 24px}
+.scratch-reveal .script{font-size:clamp(2.4rem,10vw,3.6rem);color:var(--wine);line-height:1.1}
+.scratch-date{font-size:clamp(1.25rem,5.6vw,1.7rem);color:var(--deep);margin-top:12px;letter-spacing:.02em}
+.scratch-time{color:var(--gold);letter-spacing:.18em;text-transform:uppercase;font-size:.82rem;margin-top:8px}
+.scratch-rings{width:92px;margin-bottom:8px}
+#scratch-canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;transition:opacity .85s ease;z-index:3}
+#scratch-canvas:active{cursor:grabbing}
+.scratch-card.revealed #scratch-canvas{opacity:0;pointer-events:none}
+.scratch-fallback{display:block;margin:18px auto 0;background:none;border:0;color:#8a5a68;text-decoration:underline;text-underline-offset:4px;cursor:pointer;min-height:44px;padding:10px 16px;font-size:.95rem}
+.confetti{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:4}
+.confetti i{position:absolute;left:50%;top:50%;width:9px;height:14px;border-radius:3px;opacity:0;animation:burst 2.4s ease-out forwards}
+@keyframes burst{0%{opacity:1;transform:translate(-50%,-50%) rotate(0)}100%{opacity:0;transform:translate(calc(-50% + var(--x)),calc(-50% + var(--y))) rotate(var(--r))}}
 /* events */
 .events{background:var(--ivory)}
 .event-list{display:grid;gap:22px;max-width:760px;margin:auto}
@@ -115,6 +131,8 @@ form .btn{width:100%;margin-top:4px}form .btn+.btn{margin-top:12px}
 #rsvp-status{text-align:center;min-height:1.6em;margin-top:16px;color:var(--deep)}
 /* closing */
 .closing{min-height:92dvh;display:flex;align-items:center;background:linear-gradient(rgba(85,38,56,.28),rgba(85,38,56,.58)),url("assets/venue.webp") center/cover;color:#fff;text-align:center}
+.closing:before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(rgba(85,38,56,.28),rgba(85,38,56,.58))}
+.closing .wrap{z-index:2}
 .closing h2{color:#fff;font-size:clamp(3rem,12vw,5.4rem)}
 .closing p{max-width:560px;margin:auto;color:#ffeef2}
 .fab{position:fixed;bottom:20px;z-index:55;width:52px;height:52px;border-radius:50%;border:1px solid rgba(185,138,62,.8);background:rgba(255,249,243,.94);color:var(--deep);cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 26px rgba(85,38,56,.25)}
@@ -123,7 +141,7 @@ form .btn{width:100%;margin-top:4px}form .btn+.btn{margin-top:12px}
 #music-toggle .bars{display:none}#music-toggle.is-playing .bars{display:block}
 body:not(.opened) .fab{opacity:0;pointer-events:none}
 @media(max-width:640px){section{padding:68px 16px}.event{grid-template-columns:1fr}.event img{min-height:210px;height:210px}.card-body{padding:64px 22px 52px}.venue-card img{height:240px}form{padding:28px 20px}}
-.no-anim #cover,.no-anim .fab{display:none!important}
+.no-anim #cover,.no-anim .fab,.no-anim #scratch-canvas{display:none!important}
 .no-anim [data-reveal]{opacity:1!important;transform:none!important;transition:none!important}
 .no-anim *{animation:none!important;transition:none!important}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}[data-reveal]{opacity:1;transform:none}}
@@ -143,6 +161,9 @@ body:not(.opened) .fab{opacity:0;pointer-events:none}
 
 <main>
 <section class="hero">
+  <video class="bg-video" id="hero-video" muted loop playsinline preload="metadata" poster="assets/hero.webp" aria-hidden="true" tabindex="-1">
+    <source src="assets/hero-video.mp4" type="video/mp4">
+  </video>
   <div class="hero-text">
     <p class="kicker" id="hero-kicker">We're Engaged</p>
     <h1 class="hero-names script"><span data-cfg="bride">Aarav</span> &amp; <span data-cfg="groom">Meera</span></h1>
@@ -167,6 +188,23 @@ body:not(.opened) .fab{opacity:0;pointer-events:none}
       <p data-cfg="venue"></p>
     </div>
   </div>
+</div></section>
+
+<section class="scratch"><div class="wrap">
+  <p class="kicker" data-reveal>A Little Surprise</p><h2 data-reveal>Scratch &amp; Reveal</h2>
+  <p class="sub" data-reveal>Scratch karke date dekho ✨</p>
+  <div class="scratch-card" id="scratch-card" data-reveal>
+    <div class="scratch-reveal">
+      <svg class="scratch-rings" viewBox="0 0 160 110" aria-hidden="true"><circle cx="62" cy="66" r="34" fill="none" stroke="#b98a3e" stroke-width="6"/><circle cx="98" cy="66" r="34" fill="none" stroke="#d9ae62" stroke-width="6"/><path d="M80 6 L94 24 L80 40 L66 24 Z" fill="#fff" stroke="#b98a3e" stroke-width="2"/></svg>
+      <p class="script">Save the Date</p>
+      <p class="scratch-date" data-cfg="weddingDateText"></p>
+      <p class="scratch-time" id="scratch-time"></p>
+      <p data-cfg="venueShort"></p>
+    </div>
+    <canvas id="scratch-canvas" role="img" aria-label="Scratch card. Scratch to reveal the engagement date."></canvas>
+    <div class="confetti" id="scratch-confetti" aria-hidden="true"></div>
+  </div>
+  <button class="scratch-fallback" id="scratch-fallback" type="button">Date nahi dikh rahi? Tap karke dekho</button>
 </div></section>
 
 <section class="events"><div class="wrap">
@@ -222,7 +260,11 @@ body:not(.opened) .fab{opacity:0;pointer-events:none}
   </form>
 </div></section>
 
-<section class="closing"><div class="wrap">
+<section class="closing">
+  <video class="bg-video" id="closing-video" muted loop playsinline preload="metadata" poster="assets/hero.webp" aria-hidden="true" tabindex="-1">
+    <source src="assets/hero-video.mp4" type="video/mp4">
+  </video>
+  <div class="wrap">
   <p class="kicker" data-reveal>With Love</p>
   <h2 class="script" data-reveal><span data-cfg="bride">Aarav</span> &amp; <span data-cfg="groom">Meera</span></h2>
   <p data-reveal>Your presence will make our promise shine brighter. We cannot wait to celebrate this beginning with you.</p>
@@ -360,7 +402,7 @@ const hint=$("#cover-hint");
 function openInvite(){if(opened)return;opened=true;setMusic(true);
  const cover=$("#cover");cover.classList.add("opening");
  document.body.classList.remove("locked");document.body.classList.add("opened");
- setTimeout(()=>cover.classList.add("open"),1250)}
+ setTimeout(()=>cover.classList.add("open"),1250);if(window.__syncVideos)window.__syncVideos()}
 $("#open-invite").addEventListener("click",async()=>{
  if(opened)return;
  const el=document.documentElement;
@@ -377,6 +419,118 @@ document.addEventListener("fullscreenchange",()=>{
 $("#fs-toggle").addEventListener("click",()=>{
  if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});
  else if(document.documentElement.requestFullscreen)document.documentElement.requestFullscreen().catch(()=>{})});
+
+/* hero + closing background video: starts after cover opens, pauses off-screen/hidden */
+const reducedMotion=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const bgVideos=$$(".bg-video");
+function syncVideos(){
+ bgVideos.forEach(v=>{
+  const shouldPlay=!noAnim&&!reducedMotion&&opened&&!document.hidden&&v.dataset.inview==="1"&&v.dataset.failed!=="1";
+  if(shouldPlay){const pr=v.play();if(pr&&pr.catch)pr.catch(()=>{})}
+  else v.pause();
+ });
+}
+bgVideos.forEach(v=>{
+ v.muted=true;
+ const fail=()=>{v.dataset.failed="1";v.style.display="none"};
+ v.addEventListener("error",fail,true);
+ const src=v.querySelector("source");if(src)src.addEventListener("error",fail);
+});
+if("IntersectionObserver" in window){
+ const vio=new IntersectionObserver(es=>{es.forEach(e=>{e.target.dataset.inview=e.isIntersecting?"1":"0"});syncVideos()},{threshold:.12});
+ bgVideos.forEach(v=>vio.observe(v));
+}else bgVideos.forEach(v=>v.dataset.inview="1");
+document.addEventListener("visibilitychange",syncVideos);
+window.__syncVideos=syncVideos;
+/* scratch-to-reveal date card */
+(function(){
+ const card=$("#scratch-card"),canvas=$("#scratch-canvas"),confettiBox=$("#scratch-confetti");
+ if(!card||!canvas)return;
+ const st=$("#scratch-time"),d=new Date(CONFIG.weddingISO);
+ if(st&&!isNaN(d))st.textContent=d.toLocaleTimeString("en-IN",{hour:"numeric",minute:"2-digit",hour12:true,timeZone:"Asia/Kolkata"}).toUpperCase()+" onwards";
+ let revealed=false,started=false,drawing=false,last=null,lastCheck=0;
+ function burst(){
+  if(noAnim||reducedMotion||!confettiBox)return;
+  const colors=["#d9ae62","#e8c98a","#c96f87","#f7d9de","#ffffff"];
+  for(let i=0;i<80;i++){
+   const el=document.createElement("i"),ang=Math.random()*Math.PI*2,dist=90+Math.random()*230;
+   el.style.background=colors[i%colors.length];
+   el.style.setProperty("--x",Math.cos(ang)*dist+"px");
+   el.style.setProperty("--y",(Math.sin(ang)*dist+70)+"px");
+   el.style.setProperty("--r",(Math.random()*720-360)+"deg");
+   el.style.animationDelay=(Math.random()*.18)+"s";
+   if(i%3===0){el.style.width="8px";el.style.height="8px";el.style.borderRadius="50%"}
+   confettiBox.appendChild(el);
+  }
+  setTimeout(()=>{confettiBox.innerHTML=""},3000);
+ }
+ function reveal(){
+  if(revealed)return;revealed=true;card.classList.add("revealed");card.dataset.state="revealed";
+  const fb=$("#scratch-fallback");if(fb)fb.style.display="none";
+  burst();
+ }
+ window.__scratchReveal=reveal;
+ function drawFoil(){
+  if(revealed||started)return;
+  const rect=card.getBoundingClientRect(),dpr=Math.min(window.devicePixelRatio||1,2);
+  canvas.width=Math.max(2,Math.round(rect.width*dpr));canvas.height=Math.max(2,Math.round(rect.height*dpr));
+  const ctx=canvas.getContext("2d");ctx.setTransform(dpr,0,0,dpr,0,0);
+  const w=rect.width,h=rect.height,g=ctx.createLinearGradient(0,0,w,h);
+  g.addColorStop(0,"#e8c98a");g.addColorStop(.34,"#f7d9de");g.addColorStop(.62,"#c96f87");g.addColorStop(1,"#d9ae62");
+  ctx.globalCompositeOperation="source-over";ctx.fillStyle=g;ctx.fillRect(0,0,w,h);
+  for(let i=0;i<260;i++){
+   ctx.fillStyle=Math.random()>.5?"rgba(255,255,255,.75)":"rgba(255,227,174,.8)";
+   ctx.beginPath();ctx.arc(Math.random()*w,Math.random()*h,Math.random()*2.1+.5,0,Math.PI*2);ctx.fill();
+  }
+  ctx.strokeStyle="rgba(255,249,243,.9)";ctx.lineWidth=2;ctx.setLineDash([8,7]);
+  ctx.strokeRect(14,14,w-28,h-28);ctx.setLineDash([]);
+  ctx.textAlign="center";ctx.fillStyle="#552638";
+  ctx.font="34px Georgia, serif";ctx.fillText("✦",w/2,h/2-58);
+  ctx.font="600 "+Math.max(20,Math.min(30,w*.062))+"px Georgia, serif";
+  ctx.fillText(reducedMotion?"Tap karke date dekho":"Scratch karke date dekho",w/2,h/2-8);
+  ctx.font="italic 16px Georgia, serif";ctx.fillStyle="#7a3b4f";
+  ctx.fillText(reducedMotion?"ek tap mein surprise khulega":"ungli / mouse se scratch karo",w/2,h/2+28);
+  ctx.font="26px Georgia, serif";ctx.fillText("💍",w/2,h/2+72);
+ }
+ function pos(e){const r=canvas.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top}}
+ function scratchTo(pt){
+  const ctx=canvas.getContext("2d"),dpr=Math.min(window.devicePixelRatio||1,2);
+  ctx.setTransform(dpr,0,0,dpr,0,0);ctx.globalCompositeOperation="destination-out";
+  ctx.lineCap="round";ctx.lineJoin="round";ctx.lineWidth=54;
+  ctx.beginPath();
+  if(last){ctx.moveTo(last.x,last.y);ctx.lineTo(pt.x,pt.y)}
+  else{ctx.moveTo(pt.x,pt.y);ctx.lineTo(pt.x+.01,pt.y+.01)}
+  ctx.stroke();last=pt;started=true;card.dataset.state="scratching";
+ }
+ function percent(){
+  try{
+   const ctx=canvas.getContext("2d"),w=canvas.width,h=canvas.height;
+   const data=ctx.getImageData(0,0,w,h).data;let clear=0,total=0;
+   for(let y=0;y<h;y+=8)for(let x=0;x<w;x+=8){total++;if(data[(y*w+x)*4+3]<128)clear++}
+   return total?clear/total:0;
+  }catch(_){return 0}
+ }
+ function maybeReveal(force){
+  const now=Date.now();if(!force&&now-lastCheck<280)return;lastCheck=now;
+  const pc=percent();window.__scratchPercent=pc;card.dataset.percent=pc.toFixed(3);
+  if(pc>=.55)reveal();
+ }
+ canvas.addEventListener("pointerdown",e=>{
+  e.preventDefault();
+  if(reducedMotion){reveal();return}
+  drawing=true;last=null;
+  try{canvas.setPointerCapture(e.pointerId)}catch(_){}
+  scratchTo(pos(e));maybeReveal(false);
+ });
+ canvas.addEventListener("pointermove",e=>{if(!drawing)return;e.preventDefault();scratchTo(pos(e));maybeReveal(false)});
+ const end=e=>{if(!drawing)return;drawing=false;last=null;maybeReveal(true)};
+ canvas.addEventListener("pointerup",end);canvas.addEventListener("pointercancel",end);
+ const fb=$("#scratch-fallback");if(fb)fb.addEventListener("click",reveal);
+ card.dataset.state=noAnim?"revealed":"covered";
+ drawFoil();
+ let rz;window.addEventListener("resize",()=>{clearTimeout(rz);rz=setTimeout(drawFoil,180)});
+ if(noAnim)reveal();
+})();
 /* moments carousel */
 let idx=0,timer=null;const frame=$("#moment-frame"),cap=$("#car-caption"),dots=$("#car-dots"),thumbs=$("#car-thumbs");
 const staticMode=noAnim||matchMedia("(prefers-reduced-motion: reduce)").matches;
