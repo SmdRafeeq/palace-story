@@ -9,6 +9,8 @@
 <meta property="og:description" content="With joyful hearts, we invite you to celebrate our engagement.">
 <meta property="og:image" content="https://einvitehub.com/blush-promise/assets/poster.webp">
 <meta name="theme-color" content="#7a3b4f">
+<link rel="icon" href="assets/poster.webp">
+<link rel="preload" as="image" href="assets/hero.webp" fetchpriority="high">
 <script>
 (function(){var q=new URLSearchParams(location.search);
 function off(v){return v&&/^(off|0|false|no)$/i.test(v)} function on(v){return v&&/^(on|1|true|yes)$/i.test(v)}
@@ -140,6 +142,34 @@ form .btn{width:100%;margin-top:4px}form .btn+.btn{margin-top:12px}
 #music-toggle{left:18px}#fs-toggle{right:18px}
 #music-toggle .bars{display:none}#music-toggle.is-playing .bars{display:block}
 body:not(.opened) .fab{opacity:0;pointer-events:none}
+.hero-teaser{margin-top:14px;font-size:clamp(1rem,4.4vw,1.25rem);color:var(--deep);letter-spacing:.04em}
+.hero-scratch-btn{margin-top:18px;position:relative;z-index:3}
+/* date lock system: sections after scratch stay blurred until reveal */
+.lockable>.wrap{transition:filter .9s ease,opacity .9s ease}
+body.date-locked .lockable>.wrap{filter:blur(8px);opacity:.55;pointer-events:none;user-select:none}
+body.date-locked .lockable:after{content:attr(data-lock);position:absolute;inset:0;z-index:6;display:flex;align-items:center;justify-content:center;text-align:center;padding:28px;font-size:clamp(1.15rem,5vw,1.6rem);color:var(--deep);background:rgba(255,249,243,.34);letter-spacing:.02em}
+body.date-revealed .lockable>.wrap{filter:none;opacity:1}
+
+/* premium polish: typography rhythm, micro-interactions, smooth motion */
+body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+h2{letter-spacing:.01em}
+.kicker{font-size:.74rem}
+.btn{transition:transform .35s cubic-bezier(.2,.8,.25,1),box-shadow .35s ease,background .35s ease}
+.btn:active{transform:scale(.97)}
+.hero-text{animation:heroRise 1.4s cubic-bezier(.2,.8,.25,1) both .15s}
+@keyframes heroRise{from{opacity:0;transform:translateY(36px)}to{opacity:1;transform:none}}
+.hero-teaser{text-shadow:0 1px 14px rgba(255,249,243,.85)}
+.hero-scratch-btn{animation:gentleBob 2.6s ease-in-out infinite;box-shadow:0 14px 34px rgba(122,59,79,.32)}
+@keyframes gentleBob{50%{transform:translateY(-5px)}}
+.scratch-card{transition:transform .5s cubic-bezier(.2,.8,.25,1),box-shadow .5s ease}
+.scratch-card:hover{transform:translateY(-4px)}
+.scratch-card.revealed{animation:revealPop .9s cubic-bezier(.2,.8,.25,1)}
+@keyframes revealPop{0%{transform:scale(.985)}45%{transform:scale(1.018)}100%{transform:scale(1)}}
+.event,.venue-card,.card{transition:transform .5s cubic-bezier(.2,.8,.25,1),box-shadow .5s ease}
+.event:hover,.venue-card:hover{transform:translateY(-4px)}
+.fab{transition:transform .3s ease,opacity .5s ease}
+.fab:active{transform:scale(.92)}
+@media(prefers-reduced-motion:reduce){.hero-text,.hero-scratch-btn,.scratch-card.revealed{animation:none!important}}
 @media(max-width:640px){section{padding:68px 16px}.event{grid-template-columns:1fr}.event img{min-height:210px;height:210px}.card-body{padding:64px 22px 52px}.venue-card img{height:240px}form{padding:28px 20px}}
 .no-anim #cover,.no-anim .fab,.no-anim #scratch-canvas{display:none!important}
 .no-anim [data-reveal]{opacity:1!important;transform:none!important;transition:none!important}
@@ -152,7 +182,7 @@ body:not(.opened) .fab{opacity:0;pointer-events:none}
   <div class="cover-card">
     <p class="kicker">The Engagement Of</p>
     <div class="cover-names script"><span data-cfg="bride">Aarav</span> &amp; <span data-cfg="groom">Meera</span></div>
-    <p data-cfg="weddingDateText"></p>
+    <p>✨ Date ek surprise hai — scratch karke dekho ✨</p>
     <div class="rings-mark" aria-hidden="true"><svg viewBox="0 0 160 110"><circle cx="62" cy="66" r="34" fill="none" stroke="#f3d58a" stroke-width="6"/><circle cx="98" cy="66" r="34" fill="none" stroke="#ffe9a8" stroke-width="6"/><path d="M80 6 L94 24 L80 40 L66 24 Z" fill="#fff" stroke="#f3d58a" stroke-width="2"/></svg></div>
     <button class="btn btn--gold" id="open-invite" type="button">Open Invitation</button>
     <p class="hint" id="cover-hint">Tap for Fullscreen</p>
@@ -167,13 +197,31 @@ body:not(.opened) .fab{opacity:0;pointer-events:none}
   <div class="hero-text">
     <p class="kicker" id="hero-kicker">We're Engaged</p>
     <h1 class="hero-names script"><span data-cfg="bride">Aarav</span> &amp; <span data-cfg="groom">Meera</span></h1>
-    <p class="hero-date" data-cfg="weddingDateText"></p>
-    <p class="hero-date" data-cfg="venueShort"></p>
+    <p class="hero-teaser">💍 Engagement ki date chhupi hai…<br>neeche scratch card mein reveal karo!</p>
+    <a class="btn btn--gold hero-scratch-btn" href="#scratch">Scratch Karke Date Dekho ↓</a>
   </div>
   <div class="scroll-cue">Scroll</div>
 </section>
 
-<section class="invite"><div class="wrap">
+<section class="scratch" id="scratch"><div class="wrap">
+  <p class="kicker" data-reveal>A Little Surprise</p><h2 data-reveal>Scratch &amp; Reveal</h2>
+  <p class="sub" data-reveal>Scratch karke date dekho ✨</p>
+  <div class="scratch-card" id="scratch-card" data-reveal>
+    <div class="scratch-reveal">
+      <svg class="scratch-rings" viewBox="0 0 160 110" aria-hidden="true"><circle cx="62" cy="66" r="34" fill="none" stroke="#b98a3e" stroke-width="6"/><circle cx="98" cy="66" r="34" fill="none" stroke="#d9ae62" stroke-width="6"/><path d="M80 6 L94 24 L80 40 L66 24 Z" fill="#fff" stroke="#b98a3e" stroke-width="2"/></svg>
+      <p class="script">Save the Date</p>
+      <p class="scratch-date" id="scratch-date"></p>
+      <p class="scratch-time" id="scratch-time"></p>
+      <p id="scratch-venue"></p>
+    </div>
+    <canvas id="scratch-canvas" role="img" aria-label="Scratch card. Scratch to reveal the engagement date."></canvas>
+    <div class="confetti" id="scratch-confetti" aria-hidden="true"></div>
+  </div>
+  <button class="scratch-fallback" id="scratch-fallback" type="button">Date nahi dikh rahi? Tap karke dekho</button>
+</div></section>
+
+
+<section class="invite lockable" data-lock="🔒 Pehle scratch karo — phir invitation khulega"><div class="wrap">
   <p class="kicker" data-reveal>With Joyful Hearts</p><h2 data-reveal>You Are Invited</h2>
   <div class="card" data-reveal>
     <img class="bg" src="assets/invite-card-bg.webp" alt="" aria-hidden="true" loading="lazy">
@@ -183,31 +231,15 @@ body:not(.opened) .fab{opacity:0;pointer-events:none}
       <p class="parents" data-cfg="brideParents"></p>
       <p class="parents" data-cfg="groomParents"></p>
       <p style="margin-top:18px">request the honour of your presence<br>at their engagement celebration</p>
-      <p class="card-date" data-cfg="weddingDateText"></p>
+      <p class="card-date" id="invite-date">🔒 Scratch ke baad date dikhegi</p>
       <p id="invite-time"></p>
-      <p data-cfg="venue"></p>
+      <p id="invite-venue">🔒 Venue bhi scratch ke baad</p>
     </div>
   </div>
 </div></section>
 
-<section class="scratch"><div class="wrap">
-  <p class="kicker" data-reveal>A Little Surprise</p><h2 data-reveal>Scratch &amp; Reveal</h2>
-  <p class="sub" data-reveal>Scratch karke date dekho ✨</p>
-  <div class="scratch-card" id="scratch-card" data-reveal>
-    <div class="scratch-reveal">
-      <svg class="scratch-rings" viewBox="0 0 160 110" aria-hidden="true"><circle cx="62" cy="66" r="34" fill="none" stroke="#b98a3e" stroke-width="6"/><circle cx="98" cy="66" r="34" fill="none" stroke="#d9ae62" stroke-width="6"/><path d="M80 6 L94 24 L80 40 L66 24 Z" fill="#fff" stroke="#b98a3e" stroke-width="2"/></svg>
-      <p class="script">Save the Date</p>
-      <p class="scratch-date" data-cfg="weddingDateText"></p>
-      <p class="scratch-time" id="scratch-time"></p>
-      <p data-cfg="venueShort"></p>
-    </div>
-    <canvas id="scratch-canvas" role="img" aria-label="Scratch card. Scratch to reveal the engagement date."></canvas>
-    <div class="confetti" id="scratch-confetti" aria-hidden="true"></div>
-  </div>
-  <button class="scratch-fallback" id="scratch-fallback" type="button">Date nahi dikh rahi? Tap karke dekho</button>
-</div></section>
 
-<section class="events"><div class="wrap">
+<section class="events lockable" data-lock="🔒 Pehle scratch karo — events ki date/time chhupi hai"><div class="wrap">
   <p class="kicker" data-reveal>Celebrations</p><h2 data-reveal>Ring &amp; Revelry</h2>
   <p class="sub" id="events-note" data-reveal>Three joyful moments, one beautiful promise</p>
   <div class="event-list" id="events-list"></div>
@@ -223,32 +255,32 @@ body:not(.opened) .fab{opacity:0;pointer-events:none}
   </div>
 </div></section>
 
-<section class="count"><div class="wrap">
+<section class="count lockable" data-lock="🔒 Countdown scratch ke baad shuru hoga"><div class="wrap">
   <p class="kicker" data-reveal>Counting Down</p><h2 data-reveal>Until We Say Forever Begins</h2>
-  <p class="sub" data-reveal data-cfg="weddingDateText"></p>
+  <p class="sub" data-reveal id="count-date">🔒 Date scratch mein chhupi hai</p>
   <div class="cd" data-reveal>
-    <div><b id="cd-d">00</b><span>Days</span></div><div><b id="cd-h">00</b><span>Hours</span></div>
-    <div><b id="cd-m">00</b><span>Mins</span></div><div><b id="cd-s">00</b><span>Secs</span></div>
+    <div><b id="cd-d">??</b><span>Days</span></div><div><b id="cd-h">??</b><span>Hours</span></div>
+    <div><b id="cd-m">??</b><span>Mins</span></div><div><b id="cd-s">??</b><span>Secs</span></div>
   </div>
   <p class="center" data-reveal><a class="btn btn--gold" id="save-date" target="_blank" rel="noopener">Save the Date</a></p>
 </div></section>
 
-<section class="venue"><div class="wrap">
+<section class="venue lockable" data-lock="🔒 Venue scratch ke baad dikhega"><div class="wrap">
   <p class="kicker" data-reveal>Venue</p><h2 data-reveal>Where Love Gathers</h2>
   <div class="venue-card" data-reveal>
     <img src="assets/venue.webp" alt="Engagement celebration venue" loading="lazy">
     <div class="venue-body"><div class="pin">⌖</div>
-      <h3 data-cfg="venueShort"></h3><p data-cfg="venue"></p>
+      <h3 id="venue-name">🔒 Scratch ke baad</h3><p id="venue-addr"></p>
       <div class="venue-actions"><a class="btn btn--gold" id="map-btn" target="_blank" rel="noopener">Get Directions</a>
       <button class="btn" id="copy-addr" type="button">Copy Address</button></div>
     </div>
   </div>
 </div></section>
 
-<section class="rsvp"><div class="wrap">
+<section class="rsvp lockable" data-lock="🔒 RSVP scratch ke baad khulega"><div class="wrap">
   <p class="kicker" data-reveal>RSVP</p><h2 data-reveal>Will You Join Us?</h2>
   <p class="sub" id="rsvp-note" data-reveal>Your reply goes straight to the family on WhatsApp.</p>
-  <p class="sub" data-cfg="rsvpBy"></p>
+  <p class="sub" id="rsvp-by">🔒 Scratch ke baad RSVP date dikhegi</p>
   <form id="rsvp-form" data-reveal>
     <label>Your Name<input id="g-name" autocomplete="name" placeholder="Full name"></label>
     <label>Attendance<select id="g-att"><option>Joyfully Accepts</option><option>Regretfully Declines</option></select></label>
@@ -261,7 +293,7 @@ body:not(.opened) .fab{opacity:0;pointer-events:none}
 </div></section>
 
 <section class="closing">
-  <video class="bg-video" id="closing-video" muted loop playsinline preload="metadata" poster="assets/hero.webp" aria-hidden="true" tabindex="-1">
+  <video class="bg-video" id="closing-video" muted loop playsinline preload="none" poster="assets/hero.webp" aria-hidden="true" tabindex="-1">
     <source src="assets/hero-video.mp4" type="video/mp4">
   </video>
   <div class="wrap">
@@ -352,6 +384,9 @@ await window.__customerReady;"use strict";
 const $=(s,c)=>(c||document).querySelector(s),$$=(s,c)=>Array.from((c||document).querySelectorAll(s));
 const noAnim=!!window.__noAnim;
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let dateRevealed=false;window.__dateRevealed=false;
+if(!noAnim){document.body.classList.add("date-locked");
+ $$(".lockable").forEach(sec=>{sec.setAttribute("inert","");sec.setAttribute("aria-hidden","true")})}
 if(noAnim){document.body.classList.add("no-anim","opened");document.body.classList.remove("locked");
  $$("img").forEach(img=>{img.loading="eager";img.decoding="sync"});$$("[data-reveal]").forEach(el=>el.classList.add("in"))}
 if(!window.__invitation){
@@ -369,24 +404,59 @@ if(!window.__invitation){
   ev.date=fmtLong(dayAt(demoDays));ev.iso=ymd(dayAt(demoDays))+"T"+String(hh).padStart(2,"0")+":"+String(mm).padStart(2,"0")+":00+05:30"});
 }
 $$("[data-cfg]").forEach(el=>{const v=CONFIG[el.dataset.cfg];if(v)el.textContent=v;else if(el.dataset.cfg.includes("Parents"))el.style.display="none"});
-(function(){const t=$("#invite-time"),d=new Date(CONFIG.weddingISO);
- if(t&&!isNaN(d))t.textContent="Ring Ceremony "+d.toLocaleTimeString("en-IN",{hour:"numeric",minute:"2-digit",hour12:true,timeZone:"Asia/Kolkata"}).toUpperCase()})();
+function timeText(){const d=new Date(CONFIG.weddingISO);
+ return isNaN(d)?"":d.toLocaleTimeString("en-IN",{hour:"numeric",minute:"2-digit",hour12:true,timeZone:"Asia/Kolkata"}).toUpperCase()}
+function populateDates(){
+ const set=(sel,v)=>{const el=$(sel);if(el)el.textContent=v};
+ set("#invite-date",CONFIG.weddingDateText);
+ set("#invite-time","Ring Ceremony "+timeText());
+ set("#invite-venue",CONFIG.venue);
+ set("#count-date",CONFIG.weddingDateText);
+ set("#venue-name",CONFIG.venueShort);
+ set("#venue-addr",CONFIG.venue);
+ set("#rsvp-by",CONFIG.rsvpBy);
+ set("#scratch-date",CONFIG.weddingDateText);
+ set("#scratch-venue",CONFIG.venueShort);
+ const st=$("#scratch-time");if(st)st.textContent=timeText()+" onwards";
+ $$("#events-list .event").forEach((card,i)=>{const ev=CONFIG.events[i];if(!ev)return;
+  const when=card.querySelector(".when");if(when)when.innerHTML=esc(ev.date)+"<br>"+esc(ev.time);
+  const cal=card.querySelector("[data-cal]");if(cal)cal.href=gcal(CONFIG.bride+" & "+CONFIG.groom+" — "+ev.name,ev.iso||CONFIG.weddingISO,ev.note||"",ev.venue);
+  const map=card.querySelector("[data-map]");if(map)map.href="https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(ev.venue)});
+ const sd=$("#save-date");if(sd)sd.href=gcal(CONFIG.bride+" & "+CONFIG.groom+" — Engagement",CONFIG.weddingISO,
+  "We invite you to celebrate our engagement. "+CONFIG.weddingDateText+" — "+CONFIG.venueShort,CONFIG.venue);
+ const mb=$("#map-btn");if(mb)mb.href=CONFIG.mapUrl;
+ if(window.__refreshWa)window.__refreshWa();
+ if(window.__tickCountdown)window.__tickCountdown();
+}
+window.__populateDates=populateDates;
+function unlockDates(){
+ if(dateRevealed)return;dateRevealed=true;window.__dateRevealed=true;
+ document.body.classList.remove("date-locked");document.body.classList.add("date-revealed");
+ $$(".lockable").forEach(sec=>{sec.removeAttribute("inert");sec.removeAttribute("aria-hidden")});
+ populateDates();
+ if(!noAnim&&!reducedMotionSafe())setTimeout(()=>{
+   const inv=$(".invite"),scr=$("#scratch");if(!inv||!scr)return;
+   const r=scr.getBoundingClientRect();
+   if(r.bottom>0&&r.top<innerHeight)inv.scrollIntoView({behavior:"smooth",block:"start"});
+ },2100);
+}
+function reducedMotionSafe(){return matchMedia("(prefers-reduced-motion: reduce)").matches}
+window.__unlockDates=unlockDates;
 const gcal=(title,iso,details,location)=>{const s=new Date(iso),e=new Date(s.getTime()+2*3600*1000),
  f=d=>d.toISOString().replace(/[-:]/g,"").split(".")[0]+"Z";
  return "https://calendar.google.com/calendar/render?action=TEMPLATE&text="+encodeURIComponent(title)
  +"&dates="+f(s)+"/"+f(e)+"&details="+encodeURIComponent(details)+"&location="+encodeURIComponent(location)};
-$("#save-date").href=gcal(CONFIG.bride+" & "+CONFIG.groom+" — Engagement",CONFIG.weddingISO,
- "We invite you to celebrate our engagement. "+CONFIG.weddingDateText+" — "+CONFIG.venueShort,CONFIG.venue);
-$("#map-btn").href=CONFIG.mapUrl;
+$("#save-date").href="#";$("#map-btn").href="#";
+["#save-date","#map-btn"].forEach(sel=>{const el=$(sel);if(el)el.addEventListener("click",e=>{if(!dateRevealed)e.preventDefault()})});
 $("#copy-addr").addEventListener("click",async e=>{try{await navigator.clipboard.writeText(CONFIG.venue);e.target.textContent="Copied ✓"}
  catch(_){e.target.textContent=CONFIG.venue}setTimeout(()=>e.target.textContent="Copy Address",2200)});
 $("#events-list").innerHTML=CONFIG.events.map(ev=>`
  <article class="event" data-reveal><img src="${esc(ev.art)}" alt="${esc(ev.name)}" loading="${noAnim?"eager":"lazy"}">
- <div class="event-body"><h3>${esc(ev.name)}</h3><p class="when">${esc(ev.date)}<br>${esc(ev.time)}</p>
+ <div class="event-body"><h3>${esc(ev.name)}</h3><p class="when">🔒 Scratch ke baad date/time</p>
  <p>${esc(ev.venue)}</p>${ev.note?`<p class="note">${esc(ev.note)}</p>`:""}
  <div class="event-actions">
- <a class="btn btn--gold" target="_blank" rel="noopener" href="${gcal(CONFIG.bride+" & "+CONFIG.groom+" — "+ev.name,ev.iso||CONFIG.weddingISO,ev.note||"",ev.venue)}">Add to Calendar</a>
- <a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(ev.venue)}">View on Map</a>
+ <a class="btn btn--gold" data-cal target="_blank" rel="noopener" href="#">Add to Calendar</a>
+ <a class="btn" data-map target="_blank" rel="noopener" href="#">View on Map</a>
  </div></div></article>`).join("");
 if(noAnim)$$("[data-reveal]").forEach(el=>el.classList.add("in"));
 else{const io=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle("in",e.isIntersecting)),{threshold:.14});
@@ -446,8 +516,7 @@ window.__syncVideos=syncVideos;
 (function(){
  const card=$("#scratch-card"),canvas=$("#scratch-canvas"),confettiBox=$("#scratch-confetti");
  if(!card||!canvas)return;
- const st=$("#scratch-time"),d=new Date(CONFIG.weddingISO);
- if(st&&!isNaN(d))st.textContent=d.toLocaleTimeString("en-IN",{hour:"numeric",minute:"2-digit",hour12:true,timeZone:"Asia/Kolkata"}).toUpperCase()+" onwards";
+ /* date stays out of the DOM until scratching actually starts */
  let revealed=false,started=false,drawing=false,last=null,lastCheck=0;
  function burst(){
   if(noAnim||reducedMotion||!confettiBox)return;
@@ -468,6 +537,7 @@ window.__syncVideos=syncVideos;
   if(revealed)return;revealed=true;card.classList.add("revealed");card.dataset.state="revealed";
   const fb=$("#scratch-fallback");if(fb)fb.style.display="none";
   burst();
+  if(window.__unlockDates)window.__unlockDates();
  }
  window.__scratchReveal=reveal;
  function drawFoil(){
@@ -517,6 +587,7 @@ window.__syncVideos=syncVideos;
  }
  canvas.addEventListener("pointerdown",e=>{
   e.preventDefault();
+  if(window.__populateDates)window.__populateDates();
   if(reducedMotion){reveal();return}
   drawing=true;last=null;
   try{canvas.setPointerCapture(e.pointerId)}catch(_){}
@@ -527,7 +598,8 @@ window.__syncVideos=syncVideos;
  canvas.addEventListener("pointerup",end);canvas.addEventListener("pointercancel",end);
  const fb=$("#scratch-fallback");if(fb)fb.addEventListener("click",reveal);
  card.dataset.state=noAnim?"revealed":"covered";
- drawFoil();
+ try{if(!canvas.getContext("2d"))throw new Error("no canvas");drawFoil()}
+ catch(_){reveal()}
  let rz;window.addEventListener("resize",()=>{clearTimeout(rz);rz=setTimeout(drawFoil,180)});
  if(noAnim)reveal();
 })();
@@ -554,10 +626,11 @@ frame.addEventListener("touchend",e=>{if(touchX===null)return;const dx=e.changed
 show(0);auto();
 /* countdown */
 const target=new Date(CONFIG.weddingISO).getTime(),pad=n=>String(Math.max(0,n)).padStart(2,"0");
-function tick(){let diff=Math.max(0,target-Date.now());const d=Math.floor(diff/86400000);diff-=d*86400000;
+function tick(){if(!dateRevealed){["cd-d","cd-h","cd-m","cd-s"].forEach(id=>{$("#"+id).textContent="??"});return}
+ let diff=Math.max(0,target-Date.now());const d=Math.floor(diff/86400000);diff-=d*86400000;
  const h=Math.floor(diff/3600000);diff-=h*3600000;const m=Math.floor(diff/60000),s=Math.floor((diff-m*60000)/1000);
  $("#cd-d").textContent=pad(d);$("#cd-h").textContent=pad(h);$("#cd-m").textContent=pad(m);$("#cd-s").textContent=pad(s)}
-tick();setInterval(tick,1000);
+window.__tickCountdown=tick;tick();setInterval(tick,1000);
 /* RSVP WhatsApp, no phone field */
 function waLink(){const inv=window.__invitation;
  const name=$("#g-name").value.trim(),att=$("#g-att").value,count=$("#g-count").value,msg=$("#g-msg").value.trim();
@@ -566,8 +639,9 @@ function waLink(){const inv=window.__invitation;
    const lines=["Hello! I am "+(name||"your guest")+".","RSVP: "+att,"Guests: "+count];
    if(msg)lines.push("Message: "+msg);lines.push("Invitation: "+short);
    return "https://wa.me/"+(num.length===10?"91"+num:num)+"?text="+encodeURIComponent(lines.join("\n"))}}
- return "https://wa.me/?text="+encodeURIComponent(CONFIG.bride+" & "+CONFIG.groom+" — Engagement, "+CONFIG.weddingDateText+", "+CONFIG.venueShort+" "+location.href)}
+ return "https://wa.me/?text="+encodeURIComponent(CONFIG.bride+" & "+CONFIG.groom+" — Engagement Invitation "+location.href)}
 function refreshWa(){const u=waLink();$("#share-wa").href=u;$("#share-wa-2").href=u}
+window.__refreshWa=refreshWa;
 ["g-name","g-att","g-count","g-msg"].forEach(id=>$("#"+id).addEventListener("input",refreshWa));refreshWa();
 $("#rsvp-form").addEventListener("submit",async e=>{e.preventDefault();
  const status=$("#rsvp-status");
@@ -585,6 +659,7 @@ $("#rsvp-form").addEventListener("submit",async e=>{e.preventDefault();
   }catch(_){status.textContent="Could not send here — opening WhatsApp instead.";window.open(waLink(),"_blank","noopener")}
  }else{status.textContent="Thank you! (Demo — RSVP opens WhatsApp.) 💍";window.open(waLink(),"_blank","noopener")}});
 })();
+
 </script>
 </body>
 </html>
